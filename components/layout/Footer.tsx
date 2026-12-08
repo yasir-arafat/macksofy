@@ -195,10 +195,11 @@ export function Footer({ nav }: { nav: NavIndex }) {
             <FooterLinkAnimated href="/awards">Awards</FooterLinkAnimated>
             <FooterLinkAnimated href="/press">Press</FooterLinkAnimated>
             <FooterLinkAnimated href="/blog">Blog</FooterLinkAnimated>
+            <FooterLinkAnimated href="/locations">Locations</FooterLinkAnimated>
             <FooterLinkAnimated href="/products/pentaudit">Pentaudit</FooterLinkAnimated>
             <FooterLinkAnimated href="/products/learn-to-exploit">LearnToExploit</FooterLinkAnimated>
             <FooterLinkAnimated href="/contact">Contact</FooterLinkAnimated>
-            <FooterLinkAnimated href="/sitemap.xml">Sitemap</FooterLinkAnimated>
+            <FooterLinkAnimated href="/sitemap.xml">XML sitemap</FooterLinkAnimated>
           </FooterCol>
         </div>
 

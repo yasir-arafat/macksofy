@@ -9,10 +9,8 @@ import { INDUSTRIES } from "@/content/industries";
 export const dynamic = "force-static";
 
 /**
- * /llms.txt — AI crawler manifest. Emerging convention adopted by
- * Anthropic, OpenAI and Perplexity to discover a site's high-value
- * URLs as a flat outline. Plain text on purpose: AI parsers read the
- * markdown headers + bullet links without rendering JS.
+ * /llms.txt — optional plain-text content index for systems that choose to
+ * fetch it. Search visibility depends on the indexed HTML pages, not this file.
  *
  * Keep entries short and intent-bearing — every line should answer
  * "what is at this URL?" in one phrase.

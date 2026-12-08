@@ -363,19 +363,6 @@ export function websiteSchema() {
     description: SITE.description,
     publisher: { "@id": `${BASE}#organization` },
     inLanguage: ["en-IN", "en-AE"],
-    // SearchAction — makes the site eligible for Google's sitelinks
-    // search box. The search URL points to /blog?q={query} which is
-    // the site's blog search; if a dedicated /search route ships
-    // later, update target accordingly. urlTemplate must use the
-    // EntryPoint shape and the SearchTerms placeholder exactly.
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${BASE}/blog?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -548,17 +535,7 @@ function clampHeadline(input: string): string {
   );
 }
 
-/**
- * `answerBox` mirrors the flag on faqSchema(): only claim the speakable
- * selector when the page actually renders an AnswerBox. A case study with no
- * shortAnswers entry has no `[data-speakable='answer']` node, and declaring one
- * anyway is exactly the dead-selector defect this codebase has already hit
- * twice. Default false so a new case study never over-promises by accident.
- */
-export function caseStudySchema(
-  cs: CaseStudyHero,
-  opts?: { answerBox?: boolean }
-) {
+export function caseStudySchema(cs: CaseStudyHero) {
   const headline = clampHeadline(cs.headline);
   return {
     "@context": "https://schema.org",
@@ -586,12 +563,6 @@ export function caseStudySchema(
       { "@type": "Organization", name: cs.clientType },
     ],
     articleSection: "Case Study",
-    ...(opts?.answerBox && {
-      speakable: {
-        "@type": "SpeakableSpecification",
-        cssSelector: ["h1", "[data-speakable='answer']"],
-      },
-    }),
   };
 }
 
@@ -625,40 +596,9 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
   };
 }
 
-/**
- * Options describing which speakable-bearing blocks the calling page actually
- * renders. A `cssSelector` that matches nothing is a dead promise — the same
- * defect class as the old `[itemprop=...]` selectors — so every selector below
- * is opt-out rather than assumed.
- *
- * Defaults are `true` because the overwhelming majority of FAQPage-emitting
- * templates (services, audits, industries, cities, combos, courses) render both
- * blocks. Pages that render only one — or neither — must say so.
- */
-type FaqSpeakableOptions = {
-  /** Page renders <FAQAccordion> (or equivalent data-speakable="faq-*" markup). */
-  accordion?: boolean;
-  /** Page renders <AnswerBox> (data-speakable="answer"). */
-  answerBox?: boolean;
-};
-
-export function faqSchema(
-  faqs: { q: string; a: string }[],
-  { accordion = true, answerBox = true }: FaqSpeakableOptions = {},
-) {
-  // Speakable points at real DOM nodes only. The accordion
-  // (components/sections/FAQAccordion.tsx) renders every question with
-  // data-speakable="faq-question" (always in the DOM) and the open answer with
-  // data-speakable="faq-answer"; AnswerBox (components/sections/AnswerBox.tsx)
-  // renders data-speakable="answer". Mirrors the blog's data-speakable="lead"
-  // convention.
-  const cssSelector = [
-    ...(accordion
-      ? ["[data-speakable='faq-question']", "[data-speakable='faq-answer']"]
-      : []),
-    ...(answerBox ? ["[data-speakable='answer']"] : []),
-  ];
-
+/** Visible Q&A content represented as structured data. This markup does not
+ * create a Google FAQ rich result; keep it only while it mirrors the page. */
+export function faqSchema(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -667,10 +607,6 @@ export function faqSchema(
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
-    // Omit the property entirely rather than emit an empty selector list.
-    ...(cssSelector.length > 0 && {
-      speakable: { "@type": "SpeakableSpecification", cssSelector },
-    }),
   };
 }
 
@@ -692,13 +628,6 @@ export function definedTermSetSchema(terms: GlossaryTerm[]) {
     url,
     inLanguage: "en-IN",
     publisher: { "@id": `${BASE}#organization` },
-    // Each glossary definition renders with data-speakable="definition"
-    // (app/glossary/page.tsx) — declare it so the definitions are TTS/voice
-    // eligible, matching the FAQ/blog speakable convention.
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["[data-speakable='definition']"],
-    },
     hasDefinedTerm: terms.map((t) => ({
       "@type": "DefinedTerm",
       "@id": `${url}#${t.slug}`,

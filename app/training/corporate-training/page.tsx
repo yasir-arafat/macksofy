@@ -221,7 +221,7 @@ export default function CorporateTrainingPage() {
               })),
             },
           },
-          faqSchema(FAQS, { answerBox: Boolean(shortAnswer) }),
+          faqSchema(FAQS),
         ]}
       />
 

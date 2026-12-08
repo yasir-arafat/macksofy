@@ -35,7 +35,6 @@ export function FAQAccordion({
               className="flex w-full items-center justify-between gap-4 py-5 text-left"
             >
               <span
-                data-speakable="faq-question"
                 className="font-semibold text-fg text-base sm:text-lg pr-4"
               >
                 {faq.q}
@@ -68,7 +67,6 @@ export function FAQAccordion({
             >
               <div className="overflow-hidden">
                 <div
-                  data-speakable="faq-answer"
                   className="pb-5 text-fg-muted leading-relaxed"
                 >
                   {faq.a}

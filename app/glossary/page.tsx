@@ -144,7 +144,6 @@ export default function GlossaryPage() {
                         )}
                       </h3>
                       <p
-                        data-speakable="definition"
                         className="mt-3 text-sm text-fg-muted leading-relaxed text-pretty"
                       >
                         {t.definition}

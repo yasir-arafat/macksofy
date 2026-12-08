@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { COURSES } from "@/content/courses";
 import { SERVICES } from "@/content/services";
 import { AUDITS } from "@/content/audits";
-import { POSTS } from "@/content/blog";
+import { POSTS, POSTS_PER_PAGE } from "@/content/blog";
 import { CITIES } from "@/content/cities";
 import { CASE_STUDIES } from "@/content/caseStudies";
 import { RESOURCES } from "@/content/resources";
@@ -71,6 +71,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     stat("/about", new Date("2026-11-08")),
     stat("/best-cybersecurity-company", new Date("2026-09-30")),
     stat("/blog", freshenBlog(latestPostDate)),
+    // Pagination pages are self-canonical and indexable. Their contents shift
+    // when a new post is published, so use the latest post date for lastmod.
+    ...Array.from(
+      { length: Math.max(0, Math.ceil(POSTS.length / POSTS_PER_PAGE) - 1) },
+      (_, index) => stat(`/blog/page/${index + 2}`, freshenBlog(latestPostDate)),
+    ),
     ...TOPIC_HUBS.map((hub) =>
       stat(`/blog/category/${hub.slug}`, rev(hub.updated, FALLBACK.topicHubs))
     ),
@@ -101,9 +107,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...INDUSTRIES.map((i) =>
       stat(`/industries/${i.slug}`, rev(i.updated, FALLBACK.industries))
     ),
-    stat("/locations", new Date("2026-08-09")),
+    stat("/locations", new Date("2026-12-08")),
     ...CITIES.map((c) =>
-      stat(`/locations/${c.slug}`, FALLBACK.cities)
+      stat(`/locations/${c.slug}`, rev(c.updated, FALLBACK.cities))
     ),
     ...SITEMAP_COMBO_PAIRS.map((p) =>
       stat(`/locations/${p.city}/${p.service}`, rev(p.updated, FALLBACK.combos))

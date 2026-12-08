@@ -276,9 +276,7 @@ export default function PentauditPage() {
               url: `${SITE.url}/contact#enquiry?interest=Pentaudit`,
             },
           },
-          // This page now renders an AnswerBox, so the FAQPage node may
-          // legitimately claim its speakable selector.
-          faqSchema(FAQS, { answerBox: Boolean(sa) }),
+          faqSchema(FAQS),
         ]}
       />
 

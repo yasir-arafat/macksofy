@@ -27,10 +27,9 @@ const COMBOS_BY_CITY = CITIES.map((c) => ({
 })).filter((g) => g.combos.length > 0);
 
 export const metadata = buildMetadata({
-  title:
-    "Locations — Cybersecurity Services in Mumbai · Delhi · Bengaluru · Hyderabad · Chennai · Pune",
+  title: "Cybersecurity Service Locations in India & UAE",
   description:
-    "CERT-In empanelled cybersecurity delivered across India's metros — city pages for Mumbai, Delhi NCR, Bengaluru, Hyderabad, Chennai and Pune.",
+    "Explore cybersecurity services across major Indian cities and the UAE, with city pages covering local industries, services and delivery details.",
   path: "/locations",
   keywords: [
     "cybersecurity company India locations",
@@ -76,8 +75,8 @@ export default function LocationsPage() {
               <span className="gradient-text">cybersecurity engagements.</span>
             </h1>
             <p className="mt-6 text-lg text-fg-muted text-pretty">
-              Macksofy is headquartered in Mumbai BKC, with a regional hub in
-              Hyderabad HITEC City and engagements across every Indian metro
+              Macksofy is headquartered in Mumbai BKC, with a regional office in
+              Ameerpet, Hyderabad and engagements across major Indian cities
               and the UAE. Each city page below covers the local regulators,
               industries, services and a representative anonymised case study.
             </p>

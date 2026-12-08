@@ -20,8 +20,7 @@ export interface CityServiceCombo {
    * SERP <title>, for headlines too long even for the 60-char absolute budget.
    * The headline stays the visible H1; this is only the line Google shows.
    * Keep BOTH the "<Service> in <City>" exact match and the trailing
-   * "· <local differentiator>" clause — that clause is the only thing telling
-   * 73 near-identical combo results apart. Omit when the headline itself fits.
+   * "· <local differentiator>" clause. Omit when the headline itself fits.
    */
   seoTitle?: string;
   /** Hero sub-line, 1 short paragraph (~140-160 chars). */
@@ -32,7 +31,7 @@ export interface CityServiceCombo {
   buyerConcerns: string[];
   /** 5-6 differentiators specific to this combo (each 1-2 sentences). */
   differentiators: string[];
-  /** ≤160 char meta description, keyword-led. */
+  /** Page-specific meta description. */
   seoDescription: string;
   /** 6-10 long-tail keyword variants for this combo. */
   keywords: string[];
@@ -566,6 +565,7 @@ export const COMBOS: CityServiceCombo[] = [
   // 4 ─ Hyderabad · VAPT ────────────────────────────────────────────────
   {
     citySlug: "hyderabad",
+    updated: "2026-12-08",
     serviceSlug: "vapt",
     headline: "VAPT Services in Hyderabad · Pharma & IT",
     lead: "CERT-In empanelled VAPT for HITEC City SaaS, Genome Valley pharma R&D and Telangana IT-services majors — built around regulated-data flows.",
@@ -574,7 +574,7 @@ export const COMBOS: CityServiceCombo[] = [
       "For pharma and CRO clients in Genome Valley and the Patancheru belt, we focus on regulated-data flows end-to-end: clinical-trial portals (eCRF, EDC), eTMF systems, lab-instrument integrations (Empower, LabSolutions, OpenLAB CDS), the LIMS and the segregation between R&D networks and corporate IT. Findings are mapped to 21 CFR Part 11 (electronic-records and electronic-signature controls), GxP data-integrity ALCOA+ principles, EU GMP Annex 11 (computerised systems) and the WHO TRS 1019 Annex 4 guidance on data integrity. The same VAPT closes the next FDA Pre-Approval Inspection or EMA mock-audit cycle, which the QA director cares about far more than the IT director.",
       "Lab-instrument testing is a Hyderabad specialty. Most pharma engagements include a walk-through of at least one QC lab — HPLC, GC, dissolution-tester and balance integrations into the LIMS or CDS. Common findings: shared local-admin credentials on the analytical workstation, USB-mass-storage policy gaps that allow raw-data exfiltration, audit-trail-disable paths on the chromatography software, and time-synchronisation drift between the instrument workstation and the LIMS server that breaks ALCOA+ contemporaneity. These do not appear in a Burp Suite report. We run them as guided walk-throughs with a QA witness and document the evidence in 21 CFR Part 11 §11.10(e) terms.",
       "For HITEC City and Gachibowli SaaS and IT-services clients in Cyber Towers, Mindspace, Raheja Mindspace, Hitech City Phase 2 and the Q City / Wave Rock belt, scopes look more like the Bengaluru pattern — multi-tenant SaaS authz, customer-data isolation, vendor-API trust chains — but with a strong overlay of US-healthcare and US-BFSI client-imposed control catalogues passed down from US/EU parents. Reports map to SOC 2 Type II CC controls, ISO 27001:2022 Annex A and (where US healthcare data is in scope) HIPAA Security Rule §164.308–312 administrative, physical and technical safeguards.",
-      "Senior consultants fly from Mumbai BKC via the BOM-HYD morning flight; for Hyderabad-resident lead support we draw from the South India regional hub in HITEC City itself, which keeps onsite cadence inside two hours for any Madhapur, Gachibowli, Banjara Hills, Kondapur or Genome Valley location. Most pharma VAPTs run 4-5 weeks with at least two onsite plant or R&D-site visits; SaaS scopes complete in 3-4 weeks; full-suite pharma engagements that touch corporate IT plus R&D plus QC lab integrations stretch to 6-8 weeks. We re-test critical findings inside the remediation window at no extra cost.",
+      "Senior consultants fly from Mumbai BKC via the BOM-HYD morning flight; for Hyderabad-resident lead support we draw from the South India regional office in Ameerpet, which keeps onsite cadence inside two hours for any Madhapur, Gachibowli, Banjara Hills, Kondapur or Genome Valley location. Most pharma VAPTs run 4-5 weeks with at least two onsite plant or R&D-site visits; SaaS scopes complete in 3-4 weeks; full-suite pharma engagements that touch corporate IT plus R&D plus QC lab integrations stretch to 6-8 weeks. We re-test critical findings inside the remediation window at no extra cost.",
       "Hyderabad pharma procurement is unusual: the IT head proposes the SoW, the QA director approves it (because 21 CFR Part 11 and ALCOA+ live in QA's jurisdiction), and the head of plant operations signs off if any GMP-validated system is in scope. We size proposals around that triangle and write the executive summary in QA-readable language — not 'CVSS 7.4 SSRF in eTMF' but 'electronic-record integrity exposure on the eTMF audit-trail path; FDA inspection risk Category-1; remediation closes 21 CFR Part 11 §11.10(e)'. Every finding is dated against the next FDA / EMA / DCGI inspection on the QA calendar so the team knows which gaps must close before which inspection.",
       "For HITEC City SaaS and IT-services clients, procurement closes through the CTO and AppSec lead, sometimes with a US-headquartered parent's CISO copied for the larger GCCs. We sync the report to the next enterprise-procurement cycle and ship a sanitised vendor pack alongside the technical findings. Where the client also operates a parallel pharma-data scope (a CRO running a SaaS clinical-trial-management platform, for example), we shift methodology between SaaS-style and pharma-style scoping in the same engagement so the QA and AppSec functions get one report rather than two contradictory ones.",
       "Genome Valley clients almost universally now run a parallel DPDP Act readiness track on clinical-trial-participant data. We layer DPDP RoPA mapping and consent-flow testing into the pharma VAPT — informed-consent capture, withdrawal-of-consent propagation back through the eTMF, and the cross-border-transfer evidence that DPDP §16 now requires for sponsor-data flows back to the US or EU CRO parent.",
@@ -593,7 +593,7 @@ export const COMBOS: CityServiceCombo[] = [
     differentiators: [
       "Two distinct methodology playbooks — pharma / CRO (21 CFR Part 11, ALCOA+, Annex 11) vs SaaS / IT-services (OWASP ASVS, SOC 2, ISO 27001:2022) — same firm, no template re-use.",
       "Lab-instrument and CDS walk-throughs (Empower, LabSolutions, OpenLAB) with QA witness and ALCOA+ documented evidence — not a generic web pentest relabelled.",
-      "Hyderabad regional hub in HITEC City means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and the Genome Valley pharma belt.",
+      "Hyderabad regional office in Ameerpet means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and the Genome Valley pharma belt.",
       "Findings dated against the next FDA / EMA / DCGI inspection on the QA calendar — remediation priorities mirror the inspection clock, not the IT change calendar.",
       "DPDP §16 cross-border-transfer overlay built into the pharma VAPT for sponsor-data flows back to US/EU CRO parents.",
     ],
@@ -613,7 +613,7 @@ export const COMBOS: CityServiceCombo[] = [
     stats: [
       { value: "70+", label: "South India engagements" },
       { value: "<2 hrs", label: "Onsite SLA in city" },
-      { value: "Local hub", label: "HITEC City based" },
+      { value: "Local office", label: "Ameerpet based" },
       { value: "QA + IT", label: "Dual-signoff playbook" },
     ],
     methodology: [
@@ -715,7 +715,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         q: "How quickly can you be onsite at our Shameerpet R&D site or our Genome Valley CRO?",
-        a: "Inside two hours from our HITEC City regional hub. Genome Valley sites are typically a 40-minute drive from Madhapur. For Patancheru API plants we plan a half-day onsite block with the QA team in advance.",
+        a: "Inside two hours from our Ameerpet office. Genome Valley sites are typically a 40-minute drive from Madhapur. For Patancheru API plants we plan a half-day onsite block with the QA team in advance.",
       },
       {
         q: "Do you handle DPDP §16 cross-border-transfer evidence for our sponsor data going back to the US CRO parent?",
@@ -3771,7 +3771,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "hyderabad",
     serviceSlug: "managed-soc",
-    updated: "2026-09-29",
+    updated: "2026-12-08",
     headline: "Managed SOC in Hyderabad · Pharma, GCC & HITEC City",
     lead: "24×7 SIEM-led managed SOC for Hyderabad pharma, US-healthcare GCCs and HITEC City SaaS — GxP, HIPAA and DPDP-aware detection content.",
     body: [
@@ -3779,7 +3779,7 @@ export const COMBOS: CityServiceCombo[] = [
       "The operating model is SIEM-led, EDR-aware and identity-grounded. The customer's existing SIEM (Splunk Enterprise Security, Microsoft Sentinel, IBM QRadar, Elastic Security, Sumo Logic Cloud SIEM) is the primary canvas and Macksofy ships custom detection content into it on day one. EDR (CrowdStrike Falcon, SentinelOne, Microsoft Defender for Endpoint, Trellix) and IDP (Okta, Microsoft Entra ID, Auth0, Google Workspace, AWS Cognito) telemetry feeds the SIEM. We do not insist on a Macksofy-proprietary SIEM — vendor lock-in is the buyer's risk to manage. We ship our detection-content library in vendor-native rule format (SPL for Splunk ES, KQL for Sentinel, ESQL for Elastic, AQL for QRadar) so the customer keeps full ownership.",
       "Pharma-specific detection content is the headline capability. Our Genome Valley library has 140+ pre-built use-cases — eTMF audit-trail disable attempts, ALCOA+ contemporaneity drift, LIMS data-export spike anomalies, CDS workstation (Empower / LabSolutions / OpenLAB) credential-share detection, HPLC time-sync drift correlated to instrument-workstation login, USB-mass-storage policy bypass on QC lab endpoints, and the regulated-data-egress paths that USFDA inspectors prioritise. Every use-case maps to 21 CFR Part 11 §11.10 clauses or EU GMP Annex 11 paragraphs so the QA director sees the evidence in the language they read.",
       "HITEC City SaaS and US-healthcare GCC content is the second library — built for SOC 2 Type II CC7 evidence and HIPAA Security Rule monitoring. Multi-tenant authz anomaly detection (tenant-A-accessing-tenant-B patterns), OAuth-and-SAML federation anomaly, JWT algorithm-confusion attempts, AWS / GCP IAM anomaly (assume-role spikes, Pass Role abuse, KMS key-policy modification), CI/CD pipeline anomaly (GitHub Actions OIDC token abuse, GitLab runner privilege spikes) and the customer-data-egress paths that SOC 2 auditors and US-healthcare procurement teams look for. Every use-case maps to SOC 2 CC6 / CC7 / CC8 + HIPAA §164.308–312 control IDs.",
-      "Tier structure is calibrated to Hyderabad demand. Tier-1 (24×7 analyst) handles alert triage, false-positive suppression and the standard incident-response runbooks. Tier-2 (8×5 senior analyst) handles complex correlation, threat-hunting and the deeper investigative work. Tier-3 (on-call DFIR specialist) handles confirmed incidents, malware-reverse and the post-incident forensics. The Hyderabad regional hub at HITEC City means Tier-2 and Tier-3 are physically resident in the city — pharma plant or HITEC City office onsite arrival inside two hours, Genome Valley onsite inside 90 minutes. For US-healthcare GCC clients with US-parent reporting needs, we maintain a US-hour-aligned shift handover with the customer's US SOC counterpart.",
+      "Tier structure is calibrated to Hyderabad demand. Tier-1 (24×7 analyst) handles alert triage, false-positive suppression and the standard incident-response runbooks. Tier-2 (8×5 senior analyst) handles complex correlation, threat-hunting and the deeper investigative work. Tier-3 (on-call DFIR specialist) handles confirmed incidents, malware-reverse and the post-incident forensics. The Hyderabad regional office in Ameerpet means Tier-2 and Tier-3 are physically resident in the city — pharma plant or HITEC City office onsite arrival inside two hours, Genome Valley onsite inside 90 minutes. For US-healthcare GCC clients with US-parent reporting needs, we maintain a US-hour-aligned shift handover with the customer's US SOC counterpart.",
       "DPDP Act §16 cross-border-transfer monitoring is a 2026 differentiator. Pharma sponsors based in the US or EU now require their Indian CRO and pharma R&D partners to maintain monitoring evidence of where regulated personal data flows — explicit detection content for sponsor-data egress from the Indian estate, consent-flow integrity monitoring on eTMF withdrawals, and the cross-border-transfer-control evidence DPDP §16 demands. The Macksofy Hyderabad SOC ships this monitoring as part of the base detection-content library.",
       "Procurement reality matters. Hyderabad pharma engagements close through the IT head and the QA director (because anything touching eTMF or LIMS is QA-jurisdictional), often with the plant operations head copied if OT systems are in scope. HITEC City SaaS and US-healthcare GCC procurement closes through the CISO and the AppSec lead, sometimes with the US parent's regional CISO copied. We size the SoW to match — a fixed-fee monthly retainer with a clear bring-your-own-SIEM model, three tiered analyst layers, monthly executive summary, quarterly board pack and a half-yearly purple-team exercise.",
       "Onboarding cadence is structured. Day 0-7 — joint kickoff (HITEC City onsite for SaaS / GCC, plant-onsite for pharma), telemetry source inventory, SIEM access provisioning. Day 8-21 — detection-content shipment, baseline tuning, false-positive suppression. Day 22-30 — go-live, first executive summary, runbook review with the customer's IT and (for pharma) QA team. Steady-state — monthly executive summary, quarterly board pack, half-yearly purple-team exercise with the Macksofy red-team bench, and an annual SOC 2 Type II + HIPAA evidence-pack delivery for the customer's compliance team.",
@@ -3791,7 +3791,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Multi-tenant authz anomaly, OAuth / SAML federation anomaly and IAM-spike detection",
       "DPDP Act §16 cross-border-transfer monitoring for sponsor-data egress",
       "Tiered analyst structure — T1 24×7, T2 8×5, T3 on-call DFIR with onsite SLA",
-      "HITEC City Tier-2/3 residency for sub-two-hour onsite arrival",
+      "Hyderabad Tier-2/3 residency for sub-two-hour onsite arrival",
       "US-hour shift-handover for US-parent reporting cadence",
       "Monthly exec summary, quarterly board pack, half-yearly purple-team and annual SOC 2 / HIPAA evidence pack",
     ],
@@ -3818,7 +3818,7 @@ export const COMBOS: CityServiceCombo[] = [
     stats: [
       { value: "24×7", label: "Continuous monitoring" },
       { value: "140+", label: "Pharma use-cases shipped" },
-      { value: "<2 hrs", label: "Onsite SLA from HITEC City" },
+      { value: "<2 hrs", label: "Hyderabad onsite SLA" },
       { value: "BYO-SIEM", label: "No vendor lock-in" },
     ],
     methodology: [
@@ -3828,7 +3828,7 @@ export const COMBOS: CityServiceCombo[] = [
           "Joint kickoff with IT head + QA director (pharma) or CISO + AppSec lead (SaaS / GCC)",
           "Detection-content library selection — pharma library, SaaS / HIPAA library or both",
           "SIEM platform confirmation (Splunk ES / Sentinel / QRadar / Elastic / Sumo) and access provisioning",
-          "Tier structure agreement — T1 24×7, T2 8×5, T3 on-call DFIR; HITEC City onsite SLA codified",
+          "Tier structure agreement — T1 24×7, T2 8×5, T3 on-call DFIR; Hyderabad onsite SLA codified",
         ],
       },
       {
@@ -3853,7 +3853,7 @@ export const COMBOS: CityServiceCombo[] = [
         phase: "04 · Steady-State Operation",
         activities: [
           "24×7 Tier-1 triage with documented SLA per severity tier",
-          "Tier-2 threat-hunting and complex correlation 8×5 with HITEC City residency",
+          "Tier-2 threat-hunting and complex correlation 8×5 with Hyderabad residency",
           "Tier-3 DFIR on-call with sub-two-hour onsite SLA across South India",
           "US-hour shift handover for US-parent reporting cadence where applicable",
         ],
@@ -3928,7 +3928,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         q: "How fast can you be onsite at our Patancheru API plant or Shameerpet R&D site?",
-        a: "Inside two hours from our HITEC City regional hub for Madhapur / Gachibowli / Banjara Hills / Kondapur. Genome Valley sites are typically 40 minutes from Madhapur. Patancheru and Bachupally are 90 minutes. For confirmed incidents the Tier-3 DFIR specialist mobilises immediately on receipt of escalation.",
+        a: "Inside two hours from our Ameerpet office for Madhapur / Gachibowli / Banjara Hills / Kondapur. Genome Valley sites are typically 40 minutes from Madhapur. Patancheru and Bachupally are 90 minutes. For confirmed incidents the Tier-3 DFIR specialist mobilises immediately on receipt of escalation.",
       },
       {
         q: "What is the onboarding timeline from PO to go-live?",
@@ -3942,11 +3942,12 @@ export const COMBOS: CityServiceCombo[] = [
   // ─────────────────────────────────────────────────────────────────────
   {
     citySlug: "hyderabad",
+    updated: "2026-12-08",
     serviceSlug: "cloud-security",
     headline: "Cloud Security in Hyderabad · AWS, Azure & GCP",
     lead: "Cloud security for Hyderabad pharma GxP-on-cloud, HITEC City SaaS and US-healthcare GCCs — CSPM, identity, IaC and shared-responsibility.",
     body: [
-      "Hyderabad cloud-security demand has three sharply different buyer profiles and a generic 'cloud audit' template misses all three. Genome Valley pharma is moving GxP-validated workloads to qualified AWS / Azure references (Veeva-on-cloud, Benchling, Empower-on-AWS pilots) and needs validation-state preservation evidence the regulator will accept. HITEC City SaaS startups are running cloud-native multi-tenant architectures and need OWASP cloud-native security verification plus SOC 2 Type II evidence. US-healthcare GCCs in Gachibowli and Q City are running customer-data workloads under HIPAA Business Associate obligations and need monitoring + IAM-hygiene + Business Associate Agreement-compatible operational evidence. Macksofy serves all three from the HITEC City regional hub with separate playbooks.",
+      "Hyderabad cloud-security demand has three sharply different buyer profiles and a generic 'cloud audit' template misses all three. Genome Valley pharma is moving GxP-validated workloads to qualified AWS / Azure references (Veeva-on-cloud, Benchling, Empower-on-AWS pilots) and needs validation-state preservation evidence the regulator will accept. HITEC City SaaS startups are running cloud-native multi-tenant architectures and need OWASP cloud-native security verification plus SOC 2 Type II evidence. US-healthcare GCCs in Gachibowli and Q City are running customer-data workloads under HIPAA Business Associate obligations and need monitoring + IAM-hygiene + Business Associate Agreement-compatible operational evidence. Macksofy serves all three from the Ameerpet office with separate playbooks.",
       "Pharma cloud-security in Hyderabad is the most specialised lane. The validation-state question dominates everything else — does the cloud workload preserve the GxP validation evidence the regulator inspected when the system was first qualified, and can the cloud provider's shared-responsibility model be evidenced in the format USFDA inspectors accept? We map the workload's Annex 11 / 21 CFR Part 11 control surface onto the AWS / Azure / GCP shared-responsibility matrix, identify where customer-managed encryption keys are required (KMS / Key Vault / Cloud KMS), and ship a validation-state-preserved-on-cloud evidence pack the customer's QA team can submit to inspectors. AWS Life Sciences references, Azure for FDA-regulated workloads and GCP's Healthcare APIs each carry distinct validation profiles we have implemented.",
       "HITEC City SaaS cloud-security follows the OWASP Cloud-Native Application Security Top 10 (2024) as the default catalogue. CSPM (Cloud Security Posture Management) integration with Wiz, Lacework, Prisma Cloud or the customer's native tooling (AWS Security Hub, Azure Defender for Cloud, GCP Security Command Center). IAM hygiene exercises — Pass Role discovery, role-assumption chain analysis, KMS key-policy review, Lambda-and-Cloud-Run execution-role audit, Service Account hygiene on GCP. IaC scanning (Checkov, tfsec, KICS, Snyk IaC) integrated into the customer's GitHub Actions or GitLab CI pipeline with policy-as-code (OPA / Conftest / Sentinel) for guardrails.",
       "Identity is the single most consequential cloud-security control surface and Hyderabad clients are systematically under-invested here. Most HITEC City SaaS startups run hybrid identity (Microsoft Entra ID federated with on-premises AD via AD Connect, or Okta as the central IDP with downstream cloud account federation). We exercise the federation trust path end-to-end — SCIM trust, SAML metadata signing, OIDC discovery integrity, Conditional Access bypass paths, MFA fatigue / push-bombing resistance, and the privileged-access path into the cloud root or management account that almost always exists. The deliverable is an identity-controls-improvement roadmap dated against the next SOC 2 Type II audit cycle.",
@@ -3990,7 +3991,7 @@ export const COMBOS: CityServiceCombo[] = [
       { value: "AWS · Azure · GCP", label: "Multi-cloud bench" },
       { value: "OWASP CN Top 10", label: "Default catalogue" },
       { value: "Validation-state", label: "Pharma evidence pack" },
-      { value: "HITEC City", label: "Regional hub" },
+      { value: "Ameerpet", label: "Regional office" },
     ],
     methodology: [
       {
@@ -4811,7 +4812,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Auto OEM Tier-1 supplier content is the second pillar. The Sriperumbudur / Oragadam / Maraimalai Nagar auto belt hosts Hyundai's largest Indian plant, Ford's former Chennai plant (now Tata Passenger Vehicles), Renault-Nissan Alliance, BMW India, Daimler Trucks India, and a large supplier base feeding Volkswagen / Audi / Mercedes-Benz / Toyota / Honda procurement. The detection-content library mirrors our Pune SOC's OT library — IEC-62443-3-3 SR / SL mapping, Purdue-Level segmentation event detection, OPC UA / Modbus / EtherNet/IP / PROFINET protocol anomaly, IT-to-OT lateral movement detection — calibrated to the Chennai cluster's specific platforms (Hyundai's Korean platform stack differs from Pune's German-stack auto OEMs).",
       "OMR SaaS content layers in the SaaS / fintech / product playbook from our Hyderabad and Bengaluru libraries. Multi-tenant authz anomaly, OAuth / SAML federation anomaly, IAM-spike detection (Pass Role abuse, KMS key-policy modification, Lambda execution-role lateral), CI/CD pipeline anomaly (GitHub Actions OIDC abuse, GitLab runner privilege) and customer-data-egress detection. SOC 2 Type II CC7 evidence is produced on demand. OMR SaaS unicorns operating internationally also get DPDP §16 cross-border-transfer monitoring as a base deliverable.",
       "TNeGA and state-government scope adds a fourth playbook layer. Tamil Nadu e-Governance Authority (TNeGA), Aavin Dairy, Tamil Nadu state PSUs and adjacent state IT-services contractors face CERT-In + DPDP + Tamil-language data-handling requirements. Detection content for state-government scope covers citizen-portal anomaly, Tamil-language frontend abuse, Aadhaar AUA / KUA integration anomaly (for state-portal Aadhaar-enabled services), and the TNeGA-specific monitoring expectations. State-government SOC engagements typically include Tamil-language documentation deliverables alongside English.",
-      "Tier structure is calibrated to Chennai geography. Tier-1 (24×7 SIEM triage) operates from Mumbai BKC and Hyderabad HITEC City SOC floors. Tier-2 (8×5 senior analyst) operates from Mumbai BKC with a Hyderabad senior overlap during South India working-hours plus a Chennai-resident senior for multi-quarter PSU bank programmes. Tier-3 (on-call DFIR specialist) mobilises from Mumbai or Hyderabad — Mumbai → MAA flight is 90 minutes, Hyderabad → MAA flight is 60 minutes, drive-time from MAA to OMR is 45 minutes and to Sriperumbudur is 90 minutes. Onsite SLA at any OMR, Tidel Park, Velachery, Sriperumbudur, Oragadam or Chennai central client site is 6 hours from escalation.",
+      "Tier structure is calibrated to Chennai geography. Tier-1 (24×7 SIEM triage) operates from Mumbai BKC and Hyderabad SOC teams. Tier-2 (8×5 senior analyst) operates from Mumbai BKC with a Hyderabad senior overlap during South India working-hours plus a Chennai-resident senior for multi-quarter PSU bank programmes. Tier-3 (on-call DFIR specialist) mobilises from Mumbai or Hyderabad — Mumbai → MAA flight is 90 minutes, Hyderabad → MAA flight is 60 minutes, drive-time from MAA to OMR is 45 minutes and to Sriperumbudur is 90 minutes. Onsite SLA at any OMR, Tidel Park, Velachery, Sriperumbudur, Oragadam or Chennai central client site is 6 hours from escalation.",
       "Procurement reality matters. Chennai PSU bank SOC engagements close through the GM-IT, the CISO and the bank's board-IT-committee secretary, with milestone payments tied to CAG audit cycles per PSU procurement convention. Auto OEM Tier-1 supplier SOC closes through the IT head, the plant operations head and (for foreign-OEM-customer scopes) the customer's regional cyber-security function. OMR SaaS closes through the CTO and head of SRE / cloud-engineering in a single weekly sync. State-government engagements close through the procuring department's IT head with TN-eGA panel routing. Engagement length is typically 12-24 months for PSU bank SOC retainers and 12 months for the other lanes.",
     ],
     buyerConcerns: [
@@ -4883,7 +4884,7 @@ export const COMBOS: CityServiceCombo[] = [
       {
         phase: "04 · Steady-State Operation",
         activities: [
-          "24×7 Tier-1 triage from Mumbai BKC + Hyderabad HITEC City SOC floors",
+          "24×7 Tier-1 triage from Mumbai BKC + Hyderabad SOC teams",
           "Tier-2 threat-hunting and complex correlation 8×5 with Chennai-resident senior for PSU bank scope",
           "Tier-3 DFIR on-call with 6-hour Chennai mobilisation from Mumbai or Hyderabad",
           "TNeGA / state-government scope: Tamil-language daily handover briefing where required",
@@ -5315,18 +5316,19 @@ export const COMBOS: CityServiceCombo[] = [
   // ─────────────────────────────────────────────────────────────────────
   {
     citySlug: "hyderabad",
+    updated: "2026-12-08",
     serviceSlug: "penetration-testing",
     headline: "Penetration Testing in Hyderabad · Pharma & SaaS",
     lead: "Scenario-led pentests for Hyderabad pharma R&D, HITEC City SaaS and US-healthcare GCCs — regulated-data-flow + cloud-native objectives.",
     body: [
-      "Hyderabad penetration testing is shaped by the same bimodal buyer reality that defines our Hyderabad VAPT and SOC work — Genome Valley pharma + Patancheru / Bachupally formulation belt on one side, HITEC City SaaS + US-healthcare GCC on the other. The difference between Hyderabad pentest and Hyderabad VAPT is scope philosophy. VAPT is checklist-driven and regulator-format. Pentest is objective-led and scenario-driven. The two playbooks live in the same firm with two different methodology stacks, and the senior consultant selects the right one at kickoff based on the buyer's question. Macksofy's Hyderabad regional hub at HITEC City makes both playbooks reachable within two hours of any pharma plant or HITEC City office.",
+      "Hyderabad penetration testing is shaped by the same bimodal buyer reality that defines our Hyderabad VAPT and SOC work — Genome Valley pharma + Patancheru / Bachupally formulation belt on one side, HITEC City SaaS + US-healthcare GCC on the other. The difference between Hyderabad pentest and Hyderabad VAPT is scope philosophy. VAPT is checklist-driven and regulator-format. Pentest is objective-led and scenario-driven. The two playbooks live in the same firm with two different methodology stacks, and the senior consultant selects the right one at kickoff based on the buyer's question. Macksofy's Hyderabad regional office in Ameerpet makes both playbooks reachable within two hours of any pharma plant or HITEC City office.",
       "Pharma pentest objectives are specific to regulated-data flows. The buyer question is not 'find vulnerabilities in our eTMF' — that is the VAPT question. The pentest question is 'if a motivated actor wanted to corrupt our clinical-trial data integrity ahead of the next FDA Pre-Approval Inspection, how would they do it and would we catch them?'. The objective shapes the engagement — initial access via spear-phish against the QA director's office or via a vendor-portal compromise on the LIMS or CDS vendor's portal, post-exploitation via the QC lab workstation network into the LIMS data-export path, and the controlled-stop at the data-integrity boundary (no actual tampering, evidence-via-screenshot-plus-hash).",
       "Lab-instrument workstation pentest is a Hyderabad pentest specialty that complements our VAPT walk-through methodology. HPLC, GC, dissolution-tester and balance instrument workstations integrated into LIMS or CDS (Empower, LabSolutions, OpenLAB CDS, Chromeleon) — these are valid initial-access and lateral-movement footholds in a pharma pentest scenario. Shared local-admin credentials on the analytical workstation, USB-mass-storage policy gaps, audit-trail-disable paths on the chromatography software, time-synchronisation drift, and the analytical-data-server lateral-movement path into the LIMS network. Pentest walk-throughs are done with a QA witness and the evidence is documented in 21 CFR Part 11 §11.10(e) terms.",
       "SaaS pentest objectives in Hyderabad mirror the Bengaluru pattern but with strong US-healthcare / US-BFSI parent control overlay. The scope often targets the multi-tenant authz, the IAM Pass Role chain, the GitHub Actions OIDC trust path, and the customer-data-egress paths that US enterprise customers care about. For US-healthcare GCC scopes on Gachibowli or Q City, the pentest objective frequently includes a controlled HIPAA Security Rule §164.308-312 path traversal — the parent's compliance function uses the engagement as the annual HIPAA penetration-test attestation.",
       "Identity is the third Hyderabad pentest pillar. Pharma clients run hybrid identity (on-premises AD federated to Azure AD or Okta) with multiple regional-language Bhashini frontends, lab-network-isolated identity domains, and CRO-sponsor-side federated identity for clinical-trial-portal access. SaaS clients run more conventional Okta or Microsoft Entra ID-federated topologies. Both have non-trivial privilege-escalation paths — ADCS misconfigurations on the on-premises forest, AD Connect privilege spikes on the AAD-side, and the SCIM-provisioning impersonation paths that enterprise-customer-driven SaaS exposes.",
       "Procurement reality matters. Pharma pentest engagements close through the IT head and the QA director with the head of QC or plant operations copied if lab-instrument scope is included. The scope is signed only after the QA team confirms validation-state preservation and the inspection-defence rehearsal pack covers the post-engagement evidence trail. SaaS / GCC pentest closes through the CTO and AppSec lead, sometimes with the US parent's regional CISO copied for the larger GCCs. Engagement letters include trespass-and-deception waivers, QA-witness scheduling and (for GMP-validated lab-instrument scope) explicit no-state-alteration acknowledgement.",
       "DPDP §16 cross-border-transfer evidence is layered into every Hyderabad pentest. Pharma sponsor-data flows back to US or EU CRO parents, SaaS customer data flows to global customer base, US-healthcare GCC PHI flows back to US-parent. Each requires DPDP §16 cross-border-transfer-control evidence. The pentest documents the cross-border-data-flow paths exercised in the engagement and the contractual-safeguard reference per flow.",
-      "Onsite cadence is dictated by Hyderabad geography. HITEC City regional hub means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and the Genome Valley pharma belt. Patancheru / Bachupally / Shameerpet sites are 60-90 minutes from the hub. Pharma pentest engagements typically run 5-6 weeks with two onsite legs (kickoff at the QA director's office, closing readout at the IT director's office). SaaS pentest engagements run 3-4 weeks with one HITEC City kickoff onsite. For US-healthcare GCC engagements with US-parent reporting needs, the closing readout includes a virtual call with the US parent's regional CISO.",
+      "Onsite cadence is dictated by Hyderabad geography. Ameerpet office means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and the Genome Valley pharma belt. Patancheru / Bachupally / Shameerpet sites are 60-90 minutes from the hub. Pharma pentest engagements typically run 5-6 weeks with two onsite legs (kickoff at the QA director's office, closing readout at the IT director's office). SaaS pentest engagements run 3-4 weeks with one HITEC City kickoff onsite. For US-healthcare GCC engagements with US-parent reporting needs, the closing readout includes a virtual call with the US parent's regional CISO.",
     ],
     buyerConcerns: [
       "Pharma vs SaaS playbook selection — two distinct methodology stacks under one firm",
@@ -5344,7 +5346,7 @@ export const COMBOS: CityServiceCombo[] = [
       "US-healthcare GCC HIPAA pentest attestation in the same engagement — controlled §164.308-312 path traversal accepted as the annual HIPAA penetration-test attestation by US-parent compliance.",
       "Hybrid identity pentest depth — ADCS / AD Connect / Okta / Entra ID privilege paths exercised in one engagement.",
       "DPDP §16 cross-border-transfer evidence as base deliverable for pharma sponsor / SaaS customer / US-PHI flows.",
-      "HITEC City regional hub means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley.",
+      "Ameerpet office means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley.",
     ],
     seoDescription:
       "Scenario-led penetration testing in Hyderabad for pharma R&D, HITEC City SaaS and US-healthcare GCCs. Regulated-data-flow + cloud-native objectives.",
@@ -5361,7 +5363,7 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     stats: [
       { value: "Two playbooks", label: "Pharma + SaaS, one firm" },
-      { value: "<2 hrs", label: "HITEC City onsite SLA" },
+      { value: "<2 hrs", label: "Hyderabad onsite SLA" },
       { value: "QA-witnessed", label: "Lab-instrument walk-throughs" },
       { value: "5-6 wks", label: "Pharma engagement length" },
     ],
@@ -5468,7 +5470,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         q: "How fast can you mobilise to our Shameerpet R&D site or Genome Valley CRO?",
-        a: "Inside two hours from our HITEC City regional hub for Madhapur / Gachibowli / Banjara Hills / Kondapur. Genome Valley sites are typically 40-60 minutes from Madhapur. Patancheru / Bachupally / Shameerpet are 60-90 minutes. For sustained programmes we maintain a Hyderabad-resident senior with a local mobile.",
+        a: "Inside two hours from our Ameerpet office for Madhapur / Gachibowli / Banjara Hills / Kondapur. Genome Valley sites are typically 40-60 minutes from Madhapur. Patancheru / Bachupally / Shameerpet are 60-90 minutes. For sustained programmes we maintain a Hyderabad-resident senior with a local mobile.",
       },
       {
         q: "Will the report be QA-readable or only IT-readable?",
@@ -5486,6 +5488,7 @@ export const COMBOS: CityServiceCombo[] = [
   // ─────────────────────────────────────────────────────────────────────
   {
     citySlug: "hyderabad",
+    updated: "2026-12-08",
     serviceSlug: "web-application-security",
     headline: "Web Application Security in Hyderabad · Pharma SaaS & HITEC City",
     seoTitle: "Web Application Security in Hyderabad · Pharma & SaaS",
@@ -5498,7 +5501,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Pharma customer-facing portal AppSec is the fourth playbook layer. Top-5 generics in Hyderabad now run patient-engagement apps, eDetailing tablets, medical-information portals, sample-request portals and HCP-engagement platforms — application surfaces that handle personal data and (in some cases) protected-health information. DPDP Act compliance overlay applies, HIPAA applies where the app surface handles US-bound data, and 21 CFR Part 11 §11.30 applies where the application is part of a GxP open system. Each scope is reconciled with the customer's QA director (because the validation-state question can attach to any application that touches GxP data).",
       "Identity is the cross-cutting concern. Hyderabad clients run hybrid identity (on-premises AD federated to Azure AD / Okta / OneLogin) with multiple regional-language frontends, lab-network-isolated identity domains for pharma, and CRO-sponsor-side federated identity for clinical-trial-portal access. AppSec scope tests federation trust paths end-to-end — SCIM trust, SAML metadata signing, OIDC discovery integrity, JWT algorithm confusion at the API gateway, MFA-fatigue / push-bombing resistance and the privileged-access path discovery that almost always exists. Findings are dated against the next SOC 2 Type II + HIPAA review.",
       "Procurement reality matters. Clinical-trial SaaS and pharma customer-portal procurement closes through the IT head and the QA director, with the head of clinical operations or medical affairs copied depending on scope. HITEC City SaaS procurement closes through the CTO and AppSec lead in a single weekly sync. US-healthcare GCC procurement closes through the Indian CISO with the US parent's regional CISO copied; the engagement-letter clauses align to the US parent's third-party-AppSec standard. Pharma engagements layer in the QA-witness scheduling for any validated application; the no-state-alteration acknowledgement is standard.",
-      "Onsite cadence — HITEC City regional hub means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley. Patancheru / Bachupally / Shameerpet sites are 60-90 minutes from the hub. AppSec engagement length is typically 3-4 weeks for HITEC City SaaS scope, 4-5 weeks for clinical-trial SaaS, 4-5 weeks for US-healthcare GCC scope, and 5-6 weeks for pharma customer-portal scope with multi-surface coverage. Most engagements include one onsite kickoff and one onsite closing readout with the remainder running remote via the customer's preferred async channel.",
+      "Onsite cadence — Ameerpet office means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley. Patancheru / Bachupally / Shameerpet sites are 60-90 minutes from the hub. AppSec engagement length is typically 3-4 weeks for HITEC City SaaS scope, 4-5 weeks for clinical-trial SaaS, 4-5 weeks for US-healthcare GCC scope, and 5-6 weeks for pharma customer-portal scope with multi-surface coverage. Most engagements include one onsite kickoff and one onsite closing readout with the remainder running remote via the customer's preferred async channel.",
     ],
     buyerConcerns: [
       "Clinical-trial SaaS audit-trail-disable testing, ALCOA+ at the app layer and electronic-signature integrity",
@@ -5516,7 +5519,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Clinical-trial SaaS-specific findings (audit-trail disable, ALCOA+ at app layer, electronic-signature integrity, consent-flow integrity) that generic AppSec vendors do not test.",
       "HIPAA BAA-compatible operational evidence pack accepted by US-parent compliance without rework.",
       "QA-witness scheduling and no-state-alteration acknowledgement standard for GMP-validated application scope.",
-      "HITEC City regional hub — two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley.",
+      "Ameerpet office — two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley.",
     ],
     seoDescription:
       "OWASP ASVS L3 web application security in Hyderabad for clinical-trial SaaS, HITEC City product, US-healthcare GCC and pharma customer portals.",
@@ -5534,7 +5537,7 @@ export const COMBOS: CityServiceCombo[] = [
     stats: [
       { value: "Four playbooks", label: "Pharma SaaS + SaaS + GCC + customer-portal" },
       { value: "ASVS L3", label: "Default methodology" },
-      { value: "<2 hrs", label: "Onsite SLA from HITEC City" },
+      { value: "<2 hrs", label: "Hyderabad onsite SLA" },
       { value: "3-6 wks", label: "Typical engagement" },
     ],
     methodology: [
@@ -5648,7 +5651,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         q: "How fast can you mobilise to our HITEC City / Gachibowli office or our Genome Valley CRO?",
-        a: "Inside two hours from our HITEC City regional hub for Madhapur / Gachibowli / Banjara Hills / Kondapur. Genome Valley sites are typically 40-60 minutes from Madhapur. For multi-week pharma engagements with multiple onsite legs we schedule visits around the QA team's availability and plant shift schedules.",
+        a: "Inside two hours from our Ameerpet office for Madhapur / Gachibowli / Banjara Hills / Kondapur. Genome Valley sites are typically 40-60 minutes from Madhapur. For multi-week pharma engagements with multiple onsite legs we schedule visits around the QA team's availability and plant shift schedules.",
       },
     ],
   },
@@ -5658,6 +5661,7 @@ export const COMBOS: CityServiceCombo[] = [
   // ─────────────────────────────────────────────────────────────────────
   {
     citySlug: "hyderabad",
+    updated: "2026-12-08",
     serviceSlug: "red-teaming",
     headline: "Red Teaming in Hyderabad · Pharma & US-Healthcare GCC",
     lead: "MITRE ATT&CK-aligned red-team engagements for Hyderabad pharma R&D, clinical-trial SaaS and US-healthcare GCCs — regulated-data-exfil objectives.",
@@ -5669,7 +5673,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Clinical-trial SaaS red-team engagements have a different shape. The customer-facing platform (sponsor-side or CRO-side) is the target surface. Multi-tenant sponsor-isolation, eTMF audit-trail integrity, EDC clinical-trial-data exfiltration, and (where applicable) the AI-investigator-assistant LLM surface. Adversary emulation is typically calibrated to sponsor-cyber-resilience expectations — most US pharma sponsors require their clinical-trial SaaS vendors to run an annual red-team with sponsor-data-exfil objectives. The deliverable doubles as the sponsor's annual cyber-resilience attestation.",
       "US-healthcare GCC red-team engagements align to US-parent adversary-simulation cadence — typically HITRUST CSF-aligned, parent-specific (Optum, UnitedHealth, Cigna, CVS Health each have their own internal red-team standards), and reported in the format the parent's compliance function expects. The engagement closes the parent's annual HIPAA penetration-test attestation and the HITRUST CSF e-3 control evidence. Onsite legs at Gachibowli or Q City include a virtual closing call with the US parent's regional CISO and (where applicable) the parent's adversary-emulation lead.",
       "Procurement reality matters. Pharma red-team engagements close through the CTO, the CISO and the QA director, often with the head of regulatory-affairs copied because of inspection-cycle alignment. Engagement letters include trespass-and-deception waivers, QA-witness scheduling for any lab-instrument scope, controlled-stop at the data-integrity boundary acknowledgement, and the no-state-alteration acknowledgement standard for GMP-validated systems. Clinical-trial SaaS engagements close through the CTO and head of customer security with the sponsor-side compliance function copied for sponsor-data-exfil objectives. US-healthcare GCC engagements close through the Indian CISO with the US parent's regional CISO and parent's adversary-emulation lead copied.",
-      "Onsite cadence — HITEC City regional hub means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley. Patancheru / Bachupally / Shameerpet are 60-90 minutes from the hub. Pharma red-team engagements typically run 6-8 weeks — 1 week threat-model and recon, 4-5 weeks active operations across all three estate types, 1-2 weeks reporting and inspection-defence rehearsal. Clinical-trial SaaS and US-healthcare GCC engagements run 5-6 weeks. All engagements include a paired detection-engineering analyst with the customer's blue-team for the closing week.",
+      "Onsite cadence — Ameerpet office means two-hour onsite SLA across Madhapur, Gachibowli, Banjara Hills, Kondapur and Genome Valley. Patancheru / Bachupally / Shameerpet are 60-90 minutes from the hub. Pharma red-team engagements typically run 6-8 weeks — 1 week threat-model and recon, 4-5 weeks active operations across all three estate types, 1-2 weeks reporting and inspection-defence rehearsal. Clinical-trial SaaS and US-healthcare GCC engagements run 5-6 weeks. All engagements include a paired detection-engineering analyst with the customer's blue-team for the closing week.",
     ],
     buyerConcerns: [
       "Pharma threat-actor emulation — APT41 / Lazarus / DarkSide / MuddyWater / FIN-style profiles",
@@ -5705,7 +5709,7 @@ export const COMBOS: CityServiceCombo[] = [
     stats: [
       { value: "MITRE ATT&CK", label: "Aligned operations" },
       { value: "Three-estate", label: "IT + R&D + QC lab" },
-      { value: "<2 hrs", label: "Onsite SLA from HITEC City" },
+      { value: "<2 hrs", label: "Hyderabad onsite SLA" },
       { value: "6-8 wks", label: "Pharma engagement length" },
     ],
     methodology: [
@@ -5815,7 +5819,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         q: "What is the engagement length and onsite cadence?",
-        a: "6-8 weeks for pharma three-estate engagements, 5-6 weeks for clinical-trial SaaS and US-healthcare GCC. HITEC City regional hub means two-hour onsite SLA across Madhapur / Gachibowli / Banjara Hills / Kondapur / Genome Valley. Patancheru / Bachupally / Shameerpet are 60-90 minutes from the hub. The closing week includes a paired detection-engineering analyst with the blue-team for purple-team integration.",
+        a: "6-8 weeks for pharma three-estate engagements, 5-6 weeks for clinical-trial SaaS and US-healthcare GCC. Ameerpet office means two-hour onsite SLA across Madhapur / Gachibowli / Banjara Hills / Kondapur / Genome Valley. Patancheru / Bachupally / Shameerpet are 60-90 minutes from the hub. The closing week includes a paired detection-engineering analyst with the blue-team for purple-team integration.",
       },
       {
         q: "Do you align findings to our FDA / EMA / DCGI inspection calendar?",
@@ -6348,7 +6352,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "noida",
     serviceSlug: "managed-soc",
-    updated: "2026-09-29",
+    updated: "2026-12-08",
     headline: "Managed SOC in Noida · Fintech, Payment Aggregators & GCC",
     lead: "24×7 SOC for Noida fintechs, RBI PA-PG licensees, Sector 132 foreign-bank GCCs and Yotta NM1 tenants — RBI-aligned, parent-customer cadence.",
     body: [
@@ -6721,7 +6725,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Chennai-resident senior analyst for multi-quarter PSU bank programmes; Tamil-language documentation for state-government scope.",
       "Cooperative bank first-time-engagement starter SoW with plain-English executive summary and 90-day pre-inspection rehearsal block.",
       "Korean / German / Japanese-OEM-platform-specific calibration — Hyundai Korean stack, Renault-Nissan French / Japanese stack, BMW German stack each calibrated separately.",
-      "Mumbai BKC and Hyderabad HITEC City dual-anchor team — 60-90 minute flight to MAA from either; embedded Chennai senior for sustained programmes.",
+      "Mumbai and Hyderabad dual-city team — 60-90 minute flight to MAA from either; embedded Chennai senior for sustained programmes.",
     ],
     seoDescription:
       "CERT-In empanelled VAPT in Chennai for PSU banks, Sriperumbudur auto OEMs, OMR SaaS and TNeGA.",
@@ -7900,7 +7904,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "dubai",
     serviceSlug: "managed-soc",
-    updated: "2026-09-29",
+    updated: "2026-12-08",
     headline: "Managed SOC in Dubai · DESC ISR, DIFC & DFSA-aligned",
     lead: "24×7 SOC for Dubai BFSI, DIFC fintech, hospitality majors and Smart Dubai operators — DESC ISR v2 + DFSA + DIFC DP Law detection content.",
     body: [
@@ -10588,11 +10592,12 @@ export const COMBOS: CityServiceCombo[] = [
 // ── Hyderabad · AI / LLM Security Testing ──────────────────────────
   {
     citySlug: "hyderabad",
+    updated: "2026-12-08",
     serviceSlug: "ai-pentesting",
     headline: "AI / LLM Security Testing in Hyderabad · HITEC City",
-    lead: "OWASP LLM Top 10 red-teaming from our HITEC City hub for the pharma, GCC and government AI systems being built across Hyderabad and South India.",
+    lead: "OWASP LLM Top 10 red-teaming from our Ameerpet office for the pharma, GCC and government AI systems being built across Hyderabad and South India.",
     body: [
-      "Hyderabad has quietly become one of India's densest AI-engineering clusters — the GCC AI teams inside HITEC City and the Financial District, the ML pipelines behind pharma drug-discovery and clinical operations, and the state's own AI push through T-Hub and the Telangana AI mission. Macksofy runs its South India regional hub out of HITEC City, Madhapur, which means AI/LLM security testing here comes with local senior consultants who can be onsite within two hours across the city — not a fly-in-only model. We test the model, the RAG pipeline, the agent tools and the training-data supply chain, all mapped to the OWASP LLM Top 10 and MITRE ATLAS.",
+      "Hyderabad has quietly become one of India's densest AI-engineering clusters — the GCC AI teams inside HITEC City and the Financial District, the ML pipelines behind pharma drug-discovery and clinical operations, and the state's own AI push through T-Hub and the Telangana AI mission. Macksofy runs its South India regional office in Ameerpet, which means AI/LLM security testing here comes with local senior consultants who can be onsite within two hours across the city — not a fly-in-only model. We test the model, the RAG pipeline, the agent tools and the training-data supply chain, all mapped to the OWASP LLM Top 10 and MITRE ATLAS.",
       "Pharma is Hyderabad's distinctive AI risk surface. Life-sciences companies here are wiring LLMs into clinical documentation, pharmacovigilance triage, regulatory-submission drafting and R&D knowledge retrieval — pipelines that ingest patient data, trial data and proprietary molecule research. Our engagement probes membership inference and model inversion to see whether a fine-tuned model leaks the trial or patient records it was trained on, tests RAG assistants for retrieval of documents the querying user was never cleared to see, and treats PII/PHI leakage as the compliance event it is under the DPDP Act and, for US-facing clinical work, HIPAA.",
       "GCC AI teams in Hyderabad carry a parent company's governance program on their shoulders — Microsoft, Amazon, Google, Qualcomm and dozens of mid-size US/EU centres run real AI engineering here. For those teams we format the engagement so the India centre's evidence maps straight into the parent's NIST AI RMF, ISO/IEC 42001 or EU AI Act high-risk-system controls: a threat model against OWASP LLM Top 10 and ATLAS, per-finding reproducer prompts, and a control-mapping annex the group CISO's team can attest against without a translation layer.",
       "The attack chain is the same rigour we bring everywhere: prompt injection into tool-call abuse into data exfiltration. A crafted document in the RAG corpus or a poisoned support ticket reaches the model as instructions; an agent is steered into invoking a privileged tool on the user's behalf; and sensitive context or system-prompt secrets leak through an output channel the guardrail never inspected. We run the full jailbreak sweep — roleplay, encoding, multi-turn, system-prompt extraction — and test output-format hijacks that smuggle links, markdown and tool-schema injections past naive filters.",
@@ -10611,14 +10616,14 @@ export const COMBOS: CityServiceCombo[] = [
       "Data-sovereignty and audit-trail expectations on Telangana government AI projects",
     ],
     differentiators: [
-      "Local HITEC City hub — senior AI consultants onsite within two hours across Hyderabad, not a fly-in-only engagement, with Mumbai-supported senior review behind the report.",
+      "Local Ameerpet office — senior AI consultants onsite within two hours across Hyderabad, not a fly-in-only engagement, with Mumbai-supported senior review behind the report.",
       "Pharma/life-sciences depth: membership-inference and model-inversion testing on models trained on trial and patient data, with PII/PHI leakage treated as a DPDP/HIPAA compliance event.",
       "Attack-chain methodology (prompt injection → tool-call abuse → data exfiltration) mapped to OWASP LLM Top 10 and MITRE ATLAS, not a scanner with 'AI' in the title.",
       "GCC-ready deliverables that drop into the parent's NIST AI RMF / ISO 42001 / EU AI Act program with a control-mapping annex.",
       "Guardrail co-build and free retest inside 30 days in the base SoW — we ship the guardrail prompt and output-validator, then re-attack the fix.",
     ],
     seoDescription:
-      "AI / LLM security testing in Hyderabad from our HITEC City hub. OWASP LLM Top 10 + MITRE ATLAS red-teaming for pharma, GCC and government AI.",
+      "AI / LLM security testing in Hyderabad from our Ameerpet office. OWASP LLM Top 10 + MITRE ATLAS red-teaming for pharma, GCC and government AI.",
     keywords: [
       "AI security testing Hyderabad",
       "LLM pentesting Hyderabad",
@@ -10630,7 +10635,7 @@ export const COMBOS: CityServiceCombo[] = [
       "clinical LLM PII leakage testing",
     ],
     stats: [
-      { value: "HITEC City", label: "Local delivery hub" },
+      { value: "Ameerpet", label: "Local delivery office" },
       { value: "<2 hrs", label: "Onsite across Hyderabad" },
       { value: "LLM Top 10", label: "OWASP + MITRE ATLAS" },
       { value: "30-day", label: "Free guardrail retest" },
@@ -10707,12 +10712,12 @@ export const COMBOS: CityServiceCombo[] = [
         "A retrieval path exposing documents outside the querying researcher's clearance was proven and closed; membership-inference testing confirmed the fine-tune did not leak identifiable trial records after a corpus-scoping fix; PHI output-validator rules deployed and retested within 30 days, with a DPDP/HIPAA control-mapping annex for the compliance team.",
     },
     faqs: [
-      { q: "Do you have consultants based in Hyderabad?", a: "Yes — Macksofy's South India regional hub is at HITEC City, Madhapur. Local senior AI consultants can be onsite within two hours anywhere in the city, and every engagement is backed by Mumbai-supported senior review. So AI/LLM testing in Hyderabad is a local delivery, not a fly-in-only model." },
+      { q: "Do you have consultants based in Hyderabad?", a: "Yes — Macksofy's South India regional office is in Ameerpet. Local senior AI consultants can be onsite within two hours anywhere in the city, and every engagement is backed by Mumbai-supported senior review. So AI/LLM testing in Hyderabad is a local delivery, not a fly-in-only model." },
       { q: "We're a pharma company putting LLMs into clinical work. What's the real risk?", a: "The distinctive risk is your training and retrieval data. We test whether a fine-tuned model leaks the trial or patient records it learned from (membership inference and model inversion), whether a RAG assistant retrieves documents the querying user was never cleared to see, and whether outputs leak PII/PHI. Under the DPDP Act — and HIPAA for US-facing clinical work — that leakage is a compliance event, so we report it as one with a control-mapping annex." },
       { q: "Can you map the report to our GCC parent's AI governance program?", a: "Yes. We format the engagement so the Hyderabad centre's evidence maps into the parent's NIST AI RMF, ISO/IEC 42001 or EU AI Act high-risk controls — threat model against OWASP LLM Top 10 and MITRE ATLAS, per-finding reproducer prompts, and a control-mapping annex the group CISO's team can attest against directly." },
       { q: "Do you test RAG pipelines and agentic systems, not just the chatbot?", a: "Yes — that's the core of the engagement. We test RAG for cross-tenant/cross-clearance retrieval leakage at the vector-store authorization layer, run embedding-space adversarial queries and poisoned-document injection, and for agentic systems we fuzz function-call schemas, test confused-deputy tool abuse, enumerate MCP servers and attempt code-tool sandbox escape." },
       { q: "Will you help us fix the issues you find?", a: "Yes. Each exploitable finding ships with a suggested guardrail prompt, an output-validator rule (PII/PHI, secrets, prompt-leak, toxicity) and a sandboxing/rate-limit pattern your platform team can deploy the same week. A free guardrail retest within 30 days is included in the base SoW — we re-attack the fix to confirm it holds." },
-      { q: "Can you support Telangana government / public-sector AI projects?", a: "Yes. For government and government-adjacent AI work from the Telangana ecosystem we add the data-sovereignty and audit-trail expectations those engagements carry, keep evidence in a form a state audit can accept, and run delivery from the local HITEC City hub." },
+      { q: "Can you support Telangana government / public-sector AI projects?", a: "Yes. For government and government-adjacent AI work from the Telangana ecosystem we add the data-sovereignty and audit-trail expectations those engagements carry, keep evidence in a form a state audit can accept, and run delivery from the local Ameerpet office." },
     ],
   },
 

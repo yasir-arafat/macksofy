@@ -1325,7 +1325,7 @@ export const COURSES: Course[] = [
   // enquiry. Add priceINR only once a real number exists.
   // ------------------------------------------------------------
   {
-    updated: "2026-10-14",
+    updated: "2026-12-08",
     slug: "osai",
     code: "OSAI / AI-300",
     title: "OSAI — Advanced AI Red Teaming (AI-300)",
@@ -1397,9 +1397,8 @@ export const COURSES: Course[] = [
       { q: "Is OSAI worth it for a penetration tester in India?", a: "If you already test web and infrastructure, OSAI is the shortest path to being the person on the team who can scope and deliver an AI red-team engagement. Demand is coming from BFSI, SaaS and GCC teams shipping copilots and agents; the credential is new, so holders are scarce." },
       { q: "Does Macksofy run OSAI cohorts online and in the UAE?", a: "Yes — live online cohorts pan-India, classroom batches in Mumbai, and corporate AI red-team batches for teams in Dubai and Abu Dhabi." },
     ],
-    // 45 chars, under TITLE_LIMIT_CORE, so the template appends " | Macksofy"
-    // itself and the "| Offensive Security AI-300" segment survives clampTitle.
-    seoTitle: "OSAI Training India 2026 | Offensive Security AI-300 Prep",
+    // Keep both certification identifiers in the rendered title.
+    seoTitle: "OSAI / AI-300 Training India 2026",
     seoDescription: "Offensive Security OSAI / AI-300 Advanced AI Red Teaming training in India 2026 — agents, A2A, RAG, embeddings, MCP and AI infrastructure, with a 24-hour exam. Mentor-led, lab-first.",
     keywords: [
       "OSAI training India",

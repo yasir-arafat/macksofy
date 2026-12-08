@@ -4,7 +4,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Shell } from "@/components/layout/Shell";
-import { CrawlNav } from "@/components/layout/CrawlNav";
 import { LazyClientWidgets } from "@/components/widgets/LazyClientWidgets";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
@@ -17,7 +16,7 @@ import {
   websiteSchema,
 } from "@/lib/schema";
 import { buildNavIndex } from "@/lib/nav-index";
-import { clampTitle, clampDesc } from "@/lib/seo";
+import { clampTitle } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 // Meta (Facebook) Pixel — installed site-wide in <head> via beforeInteractive,
@@ -89,10 +88,10 @@ const mono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   // A layout deliberately does NOT go through buildMetadata — that helper emits
-  // a per-page canonical and hreflang, which must never become a site-wide
+  // a per-page canonical, which must never become a site-wide
   // default. But the two strings below are still real SERP output (any page
   // without its own metadata renders them, e.g. the 404), so they get the same
-  // budgets every other page is held to. `default` is used verbatim, so it is
+  // title budget used on other pages. `default` is used verbatim, so it is
   // clamped as an absolute title rather than to the brand-suffix core budget.
   title: {
     default: clampTitle(`${SITE.name} — ${SITE.positioning}`, { absolute: true }),
@@ -101,12 +100,11 @@ export const metadata: Metadata = {
   icons: {
   icon: "/favicon.ico",
 },
-  description: clampDesc(SITE.description),
+  description: SITE.description.trim(),
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   alternates: {
     canonical: SITE.url,
-    languages: { "en-IN": SITE.url, "en-AE": SITE.url, "x-default": SITE.url },
   },
   openGraph: {
     type: "website",
@@ -232,7 +230,6 @@ export default function RootLayout({
         {/* Shell renders the global chrome (Header/Footer/widgets) on every
             page EXCEPT paid-ad landing pages under /lp, which are intentionally
             chrome-free. See components/layout/Shell.tsx. */}
-        <CrawlNav nav={nav} />
         <Shell
           header={<Header nav={nav} />}
           footer={<Footer nav={nav} />}

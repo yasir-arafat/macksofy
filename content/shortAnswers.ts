@@ -795,9 +795,7 @@ export const SHORT_ANSWERS: Record<string, ShortAnswer> = {
   },
 
   // ─────────────────────────── PRODUCTS (2) ───────────────────────────
-  // Macksofy's own two products under /products/<slug>. Both pages carry a
-  // FAQPage node, so their faqSchema() call passes answerBox: true — keep the
-  // flag in sync with this section or the speakable selector goes dead.
+  // The two product pages show these answers beneath their descriptions.
   "product:pentaudit": {
     q: "What is Pentaudit?",
     a: "Pentaudit is Macksofy's continuous penetration-testing and compliance platform. It runs on-demand VAPT across cloud, web, mobile and API surfaces — on commit, daily or ad hoc — while an always-on engine scores readiness against 12+ frameworks including ISO 27001, SOC 2, PCI-DSS, DPDP, RBI and CERT-In. Data stays resident in Mumbai, Hyderabad, the UAE or on-premises.",
@@ -810,10 +808,8 @@ export const SHORT_ANSWERS: Record<string, ShortAnswer> = {
   // ─────────────────────────── HUBS (8) ───────────────────────────
   // Index/hub routes. Deliberately NOT every hub — /privacy, /clients,
   // /awards, /press and /blog are navigational, and an AnswerBox there would
-  // be filler. /contact is excluded on purpose too: it already earns
-  // faq-question / faq-answer speakable hooks from its own visible FAQ grid
-  // (see the 2026-07-30 speakable fix) and has no definitional question to
-  // answer. /training/offsec stays out because it is an ItemList hub, not a
+  // be filler. /contact is excluded too: its visible FAQ grid already answers
+  // the relevant questions. /training/offsec is an ItemList hub, not a
   // Course. Counts below are asserted against content/*.ts — re-check them if
   // a service, audit, industry, city or glossary term is added.
   "hub:services": {
@@ -838,7 +834,7 @@ export const SHORT_ANSWERS: Record<string, ShortAnswer> = {
   },
   "hub:locations": {
     q: "Where does Macksofy deliver cybersecurity services?",
-    a: "Macksofy is headquartered at SRA Commercial Tower, Bandra Kurla Complex, Mumbai, with a regional hub in Hyderabad's HITEC City and delivery across every Indian metro plus the UAE. Twelve city pages cover the local regulators, industries and services for each location, from Delhi NCR and Bengaluru to Dubai and Abu Dhabi.",
+    a: "Macksofy is headquartered at SRA Commercial Tower, Bandra Kurla Complex, Mumbai, with a regional office in Ameerpet, Hyderabad and delivery across major Indian cities plus the UAE. Twelve city pages cover the local regulators, industries and services for each location, from Delhi NCR and Bengaluru to Dubai and Abu Dhabi.",
   },
   "hub:case-studies": {
     q: "What are Macksofy's cybersecurity case studies?",

@@ -55,7 +55,7 @@ const WHATSAPP = SITE.whatsappLink(
 );
 
 // Built through buildMetadata like every other route, so this page cannot drift
-// out of the title/description budgets or lose its canonical + hreflang. The
+// out of the title/description budgets or lose its canonical. The
 // title is self-contained (`absoluteTitle`) because the /lp layout sets a
 // pass-through template; at 60 chars it keeps every substantive word of the
 // original, dropping only the redundant "| Macksofy" suffix. `noIndex: "follow"`

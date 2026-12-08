@@ -163,7 +163,7 @@ export default function CehV13TrainingPage() {
             { name: "Training", url: `${SITE.url}/training` },
             { name: "CEH v13 Training", url: `${SITE.url}${PATH}` },
           ]),
-          faqSchema(CEH_FAQS, { answerBox: Boolean(sa) }),
+          faqSchema(CEH_FAQS),
         ]}
       />
 

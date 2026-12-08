@@ -114,7 +114,6 @@ export function AnswerBox({
       </motion.h2>
       <motion.p
         {...reveal(0.14)}
-        data-speakable="answer"
         className={cn("mt-3 leading-relaxed text-pretty", t.a)}
       >
         {a}

@@ -64,12 +64,9 @@ export interface BlogPost {
   seoTitle?: string;
   description: string;
   /**
-   * SERP description, when `description` is too long for the ~158-char meta
-   * budget. `description` doubles as the article standfirst and the listing-card
-   * excerpt, so it is written long on purpose; clampDesc then cuts it at a word
-   * boundary and appends an ellipsis, which is what actually reaches Google.
-   * Supply a complete <= 158-char sentence here and nothing gets truncated.
-   * Metadata only — the visible standfirst and BlogPosting schema keep `description`.
+   * Page-specific meta description when the visible standfirst is not the best
+   * search summary. The complete authored text is emitted without a fixed
+   * character cutoff. The visible standfirst and schema keep `description`.
    */
   seoDescription?: string;
   date: string;
@@ -9450,13 +9447,13 @@ def fetch_logs(service: str) -> str:
 
   {
     slug: "cspm-vs-cnapp-india-2026",
-    seoTitle: "CSPM vs CWPP vs CNAPP vs CIEM: What Each Does and Which to Buy First",
+    seoTitle: "CSPM vs CWPP vs CNAPP vs CIEM: Which to Buy?",
     seoDescription: "Side-by-side comparison table: what CSPM, CWPP, CIEM and CNAPP each protect, where they overlap, and the buying sequence that avoids overspending.",
     title: "CSPM vs CNAPP vs CWPP: Choosing Cloud Security Tooling for Indian Enterprises (2026)",
     description:
       "CSPM, CWPP, CIEM and CNAPP explained without the marketing — what each actually does, where they overlap, and a practical buying sequence for Indian BFSI, fintech and SaaS estates under RBI, SEBI and DPDP.",
     date: "2026-06-23",
-    updated: "2026-11-06",
+    updated: "2026-12-08",
     author: "Macksofy Cloud Security Team",
     authorRole: "Cloud security & posture-management practice",
     readingTime: "11 min read",

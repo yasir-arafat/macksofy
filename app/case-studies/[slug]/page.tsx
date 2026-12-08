@@ -97,7 +97,7 @@ export default async function CaseStudyDetail({ params }: PageProps) {
     <>
       <JsonLd
         data={[
-          caseStudySchema(cs, { answerBox: Boolean(sa) }),
+          caseStudySchema(cs),
           breadcrumbSchema([
             { name: "Case Studies", url: "/case-studies" },
             { name: cs.headline, url: `/case-studies/${cs.slug}` },

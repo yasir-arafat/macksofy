@@ -53,10 +53,7 @@ const ORG_NODE = {
   logo: `${SITE.url}/logo.png`,
 } as const;
 
-function articleSchema(
-  r: ReturnType<typeof getResourceBySlug>,
-  hasAnswerBox: boolean,
-) {
+function articleSchema(r: ReturnType<typeof getResourceBySlug>) {
   if (!r) return null;
   return {
     "@context": "https://schema.org",
@@ -81,18 +78,6 @@ function articleSchema(
     keywords: r.keywords.join(", "),
     about: r.topics.map((t) => ({ "@type": "Thing", name: t })),
     articleSection: r.type,
-    // speakable: same rule as the blog's BlogPosting node — claim a selector
-    // only where the markup really exists. "h1" is always rendered by
-    // PrintLayout's cover page; the AnswerBox hook is claimed only when this
-    // resource has a `resource:` entry in shortAnswers.ts. A selector that
-    // matches nothing is a dead promise (see 9a8881f).
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: [
-        "h1",
-        ...(hasAnswerBox ? ["[data-speakable='answer']"] : []),
-      ],
-    },
   };
 }
 
@@ -103,7 +88,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
   if (!r.blocks) notFound();
 
   const shortAnswer = getShortAnswer(`resource:${r.slug}`);
-  const schema = articleSchema(r, Boolean(shortAnswer));
+  const schema = articleSchema(r);
   const related = r.relatedServiceSlugs
     ?.map((s) => SERVICES.find((sv) => sv.slug === s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s)) ?? [];

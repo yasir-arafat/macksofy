@@ -58,14 +58,10 @@ export async function generateMetadata({ params }: PageProps) {
   const s = getServiceBySlug(service);
   if (!combo || !c || !s) return {};
   const { geo, locale } = cityGeoMeta(c);
-  // Every combo headline ends in a "· <local differentiator>" clause, and that
-  // clause is the only thing telling 73 otherwise-identical "<Service> in
-  // <City>" results apart in SERP. clampTitle drops such a clause WHOLESALE to
-  // reserve 11 chars for the " | Macksofy" suffix, so a 57-char headline was
-  // shipping as a 23-char title with the differentiator gone. Headlines that
-  // would not survive the core budget therefore claim the full 60-char
-  // absolute budget and skip the brand suffix. `seoTitle` is the escape hatch
-  // for the handful too long even for that.
+  // Keep the local differentiator in each search title. The generic clamp
+  // drops a trailing clause when it reserves space for the brand suffix, so
+  // longer headlines use the absolute title budget. `seoTitle` supplies a
+  // shorter alternative where that budget is still too small.
   const serpTitle = combo.seoTitle ?? combo.headline;
   return buildMetadata({
     title: serpTitle,

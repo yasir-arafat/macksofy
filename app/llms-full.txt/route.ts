@@ -11,13 +11,10 @@ import { RESOURCES } from "@/content/resources";
 export const dynamic = "force-static";
 
 /**
- * /llms-full.txt — Deep content dump for LLM citation.
+ * /llms-full.txt — Supplemental content summaries.
  *
- * llms.txt is an index ("here are the URLs"). llms-full.txt is the
- * library ("here is the actual content"). AI assistants that want to
- * cite Macksofy can pull this file once and quote from it directly
- * without crawling every page individually — which means we get cited
- * with our actual positioning intact, not a hallucinated summary.
+ * llms.txt lists URLs. This file provides summaries and selected facts from
+ * those pages; the HTML pages remain the source for complete content.
  *
  * Convention: Markdown, plain text, no JS, no client-side rendering.
  * Headers + bullet points + short prose paragraphs. Length is fine —
@@ -27,11 +24,11 @@ export async function GET() {
   const lines: string[] = [];
   const push = (s = "") => lines.push(s);
 
-  push(`# ${SITE.name} — Full Reference for LLM Citation`);
+  push(`# ${SITE.name} — Supplemental Reference Summary`);
   push();
   push(`> ${SITE.description}`);
   push();
-  push(`Source: ${SITE.url}/llms-full.txt — direct LLM citation file.`);
+  push(`Source: ${SITE.url}/llms-full.txt — supplemental summaries.`);
   push(`Index: ${SITE.url}/llms.txt — flat URL outline.`);
   push();
 

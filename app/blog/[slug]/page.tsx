@@ -193,27 +193,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             isPartOf: { "@id": `${SITE.url}#website` },
             about: p.tags.map((t) => ({ "@type": "Thing", name: t })),
-            // speakable: marks parts of the page that voice assistants
-            // (Google Assistant, Bing voice) are licensed to read aloud
-            // and AI summarisers prefer when extracting a one-line
-            // takeaway. CSS-selector form — Google's recommended shape.
-            // AnswerBox only renders when this post has a shortAnswers entry
-            // (all 46 as of fc74ede, but the gate stays — a new post can ship
-            // before its answer is written), so claim its selector only when
-            // it is really in the DOM: one that matches nothing is a dead
-            // promise.
-            speakable: {
-              "@type": "SpeakableSpecification",
-              cssSelector: [
-                "h1",
-                "[data-speakable='lead']",
-                ...(shortAnswer ? ["[data-speakable='answer']"] : []),
-                "article h2",
-              ],
-            },
           },
           ...(p.faqs
-            ? [faqSchema(p.faqs, { answerBox: Boolean(shortAnswer) })]
+            ? [faqSchema(p.faqs)]
             : []),
         ]}
       />

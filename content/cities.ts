@@ -1,8 +1,6 @@
 /**
- * City landing-page data. Each city gets ~1,500 words of unique content
- * (industry context, regulators, hiring, case study, FAQ) so the pages
- * pass Google's thin-content filter and rank for "[city] cybersecurity"
- * queries.
+ * City landing-page data. Keep location details useful, specific, and
+ * supported by current delivery records.
  */
 
 export type CityCategory =
@@ -26,6 +24,8 @@ export interface CityFAQ {
 
 export interface City {
   slug: string;
+  /** Date of the last substantive page update (YYYY-MM-DD). */
+  updated?: string;
   name: string;
   state: string;
   category: CityCategory;
@@ -53,7 +53,7 @@ export interface City {
   delivery: string;
   /** City-specific procurement / engagement FAQs. */
   faqs: CityFAQ[];
-  /** SEO meta description override (≤160 chars ideally). */
+  /** SEO meta description override. */
   seoDescription: string;
   /** Extra long-tail keywords beyond the auto-generated metro × service pairs. */
   extraKeywords: string[];
@@ -447,6 +447,7 @@ export const CITIES: City[] = [
   // ===================================================================
   {
     slug: "chennai",
+    updated: "2026-12-08",
     name: "Chennai",
     state: "Tamil Nadu",
     category: "Mixed",
@@ -454,7 +455,7 @@ export const CITIES: City[] = [
       eyebrow: "Cybersecurity in Chennai · BFSI · Manufacturing · IT",
       headline: "Chennai cybersecurity for BFSI, auto and IT services.",
       description:
-        "Macksofy delivers regulator-grade VAPT, audits and training to Chennai's BFSI majors, automotive manufacturers, IT services giants and SaaS unicorns. CERT-In empanelled. Senior consultants travel from Mumbai BKC and Hyderabad HITEC for onsite engagements.",
+        "Macksofy delivers regulator-grade VAPT, audits and training to Chennai's BFSI majors, automotive manufacturers, IT services giants and SaaS unicorns. CERT-In empanelled. Senior consultants travel from Mumbai and Hyderabad for onsite engagements.",
     },
     cityContext: [
       "Chennai blends India's largest auto + heavy-engineering manufacturing belt with a top-tier BFSI cluster (Indian Bank, IOB, several PSU banks) and a maturing tech / SaaS scene in OMR, Velachery and Tidel Park. Cybersecurity buyers here span the spectrum — from PSU bank CERT-In audits to global SaaS SOC 2 Type 2.",

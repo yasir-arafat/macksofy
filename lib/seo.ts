@@ -68,11 +68,11 @@ interface BuildMetadataInput {
   ogKind?: OgKind;
   /**
    * Emit `title` as an absolute <title> — the layout template does NOT append
-   * " | Macksofy", so the whole 60-char SERP budget goes to the title itself.
+   * " | Macksofy", so the full editorial title budget goes to this page.
    *
-   * Reserving 11 of 60 chars for the brand is the right trade on pages people
+   * Reserving space for the brand is useful on pages people
    * reach *because* of the brand. It is the wrong trade on informational pages
-   * that rank for keyword queries: the 49-char core budget forces clampTitle's
+   * that rank for keyword queries: the core budget forces clampTitle's
    * word-boundary fallback to truncate from the right, and English puts the
    * differentiator last — so the year, "Top 10", "vs CRTO" are exactly what
    * gets deleted. Measured 2026-08-07: 44 blog posts (8,192 GSC impressions /
@@ -146,10 +146,9 @@ function abs(path: string): string {
   return `${SITE.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-// SERP truncation budgets. Google clamps titles around 580px (≈55–60 chars
-// in English) and descriptions at 155–160. Per-page seoTitle / seoDescription
-// strings drifted long during the P0–P3 content passes; rather than hand-trim
-// 274+ violators across 50+ files, clamp at the metadata boundary.
+// Editorial title budget. Search results have no fixed character limit, but
+// concise titles are easier to scan. Use hand-written titles to preserve
+// distinguishing terms when the generic clamp would drop them.
 const BRAND_SUFFIX = ` | ${SITE.shortName}`;
 const TITLE_LIMIT_TOTAL = 60;
 /**
@@ -159,7 +158,6 @@ const TITLE_LIMIT_TOTAL = 60;
  * city x service combo template.
  */
 export const TITLE_LIMIT_CORE = TITLE_LIMIT_TOTAL - BRAND_SUFFIX.length;
-const DESC_LIMIT = 158;
 
 const TRAILING_STOPWORDS =
   /\s+(?:in|to|of|on|at|by|for|with|and|or|the|a|an|as|is|are|that|which|how|what|why|when|where|will|vs|via|it|its|your|our|every|any|some|all|this|these|those|should|could|would|do|does|did|has|have|had|be|been|being|than|then|so|while|whether)$/i;
@@ -232,26 +230,6 @@ export function isSelfBrandedTitle(input: string): boolean {
   return t.includes(SITE.shortName);
 }
 
-/**
- * Clamp a page's seoDescription to ~158 chars, preferring a clean
- * sentence boundary. Falls back to word boundary + ellipsis.
- */
-export function clampDesc(input: string): string {
-  const d = input.trim();
-  if (d.length <= DESC_LIMIT) return d;
-  const slice = d.slice(0, DESC_LIMIT + 1);
-  const lastSentence = Math.max(
-    slice.lastIndexOf(". "),
-    slice.lastIndexOf("! "),
-    slice.lastIndexOf("? "),
-    slice.lastIndexOf(".\n"),
-  );
-  if (lastSentence > DESC_LIMIT * 0.6) return d.slice(0, lastSentence + 1);
-  const lastSpace = slice.lastIndexOf(" ");
-  if (lastSpace > DESC_LIMIT * 0.6) return d.slice(0, lastSpace) + "…";
-  return d.slice(0, DESC_LIMIT - 1) + "…";
-}
-
 export function buildMetadata({
   title,
   description,
@@ -269,14 +247,12 @@ export function buildMetadata({
   ogKind,
   absoluteTitle,
 }: BuildMetadataInput): Metadata {
-  // SERP-budget clamps: any seoTitle / seoDescription that drifted long
-  // gets trimmed here so the layout template's " | Macksofy" suffix
-  // doesn't push the rendered title past Google's truncation threshold.
-  // Per-page strings stay long for human authors; SERPs see the clamp.
+  // Keep titles concise; preserve the complete authored description because
+  // search results can choose their own snippet length.
   // Decided BEFORE the clamp — see isSelfBrandedTitle for why the order matters.
   const includesBrand = Boolean(absoluteTitle) || isSelfBrandedTitle(title);
   title = clampTitle(title, { absolute: absoluteTitle });
-  description = clampDesc(description);
+  description = description.trim();
   const url = abs(path);
   // Dynamic OG image is the default: every page gets a brand-consistent
   // 1200x630 generated via /api/og. Pages can opt out by passing an
@@ -312,14 +288,6 @@ export function buildMetadata({
     metadataBase: new URL(SITE.url),
     alternates: {
       canonical: url,
-      // hreflang: this URL is intentionally declared as the canonical
-      // target for both en-IN and en-AE audiences. Google's docs (and
-      // hreflang RFC) explicitly support a single URL serving multiple
-      // English-locale regions; the signal helps region-aware ranking
-      // in both Indian and UAE SERPs without requiring per-locale URLs.
-      // OG locale is set per-page via the `locale` arg (en_AE on UAE
-      // pages, en_IN by default).
-      languages: { "en-IN": url, "en-AE": url, "x-default": url },
     },
     openGraph: {
       type,

@@ -19,14 +19,26 @@
  */
 
 import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { accessSync, constants, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 
-const CHROME =
-  process.env.CHROME_BIN ||
-  ["google-chrome", "chromium", "chromium-browser"].find(Boolean) ||
-  "chromium";
+function findBrowser() {
+  const names = [process.env.CHROME_BIN, "google-chrome", "chromium", "chromium-browser"]
+    .filter(Boolean);
+  for (const name of names) {
+    for (const dir of name.includes("/") ? [""] : (process.env.PATH || "").split(delimiter)) {
+      const path = dir ? join(dir, name) : name;
+      try {
+        accessSync(path, constants.X_OK);
+        return path;
+      } catch {}
+    }
+  }
+  throw new Error("No executable browser found");
+}
+
+const CHROME = findBrowser();
 
 const PORT = 9222 + Math.floor(Math.random() * 500);
 const URLS = process.argv.slice(2);
@@ -44,7 +56,8 @@ class CDP {
       if (msg.id && this.pending.has(msg.id)) {
         const { resolve, reject } = this.pending.get(msg.id);
         this.pending.delete(msg.id);
-        msg.error ? reject(new Error(JSON.stringify(msg.error))) : resolve(msg.result);
+        if (msg.error) reject(new Error(JSON.stringify(msg.error)));
+        else resolve(msg.result);
       } else if (msg.method) {
         (this.listeners.get(msg.method) || []).forEach((fn) => fn(msg.params));
       }
@@ -182,7 +195,7 @@ async function measure(cdp, sessionId, url) {
   });
   await send("Emulation.setUserAgentOverride", {
     userAgent:
-      "Mozilla/5.0 (Linux; Android 12; moto g(50)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
   });
 
   // Byte accounting per resource type.
