@@ -1393,7 +1393,7 @@ export const SERVICES: Service[] = [
         a: "Yes — we draft the CERT-In report in the prescribed format and timeline (6 hours for major incidents).",
       },
     ],
-    seoTitle: "Digital Forensics & Incident Response (DFIR) India | Macksofy",
+    seoTitle: "Digital Forensics & Incident Response India",
     seoDescription:
       "24×7 incident response and digital forensics in India + UAE. Ransomware, BEC, insider threat. CERT-In reporting, court-admissible reports.",
     keywords: [
@@ -2930,7 +2930,7 @@ export const SERVICES: Service[] = [
       eyebrow: "OWASP LLM Top 10 · MITRE ATLAS · MLSecOps",
       tagline: "Test the model. Test the agent. Test the pipeline.",
       description:
-        "Security testing for production AI / LLM systems — prompt injection, jailbreaks, data exfiltration via context windows, model supply-chain risks, RAG pipeline poisoning, agentic tool-call abuse and ML training-data integrity. Mapped to OWASP LLM Top 10 and MITRE ATLAS, with deliverables your AI safety team and your CISO both accept.",
+        "AI application security testing for chatbots, copilots, RAG systems, agents, model APIs and multimodal workflows across India. We test prompt injection, retrieval permissions, tool actions, data exposure and the application around the model, then provide reproducible findings and fixes your engineering team can use.",
     },
     realWorld:
       "AI security is not a generic pentest with the word 'AI' added. A Macksofy AI engagement tests the live model behind your chatbot, the RAG pipeline that retrieves context, the tools your agent can invoke, the training data your fine-tune ingests, and the supply chain (HuggingFace weights, embedding models, vector DBs) underneath. We chain: prompt injection → tool-call abuse → data exfiltration. We test for membership inference, model inversion, and PII leakage from training corpora. And we ship rules — guardrail prompts, output validators, sandboxing patterns — that your platform team can deploy on Monday.",
@@ -2945,7 +2945,7 @@ export const SERVICES: Service[] = [
         phase: "1 · Threat model & scope",
         activities: [
           "Architecture review: model, RAG, agent tools, fine-tune pipeline, deployment surface",
-          "Data-flow review: training data, embeddings, vector store, output channels",
+          "Data-flow review: training data, embeddings, vector store, output channels and application APIs",
           "Threat model aligned to OWASP LLM Top 10 + MITRE ATLAS",
         ],
       },
@@ -2953,6 +2953,7 @@ export const SERVICES: Service[] = [
         phase: "2 · Prompt injection & jailbreak",
         activities: [
           "Direct + indirect (RAG-borne) prompt injection",
+          "Hidden instructions in documents, images or audio where those inputs are in scope",
           "Jailbreak technique sweep (DAN, roleplay, encoding, multi-turn)",
           "System-prompt extraction attempts",
           "Output-format hijack (markdown, link, image injection)",
@@ -2972,6 +2973,7 @@ export const SERVICES: Service[] = [
         activities: [
           "Function-call schema fuzzing",
           "Tool-chain confused-deputy testing (agent invoking privileged tools on user behalf)",
+          "Approval-gate and least-privilege checks for actions the agent can take",
           "MCP server enumeration and abuse",
           "Sandbox escape from code-execution tools",
         ],
@@ -2982,6 +2984,7 @@ export const SERVICES: Service[] = [
           "Training-data integrity review (poisoning vectors)",
           "Model supply chain (HuggingFace weights, embedding-model provenance)",
           "Membership inference + model inversion testing",
+          "Model API extraction and adversarial-input testing where applicable",
           "PII leakage from training corpus probing",
         ],
       },
@@ -3063,14 +3066,30 @@ export const SERVICES: Service[] = [
         q: "Can you also test our MCP servers?",
         a: "Yes — MCP server security is a fast-growing engagement type. We enumerate exposed tools, fuzz parameters, test authorization boundaries and look for confused-deputy patterns where the agent invokes privileged MCP tools on the user's behalf.",
       },
+      {
+        q: "Does the assessment include the API and application around the model?",
+        a: "Yes. We include the model-facing APIs, user and tenant authorisation, input and output handling, rate limits, logging, and connected tools in the agreed scope. A prompt-only test would miss failures at those boundaries.",
+      },
+      {
+        q: "Can you test AI applications that use documents, images or audio?",
+        a: "Yes, when those inputs are part of the agreed scope. We test hidden instructions and parser boundaries in untrusted media, the permissions on extracted data, and the actions the application can take with that content.",
+      },
+      {
+        q: "Can you test an AI application outside your three city guides?",
+        a: "Yes. We scope AI application assessments across India. Remote testing covers the application and its integrations; any on-site planning, access or readout is agreed during scoping rather than assumed from a city page.",
+      },
     ],
-    seoTitle: "AI Security Testing India | LLM, RAG & Agents",
+    seoTitle: "AI Application Security Testing India | LLM, RAG & Agents",
     seoDescription:
-      "AI security testing for LLM apps, RAG pipelines, agents and tool integrations. Test prompt injection, data leakage and authorization with actionable fixes.",
+      "AI application security testing across India for chatbots, RAG, agents, model APIs and multimodal systems. Reproducible findings, practical fixes and retesting.",
     keywords: [
+      "AI application security testing India",
       "AI penetration testing India",
       "LLM security testing India",
       "AI red teaming India",
+      "agentic AI security testing India",
+      "multimodal AI security testing",
+      "model API security testing",
       "prompt injection testing",
       "OWASP LLM Top 10 audit",
       "MITRE ATLAS assessment",
@@ -3208,7 +3227,7 @@ export const SERVICES: Service[] = [
         a: "Yes — multi-shift SOC pods (2 analysts × 4 shifts × 6 days, etc.) are a common engagement model. Roster management + leave coverage is Macksofy's responsibility, not yours.",
       },
     ],
-    seoTitle: "Cybersecurity Staffing & Resource Augmentation India & UAE | OSCP + SOC Bench | Macksofy",
+    seoTitle: "Cybersecurity Staffing & Augmentation India",
     seoDescription:
       "A vetted cybersecurity contractor pool — SOC L1–L4, OSCP+ pentesters, ISO 27001 LA, DFIR and vCISO, deployed in 5–10 days. India + UAE.",
     keywords: [
@@ -3533,7 +3552,7 @@ export const SERVICES: Service[] = [
         a: "Optional. We can hand-over to your network engineering team, or stay as architecture advisors during a phased rollout. We do not resell firewall licences — neutrality matters.",
       },
     ],
-    seoTitle: "Network Security Architecture & Segmentation India | Macksofy",
+    seoTitle: "Network Security Architecture India",
     seoDescription:
       "Firewall rule-base review, segmentation strategy, SASE / ZTNA design and IEC 62443 OT zoning for Indian BFSI, manufacturing, healthcare and payments.",
     keywords: [

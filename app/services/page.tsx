@@ -3,6 +3,7 @@ import { Eyebrow } from "@/components/ui/SectionTitle";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ParticleBackground } from "@/components/visuals/ParticleBackground";
 import { GlowOrb } from "@/components/visuals/GlowOrb";
+import { LinkButton } from "@/components/ui/Button";
 import { LeadCapture } from "@/components/home/LeadCapture";
 import { MetroCoverage } from "@/components/home/MetroCoverage";
 import { ServiceShowcase } from "@/components/services/ServiceShowcase";
@@ -88,6 +89,27 @@ export default function ServicesPage() {
           </Container>
         </section>
       )}
+
+      <section className="border-y border-line bg-bg-1 py-14">
+        <Container>
+          <div className="grid gap-8 rounded-3xl glass p-8 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <Eyebrow color="purple">Featured assessment</Eyebrow>
+              <h2 className="mt-3 font-display text-2xl font-black sm:text-3xl">
+                AI application security testing across India
+              </h2>
+              <p className="mt-3 max-w-3xl text-fg-muted leading-relaxed">
+                Test chatbots, copilots, RAG systems, agents and model APIs with
+                a scope that follows data, permissions and tool actions through
+                the full application.
+              </p>
+            </div>
+            <LinkButton href="/services/ai-pentesting" withArrow>
+              Explore AI testing
+            </LinkButton>
+          </div>
+        </Container>
+      </section>
 
       <section className="relative py-24 overflow-hidden">
         <Container>

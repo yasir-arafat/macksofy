@@ -115,8 +115,8 @@ export const SHORT_ANSWERS: Record<string, ShortAnswer> = {
     a: "Wireless penetration testing assesses your Wi-Fi networks for weak encryption, rogue access points, and guest-to-corporate bridging that let an attacker onto your internal network from the car park. Macksofy tests WPA2/WPA3, segmentation, and NAC controls, delivering a CERT-In-format report for offices across India.",
   },
   "service:ai-pentesting": {
-    q: "What is AI and LLM penetration testing?",
-    a: "AI penetration testing assesses applications built on large language models for prompt injection, insecure output handling, data leakage, and agent/tool abuse, following the OWASP Top 10 for LLM Applications. Macksofy tests RAG pipelines, chatbots, and MCP servers so AI features ship without opening a new attack surface.",
+    q: "What is AI application security testing?",
+    a: "AI application security testing examines the model, the surrounding app, retrieval data, APIs and tools as one system. It tests prompt injection, cross-user data access, unsafe tool actions, model API abuse and output handling across chatbots, RAG systems, agents and other AI features.",
   },
   "service:staffing-service": {
     q: "What is cybersecurity staffing?",

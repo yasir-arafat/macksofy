@@ -121,7 +121,7 @@ export const PAGE_REFS: Record<string, string[]> = {
   "service:purple-teaming": ["mitre-attack", "nist-800-115"],
   "service:network-pentesting": ["nist-800-115", "cvss", "cert-in"],
   "service:wireless-pentesting": ["nist-800-115", "owasp-wstg"],
-  "service:ai-pentesting": ["owasp-llm", "owasp-top-10", "mitre-attack"],
+  "service:ai-pentesting": ["owasp-llm", "mitre-atlas", "cert-in-ai-audit", "nist-ai-rmf"],
   "service:identity-security-zero-trust": ["nist-800-207", "nist-csf", "cis-controls"],
   "service:network-security-architecture": ["nist-800-207", "iec-62443", "cis-controls"],
   "service:phishing-simulation": ["mitre-attack", "nist-csf", "cisa-kev"],
