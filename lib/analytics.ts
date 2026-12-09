@@ -16,6 +16,8 @@ type LeadParams = {
   lead_type?: string;
   /** What the user is interested in (contact form "interest" field). */
   interest?: string;
+  /** Course identifier for a training enquiry. */
+  course?: string;
   /** Optional monetary value for value-based bidding / reporting. */
   value?: number;
   currency?: string;

@@ -21,8 +21,8 @@ import { SITE } from "@/lib/site";
 
 // Meta (Facebook) Pixel — installed site-wide in <head> via beforeInteractive,
 // per Meta's standard "paste in the header of your website" instruction.
-// PageView fires on every page; the `Lead` conversion fires on the /lp
-// thank-you page (see components/lp/ConversionPing.tsx). ID is env-overridable.
+// PageView fires on every page; the `Lead` conversion fires after the /lp
+// form receives a successful server response. ID is env-overridable.
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "657263208736543";
 
 /**
@@ -170,9 +170,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-bg text-fg">
         {/* React 19 hoists these to <head>. */}
 
-        {/* Google Tag Manager — site-wide. Fires the Google Ads Conversion tag
-            off the `generate_lead` Custom Event pushed by the contact form
-            (lib/analytics.ts) and the /lp thank-you page (ConversionPing.tsx).
+        {/* Google Tag Manager — site-wide. Can fire the Google Ads conversion tag
+            off the `generate_lead` Custom Event pushed by the contact and /lp
+            forms (lib/analytics.ts) after the server accepts a submission.
             Inert until NEXT_PUBLIC_GTM_ID is set. */}
         <GoogleTagManager />
 

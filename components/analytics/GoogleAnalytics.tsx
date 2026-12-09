@@ -7,9 +7,9 @@ import { GAPageView } from "./GAPageView";
  *
  * Loaded once in the root layout so every page — marketing pages, blog, audits,
  * locations and the /lp paid landing pages nested below — reports to GA4. The
- * `generate_lead` conversion on the /lp thank-you page (components/lp/
- * ConversionPing.tsx) reuses the same gtag instance, so GA4 must NOT be loaded a
- * second time inside app/lp/layout.tsx.
+ * `generate_lead` fires after a successful landing-page form submission and
+ * reuses the same gtag instance. GA4 must not be loaded again in the landing
+ * layout.
  *
  * The `config` command sends the reliable initial pageview (it fires whenever
  * gtag.js finishes loading, with no dependency on React effect timing).

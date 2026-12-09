@@ -8,6 +8,7 @@ import { z } from "zod";
 import { Send, CheckCircle2, AlertTriangle, ShieldCheck, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Turnstile } from "@/components/forms/Turnstile";
+import { trackGenerateLead } from "@/lib/analytics";
 
 // ---------------------------------------------------------------------------
 // Schema — short, high-conversion lead form. The shared /api/contact endpoint
@@ -35,9 +36,8 @@ const TURNSTILE_SITE_KEY =
 
 const THANK_YOU_PATH = "/lp/ceh-certification/thank-you";
 
-// Lightweight submit signal pushed to the GTM dataLayer. Kept at module scope
-// so the global `window.dataLayer` mutation lives outside component render
-// (the conversion itself fires on the thank-you page — see ConversionPing).
+// Lightweight submit signal pushed to the GTM dataLayer after the server
+// accepts the form. The conversion is also sent at that point.
 function pushLeadSubmit() {
   const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
   w.dataLayer = w.dataLayer || [];
@@ -111,11 +111,28 @@ export function LeadForm() {
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error ?? "Submission failed");
+      if (!res.ok || data?.ok !== true) {
+        throw new Error(data?.error ?? "Submission failed");
+      }
 
-      // Lightweight submit signal (conversion itself fires on the thank-you
-      // page, so reaching that URL is the single source of truth).
+      // Count only a server-confirmed lead. A direct visit or refresh of the
+      // thank-you page must not create another conversion.
       pushLeadSubmit();
+      trackGenerateLead({
+        form_location: "google_ads_lp",
+        lead_type: "ceh_v13",
+        currency: "INR",
+        value: 50000,
+        course: "CEH v13",
+      });
+      const w = window as unknown as { fbq?: (...args: unknown[]) => void };
+      if (typeof w.fbq === "function") {
+        w.fbq("track", "Lead", {
+          content_name: "CEH v13",
+          currency: "INR",
+          value: 50000,
+        });
+      }
 
       router.push(THANK_YOU_PATH);
     } catch (err) {

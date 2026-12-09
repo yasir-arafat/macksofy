@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CheckCircle2, Phone, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
-import { ConversionPing } from "@/components/lp/ConversionPing";
 import { SITE } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
@@ -28,9 +27,6 @@ export const metadata = buildMetadata({
 export default function ThankYouPage() {
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-bg text-fg">
-      {/* Fires the `generate_lead` conversion exactly once, on load. */}
-      <ConversionPing />
-
       <div className="spotlight-cyan pointer-events-none absolute inset-0 opacity-50" />
       <Container size="narrow" className="relative py-20 text-center">
         <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-emerald-500/10 ring-1 ring-emerald-500/40">

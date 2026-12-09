@@ -154,7 +154,9 @@ export function ContactForm({ initialInterest = "" }: { initialInterest?: string
         body: JSON.stringify({ ...values, cfToken: token }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error ?? "Submission failed");
+      if (!res.ok || data?.ok !== true) {
+        throw new Error(data?.error ?? "Submission failed");
+      }
 
       // GA4 conversion — fire only on a server-confirmed successful submission.
       trackGenerateLead({
