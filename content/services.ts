@@ -1275,6 +1275,7 @@ export const SERVICES: Service[] = [
 
   // 7 -----------------------------------------------------------------
   {
+    updated: "2026-12-09",
     slug: "digital-forensics-incident-response",
     title: "Digital Forensics & Incident Response (DFIR)",
     shortTitle: "DFIR",
@@ -2919,7 +2920,7 @@ export const SERVICES: Service[] = [
 
   // 18 — AI Pentesting -----------------------------------------------
   {
-    updated: "2026-09-29",
+    updated: "2026-12-09",
     slug: "ai-pentesting",
     title: "AI / LLM Security Testing",
     shortTitle: "AI Pentest",
@@ -3102,6 +3103,7 @@ export const SERVICES: Service[] = [
 
   // 19 — Staffing Service --------------------------------------------
   {
+    updated: "2026-12-09",
     slug: "staffing-service",
     title: "Cybersecurity Staffing & Resource Augmentation",
     shortTitle: "Staffing",
@@ -3409,6 +3411,7 @@ export const SERVICES: Service[] = [
 
   // 23 — Network Security Architecture & Segmentation -------------------
   {
+    updated: "2026-12-09",
     slug: "network-security-architecture",
     title: "Network Security Architecture & Segmentation",
     shortTitle: "Network Security",

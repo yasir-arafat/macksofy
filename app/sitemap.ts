@@ -63,7 +63,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     stat("/", freshenBlog(latestPostDate), [`${base}/og-default.png`]),
-    stat("/services", new Date("2026-08-09")),
+    stat("/services", new Date("2026-12-09")),
     stat("/audit", new Date("2026-09-28")),
     stat("/training", new Date("2026-11-11")),
     stat("/training/offsec", new Date("2026-11-10")),
