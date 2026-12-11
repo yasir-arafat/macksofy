@@ -30,28 +30,29 @@ import { topicHubForPost } from "@/content/topicHubs";
  * search engines use it to gauge depth before deciding to cite.
  */
 function postWordCount(blocks: BlogBlock[]): number {
+  const count = (value: string) => value.trim().split(/\s+/).filter(Boolean).length;
   let words = 0;
   for (const b of blocks) {
     if ("text" in b && typeof b.text === "string") {
-      words += b.text.trim().split(/\s+/).filter(Boolean).length;
+      words += count(b.text);
     }
-    if ("rows" in b && Array.isArray((b as { rows: string[][] }).rows)) {
-      for (const row of (b as { rows: string[][] }).rows) {
-        for (const cell of row) {
-          words += cell.trim().split(/\s+/).filter(Boolean).length;
-        }
-      }
+    if (b.type === "list") words += b.items.reduce((sum, item) => sum + count(item), 0);
+    if (b.type === "table") {
+      words += b.headers.reduce((sum, cell) => sum + count(cell), 0);
+      words += b.rows.flat().reduce((sum, cell) => sum + count(cell), 0);
+      if (b.caption) words += count(b.caption);
+    }
+    if (b.type === "code") words += count(b.code);
+    if (b.type === "diagram" && b.caption) words += count(b.caption);
+    if (b.type === "stat-row") {
+      words += b.stats.reduce((sum, stat) => sum + count(stat.value) + count(stat.label), 0);
+    }
+    if (b.type === "comparison") {
+      words += count(b.title ?? "") + count(b.left.label) + count(b.right.label);
+      words += [...b.left.bullets, ...b.right.bullets].reduce((sum, item) => sum + count(item), 0);
     }
   }
   return words;
-}
-
-/** Pull the first lead block as the article body excerpt for schema. */
-function postExcerpt(blocks: BlogBlock[]): string {
-  const lead = blocks.find((b) => b.type === "lead") as
-    | Extract<BlogBlock, { type: "lead" }>
-    | undefined;
-  return lead?.text ?? "";
 }
 
 /**
@@ -129,7 +130,6 @@ export default async function BlogPostPage({ params }: PageProps) {
   const author = getAuthor(p.author);
   const relatedServices = pickRelatedServices(p.tags, p.keywords);
   const wordCount = postWordCount(p.blocks);
-  const excerpt = postExcerpt(p.blocks);
   const shortAnswer = getShortAnswer(`blog:${p.slug}`);
   const topicHub = topicHubForPost(p.slug);
   const postOgImage = dynamicOgImage({
@@ -171,7 +171,6 @@ export default async function BlogPostPage({ params }: PageProps) {
             keywords: p.keywords.join(", "),
             articleSection: p.category,
             wordCount,
-            ...(excerpt && { articleBody: excerpt }),
             isAccessibleForFree: true,
             inLanguage: "en-IN",
             author: authorSchema(author),

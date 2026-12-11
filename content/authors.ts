@@ -77,6 +77,14 @@ export type Author = PersonAuthor | TeamAuthor;
  * existing posts wire up without per-post edits.
  */
 export const AUTHORS: Record<string, Author> = {
+  "Security Assessment Team": {
+    type: "team",
+    key: "Security Assessment Team",
+    name: "Security Assessment Team",
+    role: "Security research and assessment",
+    description: "A team-authored set of practical security assessment guides.",
+    knowsAbout: ["Application Security", "AI Security", "Network Security", "Incident Response"],
+  },
   "Macksofy SOC Lead": {
     type: "team",
     key: "Macksofy SOC Lead",

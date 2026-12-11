@@ -29,6 +29,70 @@ export interface ShortAnswer {
 }
 
 export const SHORT_ANSWERS: Record<string, ShortAnswer> = {
+  "blog:rag-tenant-isolation-security-testing": {
+    q: "How do you test tenant isolation in a RAG application?",
+    a: "Test tenant isolation by placing distinct marker documents in two test accounts, querying as each identity, and inspecting retrieved document IDs as well as answers. Repeat after access revocation and cache refresh. The pass condition is that unauthorized content never enters retrieval context, even when the final answer hides its citation.",
+  },
+  "blog:prompt-injection-test-evidence-for-ai-apps": {
+    q: "What proves a prompt injection is a security finding?",
+    a: "A prompt injection is a security finding when lower-trust content causes an unauthorized data disclosure or action across a defined boundary. Preserve the injected content, user task, application trace, tool arguments, and observed result. A changed tone or repeated phrase alone does not establish an exploitable application failure.",
+  },
+  "blog:multimodal-ai-image-audio-security-testing": {
+    q: "What does multimodal AI security testing examine?",
+    a: "Multimodal AI security testing follows images, audio, and scanned files from upload through extraction, model context, and downstream actions. It checks whether instructions hidden in media can change the assistant's behavior or tool use, while separating perception errors from authorization failures and preserving each intermediate output.",
+  },
+  "blog:llm-api-abuse-cost-and-quota-testing": {
+    q: "How do you test an LLM API for cost abuse?",
+    a: "Measure requests, tokens, concurrent streams, retries, and tool-triggered calls against the account's actual quota. Then check whether cancellation, model switching, or rejected requests bypass billing controls. Use a bounded test budget and compare application counters with provider usage; request limits alone may miss expensive individual calls.",
+  },
+  "blog:ai-model-supply-chain-security-review": {
+    q: "What belongs in an AI model supply chain review?",
+    a: "A model supply chain review traces artifacts, hashes, loaders, custom code, dependencies, training data, and deployment approvals to their sources. It checks what executes when a model loads and who can change the release. The output is a reproducible provenance and permission record, plus a tested rollback path.",
+  },
+  "blog:ai-assistant-data-privacy-boundaries": {
+    q: "Where can an AI assistant leak private data?",
+    a: "Private data can persist in prompts, retrieval context, traces, support logs, exports, and long-term memory after a chat ends. Test access and deletion at every copy with synthetic markers. A safe final answer or a successful UI deletion does not prove that downstream storage and operational logs are protected.",
+  },
+  "blog:ai-security-regression-testing-release-gates": {
+    q: "What is an AI security regression test?",
+    a: "An AI security regression test checks that a previously demonstrated unauthorized outcome remains blocked after changes to a model, prompt, index, connector, or tool. Assert the access or action result rather than exact response wording. Version the test inputs and evidence, repeat variable cases, and assign a release owner.",
+  },
+  "blog:llm-output-validation-downstream-actions": {
+    q: "Why must applications validate LLM output?",
+    a: "LLM output is untrusted when an application turns it into an email, database write, API call, or rendered markup. Test the boundary with harmless canary actions and capture the generated value, validator decision, authorization check, and final action. Server-side validation must remain effective even when the model appears compliant.",
+  },
+  "blog:ai-infrastructure-exposure-review": {
+    q: "What does an AI infrastructure assessment cover?",
+    a: "An AI infrastructure assessment maps the public edge, model service, vector store, artifact storage, job runner, and management plane. It verifies network reachability and workload permissions from realistic identities, then shows whether an exposed path allows unauthorized inference, data access, artifact download, or administrative change.",
+  },
+  "blog:llm-answer-grounding-hallucination-evaluation": {
+    q: "How do you evaluate LLM answer grounding?",
+    a: "Evaluate grounding with questions whose answers and supporting passages are known in advance, including questions with no answer. Score correctness, source support, citation accuracy, and abstention separately. A plausible answer with an unrelated citation is a provenance failure, even when its conclusion happens to be correct.",
+  },
+  "blog:ai-fairness-bias-testing-practical-scope": {
+    q: "How should an AI fairness test be scoped?",
+    a: "Scope an AI fairness test around the decision the system influences, affected groups, error types, and the cost of each error. Use governed evaluation data and compare outcomes across relevant cohorts with uncertainty stated. Small samples or one aggregate score cannot justify a claim that a model is unbiased.",
+  },
+  "blog:ai-chatbot-reliability-latency-fallback-testing": {
+    q: "What should AI chatbot reliability testing measure?",
+    a: "Measure time to a useful response, task completion, failure messaging, and safe fallback when model, retrieval, or tool dependencies fail. Separate each component's latency and test retries for duplicate actions. Degraded behavior must preserve authorization and logging, not merely keep the chat window responsive.",
+  },
+  "blog:malware-triage-evidence-preservation-playbook": {
+    q: "What should you preserve before malware analysis?",
+    a: "Preserve the original sample, its hash and source, collection time, affected host, execution timeline, and relevant process and network telemetry. Analyze a controlled copy and coordinate containment before changing the host. The goal is to establish what ran and what it touched, not only name a malware family.",
+  },
+  "blog:internal-network-pentest-segmentation-test-plan": {
+    q: "How does an internal network test validate segmentation?",
+    a: "Start from representative low-privilege network positions and test defined paths that should be blocked. Record source, destination, protocol, identity, and whether a meaningful action succeeded. Reachability alone is weaker evidence than unauthorized access. Retest the same paths after firewall or identity changes.",
+  },
+  "blog:enterprise-wifi-security-assessment-scope": {
+    q: "What should an enterprise wireless assessment include?",
+    a: "An enterprise wireless assessment separates corporate, guest, and device networks, then tests enrollment, client isolation, deprovisioning, and access to internal systems from each class. It also checks detection of lookalike access points. Coordinate radio tests and report observed access against the documented policy.",
+  },
+  "blog:security-staff-augmentation-role-design": {
+    q: "How do you scope security staff augmentation?",
+    a: "Translate the security backlog into deliverables, access level, hours, supervision, and exit criteria before choosing a job title. Evaluate candidates with sanitized work samples relevant to the role. Assign an internal owner for decisions and plan knowledge transfer and access removal when the assignment ends.",
+  },
   // ─────────────────────────── PAGES ───────────────────────────
   "page:about": {
     q: "Who is Macksofy Technologies?",

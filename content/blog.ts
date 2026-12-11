@@ -1,3 +1,5 @@
+import { SUPPORT_POSTS } from "@/content/blogSupport";
+
 export type DiagramKind =
   | "kerberos-flow"
   | "ad-attack-chain"
@@ -101,6 +103,7 @@ const MACKSOFY_CTA = (slug: string, label: string): BlogBlock => ({
 });
 
 export const POSTS: BlogPost[] = [
+  ...SUPPORT_POSTS,
   // ===================================================================
   // Telecom Cyber Security Rules 2024 — the queued content idea (memory:
   // "3 mentions sitewide"; measured 2026-09-05: 0 in content/, ~0 GSC
