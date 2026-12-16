@@ -52,6 +52,19 @@ export interface CityServiceCombo {
   caseStudy?: { industry: string; scope: string; outcome: string };
   /** 5-7 city × service specific FAQs. */
   faqs?: { q: string; a: string }[];
+  /** Headed sections below `body`. Text and cells take `[label](/path)` links. */
+  sections?: ComboSection[];
+  /** What the buyer should have ready. Replaces the generic proposal cards. */
+  readiness?: string[];
+}
+
+export interface ComboSection {
+  heading: string;
+  paras?: string[];
+  table?: { caption: string; headers: string[]; rows: string[][] };
+  list?: string[];
+  /** Closing paragraph after the table or list. */
+  note?: string;
 }
 
 export const COMBOS: CityServiceCombo[] = [
@@ -733,344 +746,439 @@ export const COMBOS: CityServiceCombo[] = [
   },
 
   // 5 ─ Noida · VAPT ────────────────────────────────────────────────
+  // Regulatory claims checked 2026-12-16 against the RBI originals:
+  // PA Master Direction (updated 2026-11-11) and the non-bank PSO cyber
+  // resilience directions (2026-11-05). The March 2020 PA-PG guidelines are
+  // repealed; do not cite them as current.
   {
-    updated: "2026-11-02",
+    updated: "2026-12-16",
     citySlug: "noida",
     serviceSlug: "vapt",
-    headline: "VAPT & Penetration Testing in Noida · Fintech & PA-PG",
-    lead: "CERT-In empanelled VAPT for Noida and Greater Noida fintech, payment, edtech and IT-services clients across Sectors 18, 62, 125, 132 and the Yotta NM1 belt.",
+    headline: "VAPT & Penetration Testing in Noida · Fintech & Payments",
+    lead: "CERT-In empanelled VAPT for payment aggregators, fintech, edtech, IT-services firms and data-centre tenants in Noida and Greater Noida.",
     body: [
-      "Noida's cybersecurity profile is unlike any other NCR metro. The Noida Expressway corridor (Sectors 125, 132, 142 and 150) hosts the newer fintech, payment-aggregator and IT-services HQs. Sector 62 and Sector 63 anchor the older IT campuses (HCL, TCS, Birlasoft, Coforge). Sector 18 is the consumer-facing edge — neo-banking, e-commerce ops and BPO call-centre back-offices. Greater Noida adds the Yotta NM1 hyperscale data-centre belt and the Jewar airport greenfield build-out which is generating a steady stream of clean-slate ISMS implementations. The VAPT buyer is typically a head-of-engineering or a first CISO who has just inherited an RBI Payment Aggregator / Payment Aggregator-Payment Gateway licence ambition and a 90-day audit clock.",
-      "For fintech and payment-aggregator clients along the Noida Expressway, scope is defined by the actual money-movement flow rather than a generic checklist: merchant-onboarding and KYC document-upload portals, payout APIs, refund and chargeback flows, settlement reconciliation, the NPCI rails (UPI Switch, NACH, IMPS sub-member), and the sponsor-bank federation. Reports are formatted for RBI Payment Aggregator / PA-PG audit submission per the March 2020 PA-PG circular DPSS.CO.PD.No.1810/02.14.008/2019-20, not just a generic CERT-In closure letter. We attach the merchant-due-diligence evidence the RBI Payment System Department actually asks for during the in-principle-to-final-licence transition.",
-      "Edtech and consumer-SaaS scopes on the Noida Expressway and in Sector 18 lean to multi-tenant authz, OAuth / SSO trust with school or enterprise IdPs, mobile-app SDK security (often a long tail of third-party analytics SDKs that quietly handle child-data), and content-DRM. We map findings to SOC 2 Type II, ISO 27001:2022, and — where parent-school or minor data is involved — DPDP Act §9 (processing of personal data of children), which most generic vendors skip entirely. DPDP §9 introduces explicit verifiable-parental-consent and tracking-restriction obligations that edtech VAPT scoping has to test against the SDK trust chain.",
-      "IT-services scopes in Sector 62 and Sector 63 are dominated by parent-client control-catalogue compliance — Fortune-500 client questionnaires, US-bank vendor-security questionnaires, EU healthcare HITRUST overlays. The VAPT closes both the CERT-In annual cycle for the IT-services company itself and the parent-client's vendor-security ask in one engagement. The same report typically feeds three or four parallel client questionnaires; we structure the evidence base to be portable across them.",
-      "Data-centre tenants at Yotta NM1 and the adjacent CtrlS Noida facility get a tenant-side VAPT plus a shared-responsibility-line memo that distinguishes what the tenant owns (compute, network policy, IAM, data, encryption keys, BCP) from what the colocation operator owns (physical, power, cooling, cross-connect, building access). The shared-responsibility memo is the artefact regulators ask for when a tenant points at the colocation operator's certifications and the auditor wants explicit gap-closure evidence on the tenant's side of the line.",
-      "Procurement at Noida fintechs is unusual — CTO and CFO close the deal, often with the sponsor-bank's compliance team consulted because the sponsor's audit cycle is what drives the fintech's audit clock. RBI in-principle approval deadlines are short, and the engagement plan has to fit inside that window. We publish a phased findings stream during the test rather than holding everything for a final report, so engineering can start fixing on week two and the sponsor-bank's compliance team can see closure progress in real time. Closure exhibits are formatted for RBI Payment System Department submission and (where relevant) for NPCI on-boarding evidence on top.",
-      "Onsite kickoff in Noida is next-day from Mumbai BKC — BOM-DEL morning flight plus a Yamuna Expressway or DND drive into the relevant sector. For multi-week engagements we share a Delhi-resident consultant with the Gurugram practice so NCR mobility is tight and we are not flying a fresh consultant in for every sprint review. Same consultant covers Noida and Gurugram in a combined NCR engagement at no double-mobilisation charge — most NCR-headquartered clients buy that combined coverage rather than treating the two cities as separate metros.",
-      "The Jewar airport greenfield is generating a new buyer cluster — logistics, ground-handling and airport-tenant SaaS — that needs clean-slate ISMS implementations and CERT-In VAPT against pre-production estates. We have a starter SoW for these greenfield engagements that overlaps a Macksofy CISO-as-a-service partial-time engagement with the VAPT cycle so the airport-tenant CTO gets policy, technical testing and audit-readiness in a single contract rather than three sequential ones.",
+      "Most Noida companies buy VAPT because someone else has asked for proof: RBI, a sponsor bank, an overseas client or a parent company. That decides the scope far more than the sector you sit in. A payment aggregator on the Expressway and an IT-services firm in Sector 62 can run similar cloud stacks and still need different tests, different reports and different dates.",
+      "So we start with who will read the report and when they need it, then work back to the test plan. Findings go to your engineers while testing is still running, usually from the second week, so fixes start before the final report. Every Critical and High finding is retested at no extra cost.",
+      "Our senior team is based in Mumbai's Bandra Kurla Complex and reaches any Noida sector the next day through Delhi. Most application, API and cloud testing is remote. We come onsite for kickoff, internal-network work and the closing review. If you also have a Gurugram office, one lead covers both, with one set of evidence.",
+    ],
+    sections: [
+      {
+        heading: "What RBI requires from payment aggregators in 2026",
+        paras: [
+          "The rules changed twice in fourteen months. On 15 September 2025 RBI replaced its March 2020 payment aggregator guidelines with a single Master Direction. On 5 November 2026 it issued new cyber resilience directions for non-bank payment system operators. Those count payment aggregators as large operators, so they applied immediately.",
+          "If a VAPT proposal still cites the 2020 circular, ask for it to be redone. These are the clauses that shape a test plan:",
+        ],
+        table: {
+          caption: "RBI security-testing duties for payment aggregators",
+          headers: ["Requirement", "Where it is written", "What it means for your test plan"],
+          rows: [
+            ["VAPT reports to the IT Committee twice a year", "PA Master Direction, Annexure 1, para 1.5", "Plan two dated cycles, each with its retest finished before the committee meets"],
+            ["Every application tested at least once a year, logged in, including source code review, VA and PT", "Cyber resilience directions, para 18(a)", "Give testers working accounts for each role. An unauthenticated scan does not meet this"],
+            ["Security audit, including VA/PT, before deploying or redeploying services that support critical functions", "Cyber resilience directions, para 18(d)", "Agree a short release test with a fixed turnaround, not only an annual project"],
+            ["Findings closed on time; repeat findings reported to the Board sub-committee with analysis", "Cyber resilience directions, para 18(c)", "Reports need stable finding IDs so repeats can be traced between cycles"],
+            ["Annual system audit, including a cyber security audit, by a CERT-In empanelled auditor, sent to RBI's regional office", "PA Master Direction, para 9(d)", "VAPT results are an input to this audit. They do not replace it"],
+            ["System audit report within two months of year end: by 1 June for an April to March year", "Cyber resilience directions, para 36", "Finish the second VAPT cycle and its retest before March closes"],
+            ["Unusual incidents reported to RBI within 6 hours of detection; cyber incidents also reported to CERT-In", "Cyber resilience directions, para 22(d)", "Agree who makes that call before testing starts, in case we find signs of a real intrusion"],
+          ],
+        },
+        note: "Payment gateways that never handle funds are outside the Master Direction, although RBI encourages them to adopt the same technology baseline. In practice, the aggregators and banks they connect to often ask for it by contract.",
+      },
+      {
+        heading: "Choose your tester and your system auditor separately",
+        paras: [
+          "Paragraph 37 of the November 2026 directions bars a conflict of interest. The firm that conducts the system audit, or any sister concern, should not have provided any type of service to the audited entity in the previous two financial years.",
+          "Decide early which firm will test and which will audit. Tell us if you are considering Macksofy for the system audit, because a VAPT contract signed today could rule us out of that role.",
+        ],
+      },
+      {
+        heading: "What we try to break in a payment flow",
+        paras: [
+          "Scanners find missing patches. They do not find a refund that can be claimed twice. Most of our manual time on a payments scope goes into the flows below.",
+        ],
+        table: {
+          caption: "Payment flows and the abuse cases tested on each",
+          headers: ["Flow", "What we attempt", "Evidence you get"],
+          rows: [
+            ["Merchant onboarding", "Opening another merchant's KYC file, swapping documents after approval, changing a settlement account without a second check", "Request and response pairs for two test merchants"],
+            ["Payouts", "Sending the same request in parallel, reusing idempotency keys, editing the amount or beneficiary after approval", "A timed replay showing the ledger before and after"],
+            ["Refunds and chargebacks", "Refunding more than was paid, refunding twice, refunding to a different instrument", "Ledger entries for each attempt"],
+            ["Webhooks", "Forged or replayed payment-success callbacks, missing signature checks", "The forged message and the order state it produced"],
+            ["Merchant dashboard", "Reading or exporting another merchant's transactions, raising a user's own role", "A role-by-role access matrix"],
+            ["Operations console", "Single-person approval of high-value actions, weak support-agent impersonation controls", "Screens and audit-log entries, or proof that the log is silent"],
+          ],
+        },
+        note: "Our [BOLA prevention checklist](/resources/bola-prevention-checklist) covers the access-control half of this list, and the [listed fintech case study](/case-studies/listed-fintech-bola-jwt-pentest) shows how such findings are reported.",
+      },
+      {
+        heading: "Edtech and any app used by under-18s",
+        paras: [
+          "Section 9 of the DPDP Act requires verifiable parental consent before you process a child's personal data. It also bars tracking, behavioural monitoring and targeted advertising directed at children, subject to the exemptions in the Rules. These duties apply from mid-May 2027 under the [notified timeline](/blog/dpdp-rules-2025-compliance-deadlines), so a test run now leaves time to fix the design.",
+          "We test whether a child can pass the consent step alone, whether withdrawing consent really stops processing, and what each third-party SDK sends out before consent is given. The SDK check is done on the app's live traffic, because SDK documentation and behaviour often differ.",
+        ],
+      },
+      {
+        heading: "IT-services firms, captives and data-centre tenants",
+        paras: [
+          "**IT services.** Client security questionnaires usually ask for the same evidence in different words. We write one report with findings mapped to ISO 27001:2022 and SOC 2 criteria, plus a shorter summary you can share without exposing technical detail.",
+          "**Captives of foreign banks.** We align the method and report to the parent's testing standard, commonly NIST SP 800-115 or a CREST-style methodology. Formal CBEST and TIBER-EU exercises have their own provider rules, so check those with the parent first.",
+          "**Data-centre tenants.** Hosting at a certified facility such as Yotta or CtrlS does not cover your own servers. The operator's certificates speak for the building, power and physical access. Your network rules, identities, encryption keys, backups and patching are still yours to test, and the report says which side of that line each finding falls on.",
+        ],
+      },
+    ],
+    readiness: [
+      "A list of applications, APIs and hosts, each with an owner and a note on whether it handles payment or personal data",
+      "Two test accounts for every user role, in two separate merchants, schools or customers",
+      "A staging environment that matches production, or agreed hours and limits for production testing",
+      "API documentation or a Postman collection, including internal and partner APIs",
+      "The date the report is needed, and who will receive it: RBI, a bank, a client or your Board",
+      "The last VAPT report and its closure status, so repeat findings can be identified",
+      "Permission from any cloud, hosting or payment partner whose systems fall in scope",
     ],
     buyerConcerns: [
-      "RBI Payment Aggregator / PA-PG audit submission format and merchant-due-diligence evidence",
-      "Payout, refund and settlement-reconciliation API abuse paths and NPCI rail authz",
-      "Merchant-onboarding KYC and OVD-upload portals — document-replay and impersonation paths",
-      "DPDP Act §9 verifiable-parental-consent and SDK-trust-chain evidence for edtech",
-      "Mobile-SDK and content-DRM weaknesses for consumer fintech and edtech",
-      "SOC 2 Type II + ISO 27001:2022 evidence pack for parent-client vendor-security questionnaires",
-      "Yotta NM1 / CtrlS Noida shared-responsibility-line memo for data-centre tenants",
-      "Sponsor-bank audit-cycle synchronisation for RBI in-principle-to-final transitions",
-      "NPCI on-boarding evidence alongside RBI PA-PG submission",
+      "Twice-yearly VAPT reporting under RBI's payment aggregator Master Direction",
+      "The November 2026 RBI cyber resilience directions, already in force for aggregators",
+      "Payout, refund and settlement abuse that scanners miss",
+      "Merchant KYC documents exposed to other merchants",
+      "Parental consent and SDK data flows in edtech apps",
+      "One report that answers several client questionnaires",
+      "Where the data-centre operator's responsibility ends and yours begins",
     ],
     differentiators: [
-      "Reports formatted for RBI Payment System Department submission (PA-PG circular DPSS.CO.PD.No.1810/02.14.008/2019-20), not generic CERT-In closure letters.",
-      "Phased findings stream during the test so engineering starts fixing on week two and the sponsor-bank's compliance team sees closure progress in real time before the final report lands.",
-      "Edtech scoping that explicitly covers DPDP Act §9 verifiable-parental-consent and SDK trust-chain testing — most generic vendors miss this entirely.",
-      "Shared-responsibility-line memo for Yotta NM1 / CtrlS Noida tenants — distinguishes tenant-owned controls from colocation-operator controls so regulators get a clean line.",
-      "Combined NCR engagement covering Noida and Gurugram with a single Delhi-resident tech lead — no double mobilisation, single evidence pack, one closure letter.",
+      "Reports mapped clause by clause to the RBI directions in force today, not the repealed 2020 guidelines.",
+      "Findings shared from the second week, so your sponsor bank can see closure progress before the final report.",
+      "Payment logic tested by hand, with ledger evidence for each successful abuse case.",
+      "Free retest of every Critical and High finding.",
+      "One lead and one evidence set across Noida and Gurugram.",
     ],
     seoDescription:
-      "CERT-In empanelled VAPT services in Noida for fintech, payment, edtech and IT-services firms. RBI PA-PG aligned reports. Sector 18, 62, 125 and 132 onsite.",
+      "VAPT in Noida by a CERT-In empanelled firm. See what RBI's 2025 and 2026 directions require of payment aggregators, what we test and what to prepare.",
     keywords: [
       "VAPT services Noida",
-      "VAPT Noida fintech",
-      "RBI PA-PG VAPT Noida",
-      "payment aggregator VAPT Noida",
+      "VAPT company in Noida",
+      "penetration testing Noida",
+      "payment aggregator VAPT",
+      "RBI payment aggregator security audit",
       "edtech VAPT Noida",
-      "Sector 62 VAPT Noida",
       "CERT-In VAPT Noida",
       "Greater Noida VAPT",
-      "Noida Expressway penetration testing",
     ],
     stats: [
       { value: "40+", label: "Noida engagements" },
-      { value: "45-90 min", label: "From IGI to any sector" },
-      { value: "Yotta NM1", label: "Data-centre coverage" },
-      { value: "RBI PA-PG", label: "Submission format" },
+      { value: "2 a year", label: "VAPT reports RBI expects from aggregators" },
+      { value: "6 hours", label: "To report an incident to RBI" },
+      { value: "5-6 wks", label: "Typical fintech engagement" },
     ],
     methodology: [
       {
-        phase: "01 · Licence-Clock Scoping",
+        phase: "01 · Scope and deadline",
         activities: [
-          "RBI PA-PG in-principle / final-licence deadline pinned against engagement phases",
-          "Sponsor-bank compliance team looped in on closure-progress visibility",
-          "Yotta NM1 / CtrlS Noida shared-responsibility-line definition where data-centre tenancy is in scope",
-          "Combined NCR scope vs Noida-only scope decision with the Gurugram practice",
+          "Fix the report date and the reader: RBI, sponsor bank, client or Board",
+          "List applications, APIs, roles and partner connections",
+          "Mark which findings would need an incident call, and who makes it",
         ],
       },
       {
-        phase: "02 · Money-Movement & KYC Recon",
+        phase: "02 · Map the flows",
         activities: [
-          "Merchant-onboarding portal and OVD-upload flow inventory",
-          "Payout, refund and settlement-reconciliation API surface mapping",
-          "NPCI rail authz path enumeration (UPI Switch, NACH, IMPS sub-member)",
-          "Mobile-app reversing with focus on third-party SDK trust chain",
+          "Trace money and personal data from the user to settlement or storage",
+          "Find exposed hosts, forgotten subdomains and undocumented APIs",
+          "Record what each mobile SDK sends and when",
         ],
       },
       {
-        phase: "03 · Manual Exploitation",
+        phase: "03 · Test by hand",
         activities: [
-          "Burp Pro abuse-case testing on payout and refund APIs — race conditions, idempotency violations, replay",
-          "OVD-upload portal document-replay, impersonation and template-injection testing",
-          "DPDP §9 verifiable-parental-consent flow testing on edtech and minor-data scopes",
-          "Yotta NM1 tenant-side network policy, IAM and encryption-key custody review",
+          "Payment abuse cases: replay, parallel requests, altered amounts",
+          "Access between merchants, customers and roles",
+          "Cloud identities, network rules and secrets on your side of the hosting line",
         ],
       },
       {
-        phase: "04 · Phased Reporting",
+        phase: "04 · Report as we go",
         activities: [
-          "Week-two phased findings stream to engineering and the sponsor-bank compliance team",
-          "Final report in RBI Payment System Department submission format",
-          "NPCI on-boarding evidence pack where relevant",
-          "Parent-client SOC 2 / ISO 27001:2022 / HITRUST crosswalk for IT-services clients",
+          "Confirmed findings shared with engineering from week two",
+          "Severity by CVSS, with EPSS for known vulnerabilities, as CERT-In's 2025 guidelines require",
+          "Clause mapping for RBI, ISO 27001 or SOC 2 as needed",
         ],
       },
       {
-        phase: "05 · Re-test & Sponsor Handover",
+        phase: "05 · Retest and close",
         activities: [
-          "Free re-test of Critical and High inside the RBI remediation window",
-          "Sponsor-bank handover call with the fintech's CTO present",
-          "CERT-In empanelled closure letter and PA-PG submission pack",
-          "Greenfield CISO-as-a-service overlay where Jewar airport-tenant clients need it",
+          "Free retest of Critical and High findings",
+          "Updated report showing open, fixed and accepted items",
+          "Closing call with your bank or client if they want one",
         ],
       },
     ],
     industries: [
-      {
-        name: "Payment aggregators",
-        blurb: "Noida Expressway PA / PA-PG licensees — payout, refund, settlement and sponsor-bank federation VAPT.",
-      },
-      {
-        name: "Lending fintechs",
-        blurb: "Digital-lending and BNPL fintechs — loan origination, partner-bank API and FLDG-flow authorisation testing.",
-      },
-      {
-        name: "Edtech",
-        blurb: "Sector 18 and Noida Expressway consumer edtech — DPDP §9 minor-data and SDK trust-chain coverage.",
-      },
-      {
-        name: "IT-services majors",
-        blurb: "Sector 62 / 63 IT-services campuses — parent-client questionnaire and SOC 2 Type II evidence in one cycle.",
-      },
-      {
-        name: "Data-centre tenants",
-        blurb: "Yotta NM1 and CtrlS Noida tenants — tenant-side VAPT plus shared-responsibility-line memo.",
-      },
-      {
-        name: "Jewar airport tenants",
-        blurb: "Greenfield logistics, ground-handling and airport SaaS — clean-slate ISMS plus CERT-In VAPT bundle.",
-      },
+      { name: "Payment aggregators", blurb: "Online, physical and cross-border aggregators working to RBI's 2025 Master Direction." },
+      { name: "Lending fintechs", blurb: "Loan origination, partner-bank APIs and collections apps that hold sensitive borrower data." },
+      { name: "Edtech", blurb: "Learning apps with under-18 users, parent accounts and many third-party SDKs." },
+      { name: "IT services and BPO", blurb: "Sector 62 and 63 delivery centres answering several client security reviews a year." },
+      { name: "Data-centre tenants", blurb: "Companies hosting in Noida facilities that need their own side of the stack tested." },
+      { name: "Airport logistics", blurb: "Cargo, ground-handling and software firms setting up around the new airport at Jewar." },
     ],
     deliverables: [
-      "VAPT report in RBI Payment System Department PA-PG submission format",
-      "Merchant-due-diligence evidence pack for the RBI in-principle-to-final transition",
-      "Phased findings stream during the test for engineering and the sponsor-bank compliance team",
-      "NPCI on-boarding evidence pack where relevant",
-      "DPDP §9 verifiable-parental-consent and SDK trust-chain evidence for edtech",
-      "Yotta NM1 / CtrlS Noida shared-responsibility-line memo for data-centre tenants",
-      "Free re-test of every Critical and High inside the RBI remediation window",
-      "CERT-In empanelled closure letter and combined NCR (Noida + Gurugram) coverage option",
+      "Technical report with steps to reproduce, evidence and a fix for each finding",
+      "Clause map to the RBI directions, ISO 27001 or SOC 2",
+      "Payment abuse-case log, including the attempts that failed",
+      "Role-by-role access matrix",
+      "Summary for the Board, sponsor bank or client",
+      "Retest report and closure letter",
     ],
     caseStudy: {
-      industry: "Noida Expressway-headquartered Payment Aggregator (RBI in-principle holder)",
-      scope: "VAPT on 50 internet-facing apps, payout/refund/settlement APIs, NPCI rail edge, merchant-onboarding KYC portal; PCI v4.0.1 SAQ-D readiness; DPDP RoPA across 11 systems; six-week engagement against the RBI in-principle-to-final transition window",
-      outcome: "RBI Payment System Department submission accepted first read; 14 Highs and 26 Mediums closed in 39 days; one payout-API idempotency race that would have allowed refund-replay double-credit, closed pre-sponsor-bank-cutover; sponsor-bank compliance team adopted the Macksofy weekly findings stream as the new vendor baseline for subsequent fintechs in their portfolio.",
+      industry: "Payment aggregator headquartered on the Noida Expressway",
+      scope: "VAPT of 50 internet-facing applications, payout, refund and settlement APIs and the merchant KYC portal, with PCI DSS v4.0.1 SAQ-D readiness and a record of personal-data processing across 11 systems, over six weeks",
+      outcome: "14 High and 26 Medium findings closed in 39 days. The most serious was a payout API race condition that would have let a replayed refund credit twice, fixed before the sponsor-bank cutover.",
     },
     faqs: [
       {
-        q: "Can you fit a VAPT inside our 90-day RBI in-principle-to-final-licence window?",
-        a: "Yes. The standard Noida fintech engagement is sized at five to six weeks of testing plus a built-in re-test window. We publish a phased findings stream from week two so engineering starts fixing before the final report lands, which means closure can complete inside a 90-day in-principle clock.",
+        q: "How often does a payment aggregator need VAPT?",
+        a: "Twice a year at minimum. Annexure 1 of RBI's payment aggregator Master Direction asks for bi-annual VAPT reports to the IT Committee. The November 2026 cyber resilience directions add testing of every application at least annually in logged-in mode, and VA/PT before services supporting critical functions are deployed or redeployed.",
       },
       {
-        q: "Will you submit our PA-PG report to the RBI Payment System Department directly?",
-        a: "Submission is always via the fintech — RBI does not accept third-party submissions. We provide the report in RBI submission format, the CERT-In empanelled letter, the merchant-due-diligence evidence pack and an on-call senior who joins clarification calls if asked.",
+        q: "Is the RBI PA-PG circular of March 2020 still valid?",
+        a: "No. RBI repealed it on 15 September 2025, when it issued the Master Direction on Regulation of Payment Aggregators. Authorisations granted under the old guidelines continue, but new audits and VAPT reports should be mapped to the Master Direction and the November 2026 cyber resilience directions.",
       },
       {
-        q: "Do you cover DPDP §9 minor-data obligations for our Noida edtech product?",
-        a: "Yes. The edtech playbook explicitly tests the verifiable-parental-consent capture flow, the withdrawal-of-consent propagation, the tracking-restriction obligation under DPDP §9 and the third-party SDK trust chain that often quietly handles child-data.",
+        q: "Can the same firm do our VAPT and our RBI system audit?",
+        a: "Plan for two firms. The November 2026 directions say the system auditor and its sister concerns should not have provided any type of service to you in the last two financial years. Choose the auditor first, then the tester.",
       },
       {
-        q: "Can you handle our Yotta NM1 tenancy without scope conflicts with the colocation operator?",
-        a: "Yes. We ship a shared-responsibility-line memo that explicitly distinguishes tenant-owned controls (compute, network policy, IAM, encryption keys, BCP) from colocation-operator controls (physical, power, cooling, cross-connect). Yotta's existing certifications cover the operator side; we close the tenant side without scope overlap.",
+        q: "Will you submit the report to RBI for us?",
+        a: "You submit it. We supply the report, the clause map and the retest evidence, and a senior consultant can join calls if your auditor, bank or RBI has questions.",
       },
       {
-        q: "Can we combine Noida and Gurugram in one NCR engagement?",
-        a: "Yes — most NCR-headquartered clients prefer this. A single Delhi-resident Macksofy lead manages both metros with one evidence pack and one closure letter. We do not double-charge mobilisation or report-writing.",
+        q: "How long does a VAPT take in Noida?",
+        a: "A fintech with payment APIs, a merchant portal and mobile apps usually takes five to six weeks, plus a retest. A single web application takes less. Kickoff can be onsite the next day, and most testing is remote.",
       },
       {
-        q: "Do you support Jewar airport tenant greenfield ISMS plus VAPT?",
-        a: "Yes — we have a starter SoW for Jewar airport-tenant greenfield clients that bundles a CISO-as-a-service partial-time engagement with the VAPT cycle so the tenant CTO gets policy framework, technical testing and audit-readiness in one contract.",
+        q: "Do you test AI features such as chatbots and fraud models?",
+        a: "Yes, when they are in scope. We test prompt injection, including through documents the model reads, misuse of any tools the assistant can call, leaks between customers, and attempts to slip past a fraud model with crafted input. See [AI penetration testing](/services/ai-pentesting).",
       },
-      // Carried over from /locations/noida/penetration-testing (merged 2026-11-02).
-      { q: "Can the engagement satisfy our foreign-bank parent's adversary-simulation standard?", a: "Yes for Sector 132 / Greater Noida foreign-bank GCC scope. Engagement aligns to the parent's adversary-simulation standard (NIST SP 800-115 v2 derivative for US parents, CREST CHECK or CBEST for UK parents, TIBER-EU for European parents). Report drops directly into the parent's TPRM tool (Archer, ServiceNow IRM, ProcessUnity) in the parent's preferred template." },
-      // Carried over from /locations/noida/penetration-testing (merged 2026-11-02).
-      { q: "Do you cover AI / LLM application objectives — fraud-model-evasion, prompt-injection?", a: "Yes — LLM / AI application objectives are standard for 2026 Noida fintech engagements. Fraud-model-evasion through adversarial-input crafting, direct + indirect prompt-injection (via RAG corpus or upstream customer-data), tool-use-abuse on agent reasoning, training-data exfiltration and BFSI-specific customer-impersonation paths through LLM-customer-service-assistants." },
+      {
+        q: "Can one engagement cover Noida and Gurugram?",
+        a: "Yes. One lead runs both locations with one evidence set and one closure letter, and travel is not charged twice.",
+      },
     ],
   },
 
   // 6 ─ Pune · VAPT ────────────────────────────────────────────────
+  // Standards claims checked 2026-12-16. IEC 62443 levels are SL 1-4 (there is
+  // no "LSL"); TISAX has assessment levels AL 2 and AL 3 and only ENX-approved
+  // providers assess. AIS-189 was still a draft rule when last checked.
   {
+    updated: "2026-12-16",
     citySlug: "pune",
     serviceSlug: "vapt",
     headline: "VAPT Services in Pune · Auto, IT & OT",
-    lead: "CERT-In empanelled VAPT for Hinjewadi IT majors, Chakan auto OEMs and Magarpatta GCCs — including IEC-62443-aligned OT/ICS scopes.",
+    lead: "CERT-In empanelled VAPT for Pune's auto plants and suppliers, Hinjewadi IT firms and Kharadi and Magarpatta captives, with plant testing that does not touch live controllers.",
     body: [
-      "Pune VAPT splits across three distinct geographies and three distinct buyer profiles. Hinjewadi Phase I, II and III host the IT-services majors and the GCC delivery centres — Infosys, Tata Technologies, Cognizant, Wipro, Capgemini and a long tail of mid-size product companies. Magarpatta and Kharadi host the BPO / GCC ecosystem with a strong US and European parent footprint. The Chakan, Talegaon and Ranjangaon belt — and the older Pimpri-Chinchwad PCMC industrial corridor — hosts the auto OEMs, Tier-1 suppliers and the OT-heavy manufacturing scope that diverges hardest from the rest of Macksofy's India practice. Connected-vehicle telematics, OEM-to-Tier-1 supplier networks and live shopfloor OT exposure are real engagement scope here, not buzzwords.",
-      "For auto OEMs in Chakan (Mercedes-Benz, Volkswagen, Mahindra, Tata Motors) and Tier-1 suppliers in Talegaon and Ranjangaon (Bosch, Magneti Marelli, Continental, Bharat Forge), we run IEC-62443 LSL-3 aligned OT segmentation reviews alongside the IT-side VAPT. The test boundary is explicit: business IT (corporate ERP, MES gateways, engineering EDA workstations), the IT-OT DMZ (Purdue Level 3.5), MES and SCADA at Purdue Levels 3 and 2, and PLC / DCS field devices at Levels 1 and 0. The supplier-VPN attack surface — the inbound connectivity Tier-1 and Tier-2 suppliers have into the OEM corporate segment — has become the favourite ransomware entry path for ALPHV/BlackCat, LockBit and Cl0p affiliates targeting the Indian auto industry; we test that path explicitly with attention to the legacy IPSec site-to-site tunnels still in production.",
-      "Manual abuse-case testing on the OT side never runs against live PLCs without explicit HSE clearance. We use passive listening (Wireshark with the OT protocol dissectors — Modbus, EtherNet/IP, Profinet, OPC UA), Nessus Pro with OT-safe scan policies, the Macksofy fork of conpot for PLC fingerprinting in a staging environment, and BloodHound on the engineering-station AD forest. Findings on the OT side are categorised by remediation window — which can close in the next planned maintenance window (a Saturday changeover), which need a longer change-management cycle through the OEM's MES-validation process, and which require a Tier-1-supplier contract renegotiation because the exposure is contractual.",
-      "For Hinjewadi IT-services and Magarpatta GCC clients, scopes look more like the Bengaluru SaaS pattern — multi-tenant authz, vendor APIs, SOC 2 Type II evidence — with a strong overlay of client-imposed cyber-control catalogues passed down from US automotive and EU automotive parents (Volkswagen Group's audit catalogue, BMW's information-security requirements, Mercedes-Benz's Group Information Security policy). The same VAPT produces a CERT-In format report plus a TISAX (Trusted Information Security Assessment Exchange) Level 2 or Level 3 readiness pack which is the parent-control-catalogue most German and EU OEMs actually require from their Pune partners.",
-      "Senior consultants drive from Mumbai BKC — three hours on the Mumbai-Pune Expressway with same-day arrival the norm. OT scopes always include at least one full day onsite walking the shopfloor with the plant HSE manager and the IT-OT convergence lead. For Chakan, Talegaon and Ranjangaon plants we plan the onsite block around shift changeover so testing weeks do not collide with production peaks. Hinjewadi engagements are easier — onsite at the client campus same-day, remote testing through the rest of the engagement.",
-      "Procurement at Pune auto OEMs is unusual: the plant IT head proposes the SoW, the head of QA validates against TISAX or VDA-ISA, and the head of plant operations or HSE signs off if any OT-touching work is in scope. Tier-1 suppliers add their OEM customer's compliance team to the loop because the supplier's audit cycle has to satisfy the OEM. We size proposals to match — fixed-fee SoW with explicit HSE blackout windows around critical production lines, no ad-hoc probes near live PLCs, no scans during shift changeover. The report calls out which findings can be remediated in the next maintenance window and which need a longer change-management cycle.",
-      "Pune IT-services procurement closes through the delivery-centre head and the client-account lead, sometimes with the US/EU client's CISO copied for the larger accounts. We sync the VAPT report to the next client-questionnaire cycle and ship a sanitised vendor pack — typically SIG Lite, CAIQ Lite and (for automotive clients) TISAX Level 2 readiness — alongside the technical findings. Where the client also has an Indian regulator overlay (BFSI captive ops in Magarpatta, for example), we add an RBI MD-ITGRC crosswalk to the same evidence base.",
-      "For listed Pune-headquartered manufacturers — auto-component listed entities and pharma R&D campuses — the engagement also produces SEBI listing-obligation cyber-security disclosure evidence that the company secretary needs for the next annual report. SEBI's Listing Obligations and Disclosure Requirements (LODR) Schedule II Part B now requires explicit board-level cyber oversight disclosure, and the VAPT report's executive summary is shaped to feed that disclosure rather than require a separate write-up.",
+      "Pune needs two different kinds of VAPT. In Hinjewadi, Kharadi and Magarpatta the work looks like any software city: web apps, APIs, cloud accounts and client questionnaires. In Chakan, Talegaon, Ranjangaon and Pimpri-Chinchwad the same network also reaches machines, and a careless scan can stop a production line.",
+      "We scope these separately, even for one company. The office side is tested actively. The plant side is tested by listening, reviewing configurations and walking the floor, with anything intrusive saved for a shutdown or a test bench.",
+      "Our team drives from Mumbai's Bandra Kurla Complex in about three hours, so kickoffs and plant walks need no flights. Application and cloud testing is mostly remote. Every Critical and High finding is retested at no extra cost, and plant retests are timed to your next maintenance window.",
+    ],
+    sections: [
+      {
+        heading: "Which scope fits your Pune site?",
+        table: {
+          caption: "Typical VAPT scope by type of Pune site",
+          headers: ["Site", "What is usually in scope", "What the report is measured against", "Who we need on the call"],
+          rows: [
+            ["Vehicle or component plant", "Office network, the boundary between IT and the plant, MES, supplier access, plant Wi-Fi", "IEC 62443, CERT-In audit guidelines, the customer's own requirements", "Plant IT, production, safety"],
+            ["Supplier to a European carmaker", "Engineering file stores, CAD and PLM access, remote access, email", "VDA ISA catalogue, ahead of a TISAX assessment", "Quality, IT, the customer contact"],
+            ["IT-services or product company", "Web apps, APIs, cloud accounts, source code, office network", "ISO 27001:2022, SOC 2, client questionnaires", "Engineering lead, account lead"],
+            ["Captive of a US or EU company", "Identity, privileged access into the parent's systems, cloud", "The parent's control catalogue", "Local security lead, parent security team"],
+            ["Connected-vehicle platform", "Telematics APIs, update servers, owner and driver apps, cloud back end", "ISO/SAE 21434 and UN R155 evidence needs", "Vehicle security, cloud team"],
+          ],
+        },
+        note: "If you want an attacker-led test against one objective instead of broad coverage, see [penetration testing in Pune](/locations/pune/penetration-testing). Not sure which you need? Our [VAPT and red team comparison](/blog/vapt-vs-red-team-2026) explains the difference.",
+      },
+      {
+        heading: "How we test a plant without stopping it",
+        paras: [
+          "Older controllers can hang when they receive traffic they do not expect, and a port scan is enough to do it. So the rule is simple: nothing active touches a live controller. The table shows what happens while the line runs and what waits.",
+        ],
+        table: {
+          caption: "What is tested on a running line and what waits for a shutdown",
+          headers: ["Asset", "While the line is running", "During a shutdown or on a test bench"],
+          rows: [
+            ["PLCs, drives and robots", "Passive traffic capture, firmware and configuration review from backups", "Protocol and password testing on a spare unit"],
+            ["Safety controllers", "Network position and change-control review only", "Tested only by or with the manufacturer"],
+            ["HMI and SCADA servers", "Account, patch and configuration review with the operator present", "Vulnerability scan, then login and privilege testing"],
+            ["MES and historian", "Authenticated review, database permissions, links to ERP", "Active application testing on staging"],
+            ["Firewalls and switches between IT and plant", "Rule review, plus a path test from the office side that stops at the boundary", "Full segmentation test into plant networks"],
+            ["Supplier and vendor remote access", "Account list, MFA, session recording, tunnel settings", "Attempted movement from a supplier account"],
+          ],
+        },
+        note: "Passive capture needs a mirror port on the plant switch and someone allowed to configure it. Arrange that first, because it is a common cause of delay. The [OT and ICS security playbook](/blog/ot-ics-security-playbook-india-2026) explains the method in detail.",
+      },
+      {
+        heading: "What CERT-In's audit guidelines mean for a factory",
+        paras: [
+          "CERT-In published its Comprehensive Cyber Security Audit Policy Guidelines in July 2025. Four points change what a manufacturer should ask for:",
+        ],
+        list: [
+          "**Plant systems belong in scope.** The guidelines list operational technology and industrial control systems alongside applications, cloud and networks. An IT-only audit is not the complete scope they describe.",
+          "**Audits are at least annual**, and your sector regulator can ask for more.",
+          "**Findings need two scores:** CVSS for severity and EPSS for the likelihood of real-world exploitation.",
+          "**A follow-up audit is part of the job.** Retesting after fixes should be written into the scope, not sold later.",
+        ],
+        note: "We explain the full document in our [guide to the CERT-In audit policy guidelines](/blog/cert-in-cyber-security-audit-policy-guidelines-2025).",
+      },
+      {
+        heading: "TISAX, IEC 62443 and vehicle rules: what a VAPT can and cannot prove",
+        table: {
+          caption: "Automotive and industrial requirements compared with what a VAPT delivers",
+          headers: ["Requirement", "What a VAPT gives you", "What it does not"],
+          rows: [
+            ["TISAX, assessment level 2 or 3", "Evidence for the technical controls in the VDA ISA catalogue, and a gap list to fix first", "A TISAX label. Only audit providers approved by the ENX Association can assess you"],
+            ["IEC 62443", "Proof of whether your zones and conduits hold, compared with the target security level (SL 1 to 4) you set", "Certification, or the risk assessment that sets the target"],
+            ["UN R155 and ISO/SAE 21434", "Test results for the vehicle back end, apps and update path", "Type approval or a certified management system"],
+            ["AIS-189, India's vehicle cyber security standard", "Early evidence for the same areas", "Certainty on dates. The June 2026 draft rule proposed phased deadlines, so check the final notification"],
+          ],
+        },
+        note: "Level 2 is mainly a remote check of your self-assessment, while level 3 adds an onsite inspection. Your customer tells you which one it needs, so ask before you budget.",
+      },
+      {
+        heading: "Listed manufacturers: what the Board needs",
+        paras: [
+          "SEBI's listing regulations make cyber security a specific part of the risk management committee's remit under Regulation 21(4), which covers the 1,000 largest listed companies. Regulation 27(2)(ba) also requires cyber incidents, breaches and loss of data or documents to be disclosed in the quarterly corporate governance report.",
+          "A VAPT report does not satisfy either rule alone. It does give the committee something concrete to review, so we include a two-page summary with risks in business terms, the trend since the last test, and what is still open.",
+        ],
+      },
+    ],
+    readiness: [
+      "A network diagram showing where the office network meets the plant, even if it is out of date",
+      "A list of controllers, HMIs and servers with make and model. A maintenance spreadsheet is fine",
+      "A mirror port on the main plant switch, and the person who can set it up",
+      "Shift timings, shutdown dates and any line that must not be touched",
+      "Every supplier and machine vendor with remote access, and how they connect",
+      "Safety induction and gate-pass requirements for visitors",
+      "The customer requirement driving the test: TISAX level, questionnaire or contract clause",
     ],
     buyerConcerns: [
-      "IEC-62443 LSL-3 aligned OT/IT segmentation evidence for auto OEMs and Tier-1 suppliers",
-      "Supplier-VPN and Tier-1 / Tier-2 network attack surface — favourite ALPHV/LockBit entry path",
-      "Connected-vehicle telematics, OTA-update edge and OEM cloud-backend testing",
-      "MES / SCADA / PLC exposure on shopfloor segments with Wi-Fi overlap",
-      "SOC 2 Type II + ISO 27001:2022 evidence for Hinjewadi IT-services majors",
-      "TISAX Level 2 / Level 3 and VDA-ISA parent-control-catalogue readiness",
-      "Same-day onsite from Mumbai BKC for OT walk-throughs and HSE coordination",
-      "SEBI LODR Schedule II cyber-oversight disclosure for listed Pune manufacturers",
-      "Remediation-window classification — maintenance window vs longer change-management cycle",
+      "Testing a Chakan or Ranjangaon plant without stopping production",
+      "Supplier and machine-vendor remote access into the plant",
+      "Evidence for a TISAX assessment a European customer has asked for",
+      "Whether the wall between office IT and the plant really holds",
+      "Telematics, update servers and connected-vehicle apps",
+      "SOC 2 and ISO 27001 evidence for Hinjewadi IT firms",
+      "Which fixes can wait for the next shutdown and which cannot",
     ],
     differentiators: [
-      "Genuine OT-side experience — IEC-62443 LSL-3 segmentation reviews, passive OT protocol listening (Modbus, EtherNet/IP, Profinet, OPC UA) and shopfloor walk-throughs with HSE coordination, not IT-side VAPT relabelled.",
-      "TISAX Level 2/3 and VDA-ISA crosswalks shipped alongside the CERT-In VAPT report — the parent-control-catalogue most German and EU automotive parents actually require from their Pune partners.",
-      "Same-day drive from Mumbai BKC (3 hours on the Mumbai-Pune Expressway) for any Hinjewadi, Magarpatta, Kharadi, Chakan, Talegaon or Ranjangaon site — no flight overhead, no airport bench drag.",
-      "Findings categorised by remediation window — next maintenance Saturday vs longer MES-validation cycle vs supplier-contract renegotiation — so the plant ops head can resource accordingly.",
-      "SEBI LODR Schedule II cyber-oversight disclosure evidence built into the executive summary for listed Pune-headquartered manufacturers.",
+      "Plant and office tested under separate rules, with no active traffic to live controllers.",
+      "Each finding is marked fix now, fix at the next shutdown, or needs the supplier or manufacturer.",
+      "CERT-In format report with a VDA ISA or IEC 62443 map from the same evidence.",
+      "Three-hour drive from Mumbai, so plant walks are easy to arrange.",
+      "Free retest of Critical and High findings, timed to your maintenance window.",
     ],
     seoDescription:
-      "CERT-In empanelled VAPT services in Pune for auto OEMs, OT/ICS, Hinjewadi IT and Magarpatta GCCs. IEC-62443 + TISAX aligned. Same-day from Mumbai BKC.",
+      "VAPT in Pune for auto plants, suppliers, IT firms and captives. How we test a live plant safely, what CERT-In and TISAX expect, and what to prepare.",
     keywords: [
       "VAPT services Pune",
+      "VAPT in Pune",
+      "VAPT certification in Pune",
+      "VAPT company Pune",
+      "OT security testing Pune",
       "VAPT Hinjewadi",
-      "OT VAPT Pune",
-      "IEC 62443 audit Pune",
-      "Chakan auto VAPT",
-      "TISAX VAPT Pune",
-      "Magarpatta VAPT",
+      "Chakan plant cyber security",
+      "TISAX readiness Pune",
       "CERT-In VAPT Pune",
-      "Pune manufacturing cybersecurity",
     ],
     stats: [
       { value: "55+", label: "Pune engagements" },
       { value: "3 hr", label: "Drive from Mumbai BKC" },
-      { value: "IEC-62443", label: "OT methodology" },
-      { value: "TISAX L2/L3", label: "Auto-parent ready" },
+      { value: "Zero", label: "Active scans on live controllers" },
+      { value: "CVSS + EPSS", label: "Scoring CERT-In requires" },
     ],
     methodology: [
       {
-        phase: "01 · HSE-Aware Scope",
+        phase: "01 · Scope with the plant",
         activities: [
-          "Joint kickoff with plant IT head, QA director and head of plant operations or HSE",
-          "Shift-changeover and critical-line blackout windows agreed and locked into the test schedule",
-          "Purdue-level scope decision — IT-only, IT-OT DMZ, MES/SCADA, field-device or full-stack",
-          "TISAX Level 2 / Level 3 or VDA-ISA crosswalk target confirmed with the OEM parent's audit team",
+          "Call with IT, production and safety together",
+          "Lines, shifts and systems that are off limits, agreed in writing",
+          "The requirement to report against: CERT-In, VDA ISA, IEC 62443 or client",
         ],
       },
       {
-        phase: "02 · IT-Side & AD",
+        phase: "02 · Office and cloud",
         activities: [
-          "External attack surface mapping against the OEM / supplier TLD set",
-          "ADCS template enumeration with Certipy, BloodHound shortest-path on the engineering-station AD forest",
-          "Supplier-VPN inbound surface — IPSec site-to-site tunnel review, MFA enforcement on remote access",
-          "Connected-vehicle telematics edge and OEM cloud-backend (AWS Mumbai / Azure India South) testing",
+          "Internet-facing systems, web apps and APIs",
+          "Active Directory paths from a normal user to plant administrators",
+          "Supplier VPN accounts, MFA and tunnel settings",
         ],
       },
       {
-        phase: "03 · OT-Side Walk-Through",
+        phase: "03 · Plant walk",
         activities: [
-          "Shopfloor walk-through with plant HSE manager and IT-OT convergence lead",
-          "Passive OT protocol listening (Wireshark with Modbus, EtherNet/IP, Profinet, OPC UA dissectors)",
-          "IEC-62443 LSL-3 zone-and-conduit boundary review at Purdue Level 3.5 (IT-OT DMZ)",
-          "MES gateway and SCADA HMI authentication review without active PLC probing",
+          "Floor walk with the safety and automation teams",
+          "Passive capture to find devices and who they talk to",
+          "Firewall rules and wireless reach between office and plant",
         ],
       },
       {
-        phase: "04 · Dual Reporting",
+        phase: "04 · Report",
         activities: [
-          "CERT-In format VAPT report with IEC-62443 LSL-3 evidence annex",
-          "TISAX Level 2 / Level 3 or VDA-ISA crosswalk for the German / EU automotive parent",
-          "Remediation-window classification per finding — maintenance Saturday, longer MES-validation, supplier-contract",
-          "SEBI LODR Schedule II cyber-oversight evidence for listed Pune-headquartered manufacturers",
+          "CERT-In format report with CVSS and EPSS",
+          "Fix timing for each finding: now, next shutdown or supplier",
+          "Map to VDA ISA, IEC 62443 or the client's questionnaire",
         ],
       },
       {
-        phase: "05 · Re-test & Plant Handover",
+        phase: "05 · Retest",
         activities: [
-          "Free re-test of Critical and High inside the OEM's next maintenance window",
-          "Plant-handover memo for the HSE manager and IT-OT convergence lead",
-          "CERT-In empanelled closure letter formatted for the OEM's parent audit team",
-          "Supplier-contract memo where exposures require Tier-1 / Tier-2 renegotiation",
+          "Free retest of Critical and High findings",
+          "Plant items checked in the next maintenance window",
+          "Closure letter for your customer or auditor",
         ],
       },
     ],
     industries: [
-      {
-        name: "Auto OEMs",
-        blurb: "Chakan and PCMC OEMs — IT, IT-OT DMZ and shopfloor OT segmentation with TISAX Level 2/3 crosswalk.",
-      },
-      {
-        name: "Tier-1 auto suppliers",
-        blurb: "Talegaon, Ranjangaon and PCMC Tier-1s — supplier-VPN surface, MES gateway and VDA-ISA readiness.",
-      },
-      {
-        name: "Hinjewadi IT-services",
-        blurb: "Phase I / II / III IT-services campuses — parent-client questionnaire and SOC 2 Type II evidence.",
-      },
-      {
-        name: "Magarpatta & Kharadi GCCs",
-        blurb: "US / EU enterprise GCCs — parent-control-catalogue VAPT with privilege-path testing to offshore prod.",
-      },
-      {
-        name: "Pharma R&D campuses",
-        blurb: "Pune pharma R&D — limited GMP overlay layered on top of the IT-services VAPT methodology.",
-      },
-      {
-        name: "Listed Pune manufacturers",
-        blurb: "Auto-component and engineering listed entities — SEBI LODR Schedule II cyber-oversight disclosure evidence.",
-      },
+      { name: "Vehicle makers", blurb: "Plants with MES, robots and plant Wi-Fi on networks that also reach the office." },
+      { name: "Auto component suppliers", blurb: "Firms whose customers ask for TISAX, VDA ISA evidence or proof of segmentation." },
+      { name: "IT services and products", blurb: "Hinjewadi companies answering client security reviews and SOC 2 audits." },
+      { name: "Captive centres", blurb: "Kharadi and Magarpatta teams with privileged access to a parent's production systems." },
+      { name: "Pharma and research", blurb: "Sites where lab and quality records need integrity checks alongside the IT test." },
+      { name: "Engineering and capital goods", blurb: "Listed manufacturers whose Board committee reviews cyber risk." },
     ],
     deliverables: [
-      "VAPT report in CERT-In empanelled format with IEC-62443 LSL-3 evidence annex",
-      "TISAX Level 2 / Level 3 and VDA-ISA crosswalk for German / EU automotive parents",
-      "Shopfloor walk-through memo with HSE-manager and IT-OT convergence-lead sign-off",
-      "Supplier-VPN attack-surface memo with Tier-1 / Tier-2 contractual exposure callouts",
-      "Remediation-window classification per finding — maintenance Saturday, MES-validation cycle, supplier-contract",
-      "SEBI LODR Schedule II cyber-oversight disclosure evidence for listed manufacturers",
-      "Free re-test of every Critical and High inside the OEM's next maintenance window",
-      "CERT-In empanelled closure letter and OEM-parent-audit handover pack",
+      "Technical report with evidence, CVSS, EPSS and a fix for each finding",
+      "Map of every path found between office IT and the plant",
+      "Device list built from passive capture, with unknown devices marked",
+      "Supplier access register with the accounts that should be closed",
+      "VDA ISA, IEC 62443 or client control map",
+      "Two-page summary for the Board, and a closure letter after the retest",
     ],
     caseStudy: {
-      industry: "Pune-headquartered Tier-1 Auto Supplier (Talegaon + Ranjangaon plants)",
-      scope: "ISO 27001:2022 implementation, DPDP RoPA, IT + IT-OT DMZ + MES gateway VAPT across three plants, TISAX Level 3 readiness for the German OEM parent; eight-week engagement with three onsite legs",
-      outcome: "ISO 27001 certification issued in 18 weeks; TISAX Level 3 readiness pack accepted by the OEM parent at the next vendor-audit cycle; OT/IT zoning hardened to IEC-62443 LSL-3; one supplier-VPN exposure that mirrored the entry path used in the 2022 Bharat-auto ALPHV incident, closed pre-disclosure; supplier-contract memo accepted by the OEM's procurement function as the new template for incoming Tier-2 onboardings.",
+      industry: "Tier-1 auto component supplier with plants in Talegaon and Ranjangaon",
+      scope: "VAPT of office IT, the IT to plant boundary and the MES gateway across three plants, with ISO 27001:2022 implementation, a record of personal-data processing and TISAX level 3 readiness; eight weeks with three onsite visits",
+      outcome: "ISO 27001 certificate issued in 18 weeks, and the TISAX readiness pack accepted by the German customer at its next supplier audit. One exposed supplier VPN was closed, and the plant network was re-zoned to an IEC 62443 SL 3 target.",
     },
     faqs: [
       {
-        q: "Can you test our Chakan plant OT segment without disrupting production?",
-        a: "Yes. OT-side testing runs against passive listening (Wireshark with the OT protocol dissectors) and HSE-cleared zone-and-conduit reviews, never active PLC probing on live lines. The onsite block is planned around shift changeover and explicit blackout windows around critical production lines.",
+        q: "Can you test our Chakan plant without stopping production?",
+        a: "Yes. While the line runs we only listen to traffic, review configurations and walk the floor. Active testing of plant systems waits for a planned shutdown, a spare unit or a test bench. Lines that must not be touched are agreed in writing before we start.",
       },
       {
-        q: "Do you produce TISAX Level 2 / Level 3 readiness alongside the CERT-In VAPT?",
-        a: "Yes — and for most Pune auto-supplier engagements TISAX readiness is the parent-control-catalogue that actually matters. We crosswalk the same evidence base to TISAX and (where the OEM parent uses it) VDA-ISA, shipped alongside the CERT-In format report.",
+        q: "How do I get a VAPT certificate in Pune?",
+        a: "The certificate, usually called a closure letter, comes at the end: scope, test, fix, retest, then the letter. It should name the systems tested, the dates and any open findings. Ask for the full report with it, because a certificate without a report proves little to a customer or auditor. Our [CERT-In empanelled audit](/audit/cert-in-empanelled-audit) page explains the format.",
+      },
+      {
+        q: "Does a VAPT give us TISAX certification?",
+        a: "No. TISAX labels follow an assessment by an audit provider approved by the ENX Association. A VAPT gives you evidence for the technical controls and shows the gaps to fix first. Your customer decides whether you need assessment level 2 or 3.",
       },
       {
         q: "How quickly can you be onsite in Hinjewadi or Chakan?",
-        a: "Same-day for kickoff if requested before noon. Senior consultants drive from Mumbai BKC on the Mumbai-Pune Expressway (three hours) and reach any Hinjewadi, Magarpatta, Kharadi, Chakan, Talegaon or Ranjangaon site by lunchtime. No flight overhead.",
+        a: "The drive from our Mumbai office takes about three hours, so a same-day visit is possible when a consultant is free. Plant visits usually need a day or two for gate passes and safety induction.",
       },
       {
-        q: "Will your VAPT close the SEBI LODR Schedule II cyber-oversight disclosure for our listed Pune manufacturer?",
-        a: "Yes. The executive summary is shaped to feed the SEBI LODR Schedule II board-cyber-oversight disclosure that the company secretary needs for the annual report, rather than requiring a separate write-up. The board pack and the regulator pack share the same evidence base.",
+        q: "What does VAPT cost in Pune?",
+        a: "It depends on the number of applications, user roles, network addresses and plants, not on the city. Plant work adds onsite days. Our [VAPT cost guide for India](/blog/vapt-cost-india-2026) gives price ranges and shows what moves them.",
       },
       {
-        q: "How do you handle our Tier-1 supplier-VPN attack surface without breaking commercial relationships?",
-        a: "We document supplier-VPN exposures with explicit contractual-vs-technical classification. Findings that require a Tier-1 / Tier-2 contract renegotiation are flagged separately so the OEM's procurement function can resource the renegotiation, rather than the IT team trying to close a problem that is contractual at root.",
-      },
-      {
-        q: "Do you support listed pharma R&D scopes in Pune alongside auto engagements?",
-        a: "Yes — we layer a limited GMP overlay (21 CFR Part 11, GxP data-integrity) on top of the IT-services VAPT methodology for Pune pharma R&D clients. The Hyderabad pharma-playbook is heavier; the Pune R&D scope is usually narrower and folds cleanly into the IT-side VAPT cycle.",
+        q: "Our supplier contracts control the VPN. What if you find a problem there?",
+        a: "We separate what your IT team can fix, such as MFA, account clean-up and firewall rules, from what needs a contract change. Procurement gets its own short list for the second group.",
       },
     ],
   },

@@ -590,7 +590,7 @@ export const CITIES: City[] = [
       scope:
         "ISO 27001:2022 implementation + DPDP RoPA + connected-vehicle / OT segmentation review",
       outcome:
-        "ISO 27001 cert issued in 18 weeks · DPDP RoPA mapped for 3 plants · OT/IT zoning hardened to IEC-62443 LSL-3.",
+        "ISO 27001 cert issued in 18 weeks · DPDP RoPA mapped for 3 plants · OT/IT zoning hardened to an IEC 62443 SL 3 target.",
     },
     stats: [
       { value: "55+", label: "Pune engagements" },

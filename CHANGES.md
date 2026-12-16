@@ -109,3 +109,10 @@ Descriptions also tightened where over budget or generic.
 ## GCC count labels (2026-12-16)
 
 - Gurugram pentest and cloud-security pages said "600+ GCCs served", which conflicts with the "100+ clients" figure. Both now say "in coverage area", matching the wording already used elsewhere in `content/combos.ts`.
+
+## Noida VAPT, Pune VAPT and OT/ICS post rewritten (2026-12-16)
+
+- Google recrawled all three in November and still did not index them.
+- Factual corrections, checked against the issuers where possible. Noida: the March 2020 RBI PA-PG guidelines were repealed on 2025-09-15; the page now cites the Payment Aggregator Master Direction (updated 2026-11-11) and the non-bank PSO cyber resilience directions (2026-11-05). Pune: "IEC-62443 LSL-3" is not a real term (levels are SL 1-4), TISAX has assessment levels and only ENX-approved providers assess, and the SEBI LODR reference was wrong (now Reg 21(4) and 27(2)(ba)). OT post: the CEA 2021 guidelines are replaced by the 2026 regulations, in force 2027-04-01. The CEA details come from published summaries, not the gazette PDF.
+- Removed lines that could not be supported: named carmakers listed as if clients, a "2022 Bharat-auto ALPHV incident", "RBI accepted first read", and a same-day promise that contradicted itself.
+- City-service pages can now carry `sections` (headed prose, tables, lists) and `readiness` (replaces the generic proposal cards), plus their own references via `combo:<city>:<service>` in `content/references.ts`.

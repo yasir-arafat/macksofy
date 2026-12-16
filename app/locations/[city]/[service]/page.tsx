@@ -38,9 +38,11 @@ import { SITE } from "@/lib/site";
 import { ComboStats } from "@/components/visuals/combo/ComboStats";
 import { ComboTimeline } from "@/components/visuals/combo/ComboTimeline";
 import { AnswerBox } from "@/components/sections/AnswerBox";
+import { ComboSections } from "@/components/sections/ComboSections";
 import { References } from "@/components/sections/References";
 import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { proofForCityService } from "@/lib/crossLinks";
+import { referencesFor } from "@/content/references";
 import { comboShortAnswer, getComboDetail } from "@/content/shortAnswers";
 
 interface PageProps {
@@ -116,6 +118,9 @@ export default async function CityServiceComboPage({ params }: PageProps) {
   const siblingsInService = COMBO_PAIRS.filter(
     (p) => p.service === service && p.city !== city
   ).slice(0, 4);
+
+  const comboKey = `combo:${city}:${service}`;
+  const comboRefs = referencesFor(comboKey).length > 0 ? comboKey : `service:${s.slug}`;
 
   const pageUrl = `${SITE.url}/locations/${city}/${service}`;
   const wantsTimeline = (combo.methodology?.length ?? 0) > 0;
@@ -274,6 +279,7 @@ export default async function CityServiceComboPage({ params }: PageProps) {
                   </FadeIn>
                 ))}
               </div>
+              {combo.sections && <ComboSections sections={combo.sections} />}
             </div>
 
             {/* Differentiators rail */}
@@ -306,7 +312,41 @@ export default async function CityServiceComboPage({ params }: PageProps) {
       </section>
 
       {/* ─── BUYER BRIEF — rendered after a meaningful page review ─── */}
-      {combo.updated && (
+      {combo.readiness && (
+        <section className="py-20 border-t border-line">
+          <Container>
+            <div className="grid gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <Eyebrow color="amber">Before kickoff</Eyebrow>
+                <h2 className="mt-3 font-display text-3xl font-black sm:text-4xl text-balance leading-[1.05]">
+                  What should you have ready?
+                </h2>
+                <p className="mt-5 text-fg-muted text-pretty leading-relaxed">
+                  Missing access causes more delay than testing does. With
+                  these in hand, work starts on day one. The{" "}
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="font-semibold text-neon-cyan hover:underline"
+                  >
+                    {s.shortTitle} service page
+                  </Link>{" "}
+                  covers the full method.
+                </p>
+              </div>
+              <ul className="lg:col-span-7 grid gap-3">
+                {combo.readiness.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm text-fg-muted leading-relaxed">
+                    <CheckCircle2 className="size-4 shrink-0 mt-0.5 text-neon-cyan" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {combo.updated && !combo.readiness && (
         <section className="py-20 border-t border-line">
           <Container>
             <div className="grid gap-10 lg:grid-cols-12">
@@ -596,7 +636,7 @@ export default async function CityServiceComboPage({ params }: PageProps) {
 
       {combo.updated && (
         <References
-          pageKey={`service:${s.slug}`}
+          pageKey={comboRefs}
           heading="Standards referenced in this scope"
         />
       )}

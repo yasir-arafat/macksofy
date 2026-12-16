@@ -45,6 +45,9 @@ export const REFS: Record<string, Reference> = {
   "nist-800-115": { label: "NIST SP 800-115 (Security Testing)", url: "https://csrc.nist.gov/pubs/sp/800/115/final", issuer: "NIST" },
   "nist-800-61": { label: "NIST SP 800-61 (Incident Handling)", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", issuer: "NIST" },
   "nist-800-53": { label: "NIST SP 800-53 (Controls)", url: "https://csrc.nist.gov/pubs/sp/800/53/r5/final", issuer: "NIST" },
+  "nist-800-82": { label: "NIST SP 800-82r3 (OT Security)", url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final", issuer: "NIST" },
+  "mitre-ics": { label: "MITRE ATT&CK for ICS", url: "https://attack.mitre.org/matrices/ics/", issuer: "MITRE" },
+  "tisax": { label: "TISAX", url: "https://enx.com/en-US/TISAX/", issuer: "ENX Association" },
   "nist-800-207": { label: "NIST SP 800-207 (Zero Trust)", url: "https://csrc.nist.gov/pubs/sp/800/207/final", issuer: "NIST" },
   "nvd": { label: "NIST National Vulnerability Database", url: "https://nvd.nist.gov/", issuer: "NIST" },
   // FIRST
@@ -58,6 +61,9 @@ export const REFS: Record<string, Reference> = {
   "cert-in-directions": { label: "CERT-In Directions under section 70B", url: "https://www.cert-in.org.in/Directions70B.jsp", issuer: "CERT-In · MeitY" },
   "dot": { label: "Department of Telecommunications (DoT)", url: "https://dot.gov.in/", issuer: "DoT, Govt. of India" },
   "rbi": { label: "RBI Master Directions", url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx", issuer: "Reserve Bank of India" },
+  "rbi-pa-md": { label: "Master Direction on Regulation of Payment Aggregators", url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896", issuer: "RBI" },
+  "rbi-pso-cyber": { label: "Cyber Resilience and Digital Payment Security Controls for non-bank PSOs (2026)", url: "https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13751&Mode=0", issuer: "RBI" },
+  "cea": { label: "Central Electricity Authority", url: "https://cea.nic.in/", issuer: "CEA, Ministry of Power" },
   "sebi": { label: "SEBI", url: "https://www.sebi.gov.in/", issuer: "SEBI" },
   "irdai": { label: "IRDAI", url: "https://irdai.gov.in/", issuer: "IRDAI" },
   "meity-dpdp": { label: "DPDP Act 2023 (MeitY)", url: "https://www.meity.gov.in/", issuer: "MeitY, Govt. of India" },
@@ -126,6 +132,9 @@ export const PAGE_REFS: Record<string, string[]> = {
   "service:network-security-architecture": ["nist-800-207", "iec-62443", "cis-controls"],
   "service:phishing-simulation": ["mitre-attack", "nist-csf", "cisa-kev"],
   "service:annual-security-program": ["nist-csf", "iso-27001", "cert-in"],
+  // ── City × service pages (fall back to the service's list when unmapped) ──
+  "combo:noida:vapt": ["rbi-pa-md", "rbi-pso-cyber", "cert-in", "owasp-api", "nist-800-115", "cvss", "epss", "meity-dpdp"],
+  "combo:pune:vapt": ["cert-in", "iec-62443", "nist-800-82", "tisax", "sebi", "nist-800-115", "cvss", "epss"],
   // ── Audits ──
   "audit:cybersecurity-audit": ["cert-in", "iso-27001", "nist-csf"],
   "audit:compliance-audit": ["iso-27001", "cert-in", "nist-csf"],
@@ -193,6 +202,7 @@ export const PAGE_REFS: Record<string, string[]> = {
   // Referer from the empanelment page, so a deep link from macksofy.com would
   // land readers on a broken document.
   "blog:cert-in-empanelment-process-2026": ["cert-in-empanel", "cert-in"],
+  "blog:ot-ics-security-playbook-india-2026": ["cea", "iec-62443", "nist-800-82", "mitre-ics", "nciipc", "cert-in-directions"],
   "blog:vapt-cost-india-2026": ["ibm-breach-2025", "cert-in-empanel", "owasp-wstg", "nist-800-115", "cvss", "sebi"],
   "blog:managed-soc-pricing-india-2026": ["ibm-breach-2025", "cert-in-directions", "mitre-attack"],
   "blog:telecom-cyber-security-rules-2024-india-compliance": ["dot", "cert-in"],
