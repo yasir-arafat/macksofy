@@ -91,3 +91,9 @@ Descriptions also tightened where over budget or generic.
 - Page quality: H2 "Cloud audit accepted by every framework" -> "Cloud findings mapped to the frameworks you report against" (same softening as a5b9837). ISO/IEC 27017 added to the page's references.
 - Sitemap `lastmod` 2026-11-17 for the four changed pages.
 - Owner: GSC -> URL Inspection -> `/services/cloud-security` -> Request indexing. This is the only direct recrawl trigger; the API cannot do it.
+
+## Counters, document dates, brochures (2026-12-16)
+
+- Counters: `ComboStats`, `AuditDeepDive` and `VAvsPT` each had a private counter seeded at 0, so the HTML of city, audit and VAPT pages read "0+ engagements" and "IEC-0". All three now use the shared `components/motion/Counter.tsx`, which renders the real number on the server. It gained `decimals` and `grouping` props, and no longer resets off-screen counters to 0 on load: the real number stays in the DOM until the counter scrolls into view.
+- Document dates: `PrintLayout` stamped "Issued <build date>" on every resource, sample report and brochure. It now takes an explicit `issued` value and omits the field when no date is known. Resources show `publishedYear`; brochures show the course's `updated` date if set.
+- Brochures: back to `noindex, follow` and out of the sitemap (reverses 1.7 for brochures only).

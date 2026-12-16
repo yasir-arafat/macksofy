@@ -122,9 +122,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${base}${c.image}`,
       ])
     ),
-    ...COURSES.map((c) =>
-      stat(`/training/${c.slug}/brochure`, rev(c.updated, FALLBACK.courses))
-    ),
+    // /training/<slug>/brochure is deliberately absent: those pages are noindex.
     stat("/sample-reports/pentest", new Date("2026-08-07")),
     stat("/sample-reports/cert-in-audit", new Date("2026-08-07")),
     ...AUDITS.map((a) =>

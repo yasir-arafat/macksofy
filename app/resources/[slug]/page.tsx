@@ -110,6 +110,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
         title={r.title}
         subtitle={r.subtitle}
         refNo={r.refNo}
+        issued={r.publishedYear}
         backHref="/resources"
         classification="Public · Free to share"
       >

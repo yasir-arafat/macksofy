@@ -1,13 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  useInView,
-  useMotionValue,
-  useTransform,
-  animate,
-} from "framer-motion";
 import { Sparkles } from "lucide-react";
+import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
 
 interface Stat {
@@ -16,35 +10,21 @@ interface Stat {
 }
 
 function StatCounter({ raw }: { raw: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  // Parse first run of digits + optional decimal so we can animate; the rest is
-  // appended verbatim ("200+", "₹15L", "24×7", "92%").
-  const match = raw.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
-  const prefix = match?.[1] ?? "";
-  const target = match ? Number(match[2]) : 0;
-  const suffix = match?.[3] ?? raw;
-  const mv = useMotionValue(0);
-  const display = useTransform(mv, (v) => {
-    const rounded = target % 1 === 0 ? Math.round(v) : v.toFixed(1);
-    return `${prefix}${rounded}${suffix}`;
-  });
-  const [animatedText, setAnimatedText] = useState(`${prefix}0${suffix}`);
-
-  useEffect(() => {
-    if (!match || !inView) return;
-    const controls = animate(mv, target, {
-      duration: 1.4,
-      ease: [0.22, 1, 0.36, 1],
-    });
-    const unsub = display.on("change", (v) => setAnimatedText(v));
-    return () => {
-      controls.stop();
-      unsub();
-    };
-  }, [inView, mv, display, target, match]);
-
-  return <span ref={ref}>{match ? animatedText : raw}</span>;
+  // Animate the first run of digits (+ optional decimal); the rest is rendered
+  // verbatim ("200+", "₹15L", "24×7", "IEC-62443").
+  const match = raw.match(/^(\D*)(\d+(?:\.(\d+))?)(.*)$/);
+  if (!match) return <span>{raw}</span>;
+  const [, prefix, digits, fraction = "", suffix] = match;
+  return (
+    <Counter
+      value={Number(digits)}
+      prefix={prefix}
+      suffix={suffix}
+      decimals={fraction.length}
+      grouping={false}
+      duration={1400}
+    />
+  );
 }
 
 export function ComboStats({ stats }: { stats: Stat[] }) {

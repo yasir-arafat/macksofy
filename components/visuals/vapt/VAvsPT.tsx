@@ -1,35 +1,8 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
 import { ScanSearch, Bug } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
-
-function Counter({ to, prefix = "", suffix = "" }: { to: number; prefix?: string; suffix?: string }) {
-  const reduce = useReducedMotion();
-  const [val, setVal] = useState(reduce ? to : 0);
-  useEffect(() => {
-    if (reduce) return;
-    let raf = 0;
-    const start = performance.now();
-    const dur = 1400;
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / dur);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setVal(Math.round(to * eased));
-      if (t < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [to, reduce]);
-  return (
-    <span>
-      {prefix}
-      {val.toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
 
 const VA = {
   title: "Vulnerability Assessment",
@@ -91,7 +64,7 @@ function Card({ side }: { side: typeof VA }) {
           >
             <span className="text-sm text-fg-muted">{r.label}</span>
             <span className={`font-display font-bold text-2xl ${side.accent} font-mono tabular-nums`}>
-              <Counter to={r.value} suffix={r.suffix} />
+              <Counter value={r.value} suffix={r.suffix} />
             </span>
           </Reveal>
         ))}

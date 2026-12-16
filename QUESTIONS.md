@@ -28,6 +28,8 @@ Items that require owner input before implementation. Updated with answers as re
 ### Q8. Should brochure and sample-report pages be indexed?
 **ANSWERED**: Yes, they should be indexed. (Will add to sitemap.)
 
+**UPDATED 2026-12-16 (owner)**: Brochures go back to `noindex, follow` and leave the sitemap. Sample reports stay indexable.
+
 ### Q9. Redirect targets for legacy URLs
 **ANSWERED**: Yes, set up redirects.
 

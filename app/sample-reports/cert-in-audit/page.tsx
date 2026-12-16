@@ -16,6 +16,7 @@ export default function SampleCertInAuditReport() {
       title="Information Security Audit Report — CERT-In Format"
       subtitle="A representative anonymised Macksofy CERT-In format audit report. Demonstrates structure, control attestation table, regulator submission package and auditor statement that we deliver on real engagements."
       refNo="MKS-CERTIN-SAMPLE-2026"
+      issued="April 2026"
       backHref="/audit/cert-in-empanelled-audit"
       classification="Public sample · Anonymised"
     >

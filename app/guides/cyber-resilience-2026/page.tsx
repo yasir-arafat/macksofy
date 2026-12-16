@@ -241,6 +241,7 @@ export default function CyberResilienceGuide2026() {
       subtitle="A board-level playbook for cyber-risk oversight under India's tightening regulatory regime — CERT-In, RBI, SEBI and the DPDP Act. Inside: a compliance checklist, the anatomy of a regulator-format audit report, and a 12-month resilience roadmap."
       refNo="MKS-BOARD-GUIDE-2026"
       version="2026.1"
+      issued="2026"
       backHref="/"
       classification="Public · Board Briefing"
     >

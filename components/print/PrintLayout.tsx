@@ -17,6 +17,14 @@ interface Props {
   refNo?: string;
   /** Optional document version (defaults to v1.0) */
   version?: string;
+  /**
+   * Real date of the document, already formatted ("April 2026", "2026").
+   * Never derive this from the clock: it used to be `new Date()`, which stamped
+   * every document with the build date. Omitted from the page when unknown.
+   */
+  issued?: string;
+  /** Label for `issued` — "Updated" when the date is a revision date. */
+  issuedLabel?: "Issued" | "Updated";
   /** Page contents */
   children: React.ReactNode;
   /** Where the "Back" link should go */
@@ -37,6 +45,8 @@ export function PrintLayout({
   subtitle,
   refNo,
   version = "v1.0",
+  issued,
+  issuedLabel = "Issued",
   children,
   backHref = "/",
   classification = "Public Sample · For evaluation",
@@ -62,12 +72,6 @@ export function PrintLayout({
     }, 350);
     return () => window.clearTimeout(t);
   }, []);
-
-  const today = new Date().toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
 
   return (
     <div className="print-doc bg-white text-slate-900 min-h-screen">
@@ -139,7 +143,7 @@ export function PrintLayout({
               {refNo ?? "Macksofy template"}
             </Meta>
             <Meta label="Version">{version}</Meta>
-            <Meta label="Issued">{today}</Meta>
+            {issued && <Meta label={issuedLabel}>{issued}</Meta>}
             <Meta label="Classification">{classification}</Meta>
           </div>
 
@@ -190,7 +194,11 @@ export function PrintLayout({
           </div>
           <div className="text-center">
             <div className="font-mono uppercase tracking-wider">Document {version}</div>
-            <div className="text-slate-400">Issued {today}</div>
+            {issued && (
+              <div className="text-slate-400">
+                {issuedLabel} {issued}
+              </div>
+            )}
           </div>
           <div className="text-right">
             <div className="font-bold text-slate-700">{classification}</div>

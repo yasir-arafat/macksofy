@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import {
   CheckCircle2,
   Compass,
@@ -15,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PillarRadial } from "./PillarRadial";
+import { Counter } from "@/components/motion/Counter";
 import { Reveal } from "@/components/motion/Reveal";
 
 export interface AuditPillar {
@@ -54,27 +54,6 @@ const PILLAR_ACCENTS = [
   "text-rose-300 ring-rose-400/40 bg-rose-400/10",
   "text-sky-300 ring-sky-400/40 bg-sky-400/10",
 ];
-
-/* ---------- Animated count-up ---------- */
-function Counter({ to, suffix = "", prefix = "" }: { to: number; suffix?: string; prefix?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const mv = useMotionValue(0);
-  const rounded = useTransform(mv, (v) => `${prefix}${Math.round(v).toLocaleString("en-IN")}${suffix}`);
-  const [display, setDisplay] = useState(`${prefix}0${suffix}`);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(mv, to, { duration: 1.6, ease: [0.22, 1, 0.36, 1] });
-    const unsub = rounded.on("change", (v) => setDisplay(v));
-    return () => {
-      controls.stop();
-      unsub();
-    };
-  }, [inView, mv, rounded, to]);
-
-  return <span ref={ref}>{display}</span>;
-}
 
 /* ---------- Synthesise pillars from frameworks when none provided ---------- */
 function pillarsFromFrameworks(frameworks: string[]): AuditPillar[] {
@@ -172,7 +151,7 @@ export function AuditDeepDive({
                     <Zap className="size-3 text-fg-faint ml-auto opacity-50" />
                   </div>
                   <div className="relative mt-5 font-display text-4xl font-black gradient-text leading-none tabular-nums">
-                    <Counter to={s.value} suffix={s.suffix} />
+                    <Counter value={s.value} suffix={s.suffix} />
                   </div>
                   <div className="relative mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-fg-faint">
                     {s.label}

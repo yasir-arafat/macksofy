@@ -51,6 +51,9 @@ export async function generateMetadata({
     title: `${c.shortTitle} Course Brochure`,
     description: `Macksofy ${c.shortTitle} course brochure — curriculum, outcomes, prerequisites, fees and placement support.`,
     path: `/training/${slug}/brochure`,
+    // Print companion to /training/<slug>, which is the page that should rank.
+    // Keep out of the index and out of app/sitemap.ts; links stay followable.
+    noIndex: "follow",
     geo: null,
   });
 }
@@ -72,6 +75,16 @@ export default async function CourseBrochure({ params }: PageProps) {
       title={c.title}
       subtitle={c.hero.tagline}
       refNo={c.code}
+      issued={
+        c.updated &&
+        new Date(c.updated).toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        })
+      }
+      issuedLabel="Updated"
       backHref={`/training/${c.slug}`}
       classification="Course brochure · Macksofy Technologies"
     >
@@ -144,7 +157,7 @@ export default async function CourseBrochure({ params }: PageProps) {
         <p className="text-sm text-slate-600 italic">
           Module structure and topic coverage authored by Macksofy
           Technologies based on the publicly-published vendor syllabus, current
-          as of the issue date of this brochure. Vendor reserves the right to
+          when this brochure was last updated. Vendor reserves the right to
           revise content; Macksofy keeps cohort material aligned to the latest
           release.
         </p>
