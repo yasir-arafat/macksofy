@@ -13,6 +13,7 @@ import { RESOURCES, getResourceBySlug } from "@/content/resources";
 import { SERVICES } from "@/content/services";
 import { AUDITS } from "@/content/audits";
 import { pickAuditsForResource } from "@/lib/related";
+import { readingForResource } from "@/lib/crossLinks";
 import { SITE } from "@/lib/site";
 
 interface PageProps {
@@ -93,6 +94,7 @@ export default async function ResourceDetailPage({ params }: PageProps) {
     ?.map((s) => SERVICES.find((sv) => sv.slug === s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s)) ?? [];
   const relatedAudits = pickAuditsForResource(r, AUDITS, 2);
+  const reading = readingForResource(r.slug);
 
   return (
     <>
@@ -150,6 +152,28 @@ export default async function ResourceDetailPage({ params }: PageProps) {
         <section className="print-section">
           <ResourceContent blocks={r.blocks} />
         </section>
+
+        {/* Guides + case studies on the same problem (screen only) */}
+        {reading.length > 0 && (
+          <section className="mt-14 not-prose print:hidden">
+            <h2 className="font-display text-xl font-bold text-slate-900">
+              Related guides and case studies
+            </h2>
+            <ul className="mt-4 space-y-2">
+              {reading.map((item) => (
+                <li key={item.href} className="text-sm text-slate-600">
+                  {item.kind}:{" "}
+                  <Link
+                    href={item.href}
+                    className="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900"
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Related services + audits */}
         {(related.length > 0 || relatedAudits.length > 0) && (

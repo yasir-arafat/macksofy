@@ -158,6 +158,93 @@ export function pickBlogPostsForAudit(
   return topN(scored, n);
 }
 
+/** Below this, two posts share too little to force a link between them. */
+const MIN_SIMILARITY = 3;
+
+/**
+ * "Related articles" for every blog post: slug → related posts, most similar
+ * first.
+ *
+ * This used to be "first three posts in the array sharing a tag or category",
+ * so a handful of recent posts collected nearly all the links and older posts
+ * got none. Two changes:
+ *  - Similarity weights each shared tag by how rare it is: sharing "Kerberos"
+ *    says far more than sharing "India". Words shared between the posts'
+ *    keywords count a little, so a post with unusual tags still matches.
+ *  - Each time a post is picked, its score for the next page drops, so links
+ *    spread across equally relevant posts instead of piling onto one. A post
+ *    still picked fewer than twice then replaces an over-linked third pick on
+ *    the pages most similar to it.
+ * Deterministic: depends only on the order and tags of `all`.
+ */
+export function buildRelatedPosts(
+  all: BlogPost[],
+  n = 3
+): Map<string, BlogPost[]> {
+  const tagsOf = new Map(all.map((p) => [p.slug, lower(p.tags)]));
+  const wordsOf = new Map(
+    all.map((p) => [
+      p.slug,
+      new Set(p.keywords.join(" ").toLowerCase().match(/[a-z][a-z0-9+-]+/g) ?? []),
+    ])
+  );
+  const countUses = (sets: Iterable<Set<string>>) => {
+    const uses = new Map<string, number>();
+    for (const set of sets)
+      for (const t of set) uses.set(t, (uses.get(t) ?? 0) + 1);
+    return uses;
+  };
+  const tagUses = countUses(tagsOf.values());
+  const wordUses = countUses(wordsOf.values());
+
+  const similarity = (a: BlogPost, b: BlogPost) => {
+    let score = a.category === b.category ? 1 : 0;
+    const otherTags = tagsOf.get(b.slug)!;
+    for (const t of tagsOf.get(a.slug)!)
+      if (otherTags.has(t)) score += Math.log(all.length / tagUses.get(t)!);
+    const otherWords = wordsOf.get(b.slug)!;
+    for (const w of wordsOf.get(a.slug)!)
+      if (otherWords.has(w)) score += 0.2 * Math.log(all.length / wordUses.get(w)!);
+    return score;
+  };
+
+  const picks = new Map<string, number>();
+  const result = new Map<string, BlogPost[]>();
+  for (const post of all) {
+    const chosen = topN(
+      all
+        .filter((x) => x.slug !== post.slug)
+        .map((x) => ({
+          item: x,
+          score: similarity(post, x) / (1 + 0.35 * (picks.get(x.slug) ?? 0)),
+        })),
+      n
+    );
+    for (const c of chosen) picks.set(c.slug, (picks.get(c.slug) ?? 0) + 1);
+    result.set(post.slug, chosen);
+  }
+
+  for (const post of all) {
+    const hosts = topN(
+      all
+        .filter((x) => x.slug !== post.slug)
+        .map((x) => ({ item: x, score: similarity(post, x) }))
+        .filter((s) => s.score >= MIN_SIMILARITY),
+      10
+    );
+    for (const host of hosts) {
+      if ((picks.get(post.slug) ?? 0) >= 2) break;
+      const list = result.get(host.slug)!;
+      const last = list[list.length - 1];
+      if (!last || list.includes(post) || picks.get(last.slug)! < 4) continue;
+      list[list.length - 1] = post;
+      picks.set(last.slug, picks.get(last.slug)! - 1);
+      picks.set(post.slug, (picks.get(post.slug) ?? 0) + 1);
+    }
+  }
+  return result;
+}
+
 /**
  * Pick assessment/services to surface on an audit detail page and
  * vice-versa. Prior to this the audit ↔ service subtrees only linked

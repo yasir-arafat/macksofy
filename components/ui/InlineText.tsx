@@ -11,8 +11,9 @@ import type { ReactNode } from "react";
 export const INLINE_LINK_CLS =
   "text-neon-cyan underline decoration-neon-cyan/30 underline-offset-2 hover:decoration-neon-cyan transition-colors";
 const MD_LINK = /\[([^\]]+)\]\((\/[^)\s]+|https?:\/\/[^)\s]+)\)/g;
+// The lookbehind skips slashes inside words: "goods/services", "VAPT/audit".
 const BARE_PATH =
-  /\/(?:services|audit|industries|resources|locations|training|blog|products|case-studies|about|contact|clients|press|privacy)(?:\/[a-z0-9-]+)*/g;
+  /(?<!\w)\/(?:services|audit|industries|resources|locations|training|blog|products|case-studies|about|contact|clients|press|privacy)(?:\/[a-z0-9-]+)*/g;
 
 function InlineLink({
   href,

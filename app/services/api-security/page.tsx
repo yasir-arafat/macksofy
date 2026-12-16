@@ -37,6 +37,7 @@ import { getShortAnswer } from "@/content/shortAnswers";
 import { GlossaryLinks } from "@/components/sections/GlossaryLinks";
 import { References } from "@/components/sections/References";
 import { GuidesStrip } from "@/components/sections/GuidesStrip";
+import { CaseStudyProof } from "@/components/case-studies/CaseStudyProof";
 
 const SLUG = "api-security";
 
@@ -397,6 +398,10 @@ export default function ApiSecPage() {
         serviceSlug={service.slug}
       />
 
+      <CaseStudyProof
+        caseStudySlugs={["listed-fintech-bola-jwt-pentest", "gcc-telecom-mobile-app-takeover"]}
+        tone="default"
+      />
       <GuidesStrip href="/services/api-security" />
 
       <References pageKey="service:api-security" />

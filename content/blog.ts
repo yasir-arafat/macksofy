@@ -908,7 +908,7 @@ export const POSTS: BlogPost[] = [
       { type: "callout", tone: "info", title: "Verify the dates before you build a plan on them.", text: "The phase structure above — Board provisions immediately, consent managers at twelve months, Data Fiduciary obligations at eighteen — is consistent across the major independent analyses of the notified Rules. The approximate calendar dates are derived by counting from publication. Before a board paper or a budget commitment rests on a specific day, read the commencement provisions in the notified Rules themselves. This is a compliance calendar, not legal advice." },
       { type: "heading", level: 2, id: "not-eighteen-months", text: "Eighteen months of runway is not eighteen months of preparation" },
       { type: "para", text: "This is the single most expensive misreading of the calendar, and it is easy to make. “Data Fiduciary obligations apply from around May 2027” gets filed as “we have until May 2027,” and the programme is scheduled backwards from that date with the work finishing on it. But several of the obligations are not states you enter — they are artefacts you must already hold." },
-      { type: "para", text: "A Significant Data Fiduciary owes an independent data audit. An audit is not a switch thrown on a deadline: it needs a defined scope, an appointed independent auditor, fieldwork, evidence, findings, and remediation of whatever the findings surface. Every one of those sits before the date, not on it. The same is true of a Data Protection Impact Assessment, and of the consent and notice architecture the audit will test — you cannot evidence a consent flow you deployed the week before." },
+      { type: "para", text: "A [Significant Data Fiduciary](/blog/dpdp-significant-data-fiduciary-obligations-2026) owes an independent data audit. An audit is not a switch thrown on a deadline: it needs a defined scope, an appointed independent auditor, fieldwork, evidence, findings, and remediation of whatever the findings surface. Every one of those sits before the date, not on it. The same is true of a Data Protection Impact Assessment, and of the consent and notice architecture the audit will test — you cannot evidence a consent flow you deployed the week before." },
       { type: "callout", tone: "warning", title: "Work backwards, and the real deadline is inside 2026.", text: "Take the roughly May 2027 date. A first statutory independent audit needs findings closed before it, which needs fieldwork before that, which needs a readiness assessment and remediation window before that, which needs data-flow mapping and a functioning DPO before that. Chained honestly, the start of that sequence lands in 2026 for most organisations — and it collides with the consent-manager phase at roughly November 2026. The runway is real, but it is mostly already spoken for." },
       { type: "heading", level: 2, id: "who-is-bound", text: "Which of these phases is actually about you" },
       { type: "para", text: "The three phases bind three different populations, and conflating them produces either wasted effort or a missed obligation. The first phase is about the regulator existing at all. The second is narrow. The third is the one that reaches almost everyone." },
@@ -1755,7 +1755,7 @@ export const POSTS: BlogPost[] = [
           "Business-risk rating — severity in your context, not just raw CVSS.",
           "Remediation guidance — specific, actionable fixes with references (OWASP/CWE/vendor).",
           "Retest / closure status — verification that fixes actually worked.",
-          "Compliance mapping — findings mapped to CERT-In, ISO 27001, PCI-DSS or RBI/SEBI expectations as relevant.",
+          "Compliance mapping — findings mapped to CERT-In, [ISO 27001](/blog/cert-in-empanelled-vs-iso-27001-2026), PCI-DSS or RBI/SEBI expectations as relevant.",
           "Auditor attestation — a signed letter, and a safe-to-host certificate where the engagement calls for it.",
         ],
       },
@@ -2195,7 +2195,7 @@ export const POSTS: BlogPost[] = [
         "Copyright: a documented copyright risk assessment for each generative AI deployment, output screening, an IP policy for AI-generated content and vendor indemnification terms (Section 9.3).",
       ] },
       { type: "para", text: "For RAG systems (Section 9.6), retrieved content is untrusted input: it must never override higher-priority system instructions or bypass a user's access restrictions. Controls cover knowledge-source provenance, secure ingestion, document- and chunk-level access control, tenant isolation, vector-store security, indirect prompt injection, poisoned or stale content, deletion propagation and retrieval logging." },
-      { type: "para", text: "AI agents get the strictest treatment (Section 9.7). Each agent needs a documented identity, authorised objectives, approved tools, permission boundaries and action limits. It runs under least privilege and must not automatically inherit permissions from users, tools or other agents. Consequential actions go through human approval gates, and the execution chain of tool calls, delegated tasks, approvals and external actions must be logged and protected against tampering. High-risk agents must support emergency interruption, credential revocation, rollback and prevention of uncontrolled automatic restart. Agents that connect to external tool servers, plugins, Model Context Protocol (MCP) services or agent-to-agent channels must work from an approved inventory of permitted connections, with authenticated tool identities and validated tool descriptions. Our [agentic AI security testing checklist](/blog/agentic-ai-security-testing-checklist-2026) shows how these controls are tested in practice." },
+      { type: "para", text: "AI agents get the strictest treatment (Section 9.7). Each agent needs a documented identity, authorised objectives, approved tools, permission boundaries and action limits. It runs under least privilege and must not automatically inherit permissions from users, tools or other agents. Consequential actions go through human approval gates, and the execution chain of tool calls, delegated tasks, approvals and external actions must be logged and protected against tampering. High-risk agents must support emergency interruption, credential revocation, rollback and prevention of uncontrolled automatic restart. Agents that connect to external tool servers, plugins, [Model Context Protocol (MCP) services](/blog/mcp-server-security-how-hacked-2026) or agent-to-agent channels must work from an approved inventory of permitted connections, with authenticated tool identities and validated tool descriptions. Our [agentic AI security testing checklist](/blog/agentic-ai-security-testing-checklist-2026) shows how these controls are tested in practice." },
       { type: "para", text: "Multi-agent systems (Section 9.9) add unique agent identities, authenticated and integrity-protected messages between agents, delegation limits that stop privileges propagating down agent chains, protection of shared memory against poisoning, controls against recursive delegation and agent loops, and the ability to suspend one agent or the whole workflow. Multimodal systems (Section 9.8) must be tested for hidden instructions in images, audio, video and documents, and for cross-modal prompt injection. Autonomous and cyber-physical AI (Section 9.10) needs defined operating boundaries, sensor-integrity checks, safety interlocks independent of the AI model where practicable, a safe or degraded state, manual takeover, authenticated and reversible updates, and simulation, fault-injection and hardware-in-the-loop testing for applicable Tier 3–4 systems." },
       { type: "callout", tone: "warning", title: "Agent capabilities push the tier up", text: "Section 9.5 lists twelve characteristics that should escalate an advanced AI system's tier or trigger enhanced audit requirements. They include public exposure, privileged access to production systems, the ability to call tools, execute code, transact or communicate externally, persistent memory that shapes future actions, autonomous multi-step planning, delegation to other agents or dynamically selected tools, an inability to interrupt or roll back, and opaque third-party models that limit assurance. An internal assistant that gains tool access can climb tiers quickly." },
       { type: "heading", level: 2, id: "ai-vapt", text: "What does AI-specific VAPT cover under the guidelines?" },
@@ -2528,7 +2528,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         type: "para",
-        text: "For more on detection engineering, SOC operations and incident handling, browse our [managed SOC and detection guides](/blog/category/managed-soc).",
+        text: "For more on detection engineering, SOC operations and incident handling, browse our [managed SOC and detection guides](/blog/category/managed-soc). Setting up a home lab first? Start with our [laptop guide for cybersecurity students](/blog/best-laptops-cybersecurity-students-india-2026).",
       },
       MACKSOFY_CTA("soc-analyst", "Macksofy's SOC Analyst track"),
     ],
@@ -2582,7 +2582,7 @@ export const POSTS: BlogPost[] = [
     blocks: [
       {
         type: "lead",
-        text: "A red team certification in India costs anywhere from about \u20b923,800 to \u20b95 lakh, and the gap between the cheapest and the most expensive is far wider than the gap in what they teach. This page gives the current vendor list price for CRTP, CRTE, CRTO, CPTS, OSEP and OSCE3, what each fee actually covers, the retake and lab-extension charges nobody quotes upfront, and an honest ranking of which to buy first \u2014 based on the operators we have placed into BFSI red teams over the past two years.",
+        text: "A red team certification in India costs anywhere from about \u20b923,800 to \u20b95 lakh, and the gap between the cheapest and the most expensive is far wider than the gap in what they teach. This page gives the current vendor list price for CRTP, CRTE, CRTO, [CPTS](/blog/cpts-vs-oscp-certification-comparison-india-2026), OSEP and OSCE3, what each fee actually covers, the retake and lab-extension charges nobody quotes upfront, and an honest ranking of which to buy first \u2014 based on the operators we have placed into BFSI red teams over the past two years.",
       },
       {
         type: "diagram",
@@ -2696,7 +2696,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         type: "para",
-        text: "CRTP is the fastest path to credible AD depth on a résumé, and at $249 — about ₹23,800 — it is the cheapest entry on this page by a wide margin. Thirty days of lab, a single-forest AD environment, and all the bread-and-butter techniques: Kerberoasting, AS-REP roasting, ACL abuse, GPO abuse, basic lateral movement. Course material access is lifetime, so the fee buys something that outlasts the lab window. We send our junior consultants here as their first add-on after OSCP. Choosing between it and the operator cert? See [CRTP vs CRTO](/blog/crtp-vs-crto-comparison-india-2026).",
+        text: "CRTP is the fastest path to credible AD depth on a résumé, and at $249 — about ₹23,800 — it is the cheapest entry on this page by a wide margin. Thirty days of lab, a single-forest AD environment, and all the bread-and-butter techniques: [Kerberoasting, AS-REP roasting](/blog/windows-ad-attack-cheatsheet-2026), ACL abuse, GPO abuse, basic lateral movement. Course material access is lifetime, so the fee buys something that outlasts the lab window. We send our junior consultants here as their first add-on after OSCP. Choosing between it and the operator cert? See [CRTP vs CRTO](/blog/crtp-vs-crto-comparison-india-2026).",
       },
       {
         type: "heading",
@@ -6099,7 +6099,7 @@ def fetch_logs(service: str) -> str:
       },
       {
         type: "para",
-        text: "CRTP is the foundational AD red-team course. You learn enumeration with PowerView and BloodHound, Kerberoasting, AS-REP, ACL abuse, GPO abuse, and basic lateral movement. The exam puts you in a single forest with 4-5 hosts and a clear chain to Domain Admin. It is achievable in 24 hours by anyone who actually completed the labs.",
+        text: "CRTP is the foundational AD red-team course. You learn enumeration with PowerView and BloodHound, [Kerberoasting, AS-REP](/blog/windows-ad-attack-cheatsheet-2026), ACL abuse, GPO abuse, and basic lateral movement. The exam puts you in a single forest with 4-5 hosts and a clear chain to Domain Admin. It is achievable in 24 hours by anyone who actually completed the labs.",
       },
       {
         type: "heading",
@@ -6446,7 +6446,7 @@ def fetch_logs(service: str) -> str:
       },
       {
         type: "para",
-        text: "CEH v13 is breadth-first knowledge — 20 domains covering reconnaissance, scanning, system hacking, web hacking, wireless, IoT, cloud, AI security and more. The 2026 v13 syllabus added an AI-augmented hacking module. The exam is 125 multiple-choice questions in 4 hours. CEH Practical (a separate exam) adds a 6-hour hands-on element — but most CEH-listed JDs accept either.",
+        text: "[CEH v13](/blog/ceh-v13-ai-training-india-2026) is breadth-first knowledge — 20 domains covering reconnaissance, scanning, system hacking, web hacking, wireless, IoT, cloud, AI security and more. The 2026 v13 syllabus added an AI-augmented hacking module. The exam is 125 multiple-choice questions in 4 hours. CEH Practical (a separate exam) adds a 6-hour hands-on element — but most CEH-listed JDs accept either.",
       },
       {
         type: "heading",
@@ -6752,7 +6752,7 @@ def fetch_logs(service: str) -> str:
         caption: "PEN-200 syllabus in four phases",
         headers: ["Phase", "Modules", "What you learn"],
         rows: [
-          ["1. Foundations", "Modules 1–3", "Report writing standards, passive and active reconnaissance, vulnerability scanning with Nmap and Nessus"],
+          ["1. Foundations", "Modules 1–3", "Report writing standards, passive and active reconnaissance, vulnerability scanning with [Nmap](/blog/nmap-cheatsheet-2026) and Nessus"],
           ["2. Web + client attacks", "Modules 4–7", "HTTP fundamentals, web application attacks (directory traversal, file inclusion, file upload, command injection, SQL injection), client-side attacks with Office documents"],
           ["3. Exploitation + privilege escalation", "Modules 8–16", "Finding and fixing public exploits, AV evasion, password attacks with Hashcat/Mimikatz, Windows and Linux privilege escalation, SSH tunneling, deep packet inspection bypass, Metasploit"],
           ["4. Active Directory", "Modules 17–22", "AD enumeration with BloodHound, Kerberoasting, AS-REP roasting, NTLM relay, lateral movement (pass-the-hash, DCSync), forest trust abuse, combined attack chains"],
@@ -6845,7 +6845,7 @@ def fetch_logs(service: str) -> str:
       },
       {
         type: "para",
-        text: "Ninety days is enough to prepare for OSCP if you are consistent, but not if you cram. The timeline below assumes 2–3 hours on weekday evenings and 5–6 hours on each weekend day — roughly 20–25 hours a week. If you have less time, stretch it to 120 days rather than cutting corners.",
+        text: "Ninety days is enough to prepare for OSCP if you are consistent, but not if you cram. The timeline below assumes 2–3 hours on weekday evenings and 5–6 hours on each weekend day — roughly 20–25 hours a week. If you have less time, stretch it to 120 days rather than cutting corners. If you still need a machine for the labs, see our [laptop guide for cybersecurity students](/blog/best-laptops-cybersecurity-students-india-2026).",
       },
       {
         type: "table",
@@ -7125,7 +7125,7 @@ def fetch_logs(service: str) -> str:
       },
       {
         type: "para",
-        text: "CERT-In's empanelment, RBI's Cyber Security Framework, SEBI's CSCRF, and IRDAI's guidelines all explicitly ask for VAPT — penetration testing — at defined cadences. None of them require red teaming. However, RBI's cyber-resilience refresh and the Master Direction on IT Governance both reference 'adversary simulation' and 'attack-based testing' as expected practice for systemically important banks, which has shifted top-tier BFSI buyers from annual VAPT-only to VAPT-plus-annual-red-team.",
+        text: "CERT-In's empanelment, RBI's Cyber Security Framework, SEBI's CSCRF, and IRDAI's guidelines all explicitly ask for VAPT — penetration testing — at defined cadences. None of them require red teaming. However, RBI's cyber-resilience refresh and the [Master Direction on IT Governance](/blog/rbi-it-governance-readiness-checklist-2026) both reference 'adversary simulation' and 'attack-based testing' as expected practice for systemically important banks, which has shifted top-tier BFSI buyers from annual VAPT-only to VAPT-plus-annual-red-team.",
       },
       {
         type: "para",
@@ -7349,7 +7349,7 @@ def fetch_logs(service: str) -> str:
         type: "callout",
         tone: "tip",
         title: "What we actually recommend for dual-regulated firms",
-        text: "Build a single Control Framework Library (CFL) mapping every implemented control to RBI CSF clauses + SEBI CSCRF subdomains + ISO 27001 Annex A + NIST CSF 2.0. Run the inspection prep off that single source. We have seen this reduce audit prep effort by ~40% across three BFSI customers in Mumbai.",
+        text: "Build a single Control Framework Library (CFL) mapping every implemented control to RBI CSF clauses + SEBI CSCRF subdomains + [ISO 27001](/blog/cert-in-empanelled-vs-iso-27001-2026) Annex A + NIST CSF 2.0. Run the inspection prep off that single source. We have seen this reduce audit prep effort by ~40% across three BFSI customers in Mumbai.",
       },
       {
         type: "heading",
@@ -7519,7 +7519,7 @@ def fetch_logs(service: str) -> str:
       },
       {
         type: "para",
-        text: "The DPDP Act lets the Government notify certain fiduciaries as Significant Data Fiduciaries (SDFs). SDFs face additional obligations, including an India-based DPO, a DPIA and an independent data audit at the prescribed cadence. The statutory criteria include the volume and sensitivity of data and risks to rights, sovereignty, security and electoral democracy. Until a business is formally designated, the sound approach is to identify which SDF controls would require long lead times and keep the evidence ready without representing that designation as automatic.",
+        text: "The DPDP Act lets the Government notify certain fiduciaries as [Significant Data Fiduciaries (SDFs)](/blog/dpdp-significant-data-fiduciary-obligations-2026). SDFs face additional obligations, including an India-based DPO, a DPIA and an independent data audit at the prescribed cadence. The statutory criteria include the volume and sensitivity of data and risks to rights, sovereignty, security and electoral democracy. Until a business is formally designated, the sound approach is to identify which SDF controls would require long lead times and keep the evidence ready without representing that designation as automatic.",
       },
       {
         type: "heading",
@@ -8428,7 +8428,7 @@ def fetch_logs(service: str) -> str:
       { type: "heading", level: 3, id: "evidence-pack", text: "5. Evidence pack for the Data Protection Board" },
       { type: "para", text: "Keep one evidence set containing the cross-border flow inventory, data classification, destination decision, applicable notification check, architecture evidence, contractual fallback summaries and any required DPIA. The pack should let an internal reviewer or regulator reconstruct why a transfer was allowed on the date it occurred, rather than relying on a present-day snapshot." },
       { type: "heading", level: 2, id: "sdf-threshold", text: "Significant Data Fiduciary — the threshold that changes everything" },
-      { type: "para", text: "DPDP section 10 introduces the Significant Data Fiduciary classification. A notified SDF has additional duties, including an India-based DPO, a DPIA and an independent data audit at the prescribed cadence. Do not assume that company size alone creates the designation, and do not assume a separate certification automatically qualifies an auditor for DPDP work. Track the notification and Board criteria, while preparing the controls that would take longest to implement. What that independent data audit covers is set out on our [DPDP Significant Data Fiduciary audit](/audit/dpdp-sdf) page." },
+      { type: "para", text: "DPDP section 10 introduces the [Significant Data Fiduciary classification](/blog/dpdp-significant-data-fiduciary-obligations-2026). A notified SDF has additional duties, including an India-based DPO, a DPIA and an independent data audit at the prescribed cadence. Do not assume that company size alone creates the designation, and do not assume a separate certification automatically qualifies an auditor for DPDP work. Track the notification and Board criteria, while preparing the controls that would take longest to implement. What that independent data audit covers is set out on our [DPDP Significant Data Fiduciary audit](/audit/dpdp-sdf) page." },
       { type: "heading", level: 2, id: "next-90-days", text: "What to do in the next 90 days" },
       { type: "list", items: [
         "Inventory cross-border personal-data flows at data-class level.",
@@ -9145,7 +9145,7 @@ def fetch_logs(service: str) -> str:
     authorRole: "Industrial control systems & critical-infrastructure security",
     readingTime: "15 min read",
     category: "OT Security",
-    tags: ["OT Security", "ICS", "SCADA", "IEC 62443", "Critical Infrastructure", "NCIIPC"],
+    tags: ["OT Security", "ICS", "SCADA", "IEC 62443", "Critical Infrastructure", "NCIIPC", "Segmentation", "Network Security"],
     heroKind: "network",
     heroEyebrow: "OT · ICS · SCADA",
     keywords: [
@@ -9365,7 +9365,7 @@ def fetch_logs(service: str) -> str:
       "fractional CISO BFSI",
     ],
     blocks: [
-      { type: "lead", text: "A growing number of Indian enterprises need CISO-level leadership long before they can justify — or recruit — a full-time CISO. The regulators have made the security leader a named, accountable role: the RBI IT-Governance Master Direction expects a sufficiently senior CISO with a reporting line independent of day-to-day IT, and the SEBI CSCRF assumes the same governance spine for capital-market entities. Meanwhile DPDP, CERT-In and enterprise customers all increasingly want to know who owns security. For mid-market firms and regulated entities below the top tier, a Virtual CISO (vCISO) is how you get that function without a seven-figure hire. This is a practical guide to deciding whether you need one, and how to buy well." },
+      { type: "lead", text: "A growing number of Indian enterprises need CISO-level leadership long before they can justify — or recruit — a full-time CISO. The regulators have made the security leader a named, accountable role: the [RBI IT-Governance Master Direction](/blog/rbi-it-governance-readiness-checklist-2026) expects a sufficiently senior CISO with a reporting line independent of day-to-day IT, and the SEBI CSCRF assumes the same governance spine for capital-market entities. Meanwhile DPDP, CERT-In and enterprise customers all increasingly want to know who owns security. For mid-market firms and regulated entities below the top tier, a Virtual CISO (vCISO) is how you get that function without a seven-figure hire. This is a practical guide to deciding whether you need one, and how to buy well." },
       { type: "para", text: "A vCISO is a fractional, on-demand senior security leader who owns your security strategy, board and regulator reporting, risk posture, policy framework and incident command — the leadership layer, not the tooling. That distinction matters: a vCISO is not a managed SOC (which runs detection), not a pentest vendor (which gives you a point-in-time finding), and not a compliance auditor (which checks you against a standard). The vCISO is the person who decides what to do about all three, sequences the programme, and stands in front of the board or the regulator to own it. Below we frame the buying decision the way a CFO and a board should — signals, scope, selection, and cost." },
       { type: "callout", tone: "info", title: "Why this is suddenly a board topic.", text: "Indian regulation has shifted security from a technical function to an accountable, named leadership role. The RBI Master Direction on IT Governance, the SEBI CSCRF, the DPDP Act's significant-data-fiduciary obligations and CERT-In's incident-reporting directions all assume a senior person owns cyber risk and can evidence it. Many firms now in scope have no full-time CISO — which is precisely the gap a vCISO fills." },
       { type: "heading", level: 2, id: "do-you-need-one", text: "1. Do you actually need a vCISO? The signals" },

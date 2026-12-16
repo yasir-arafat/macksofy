@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { inline } from "@/components/ui/InlineText";
 
 interface FAQItem {
   q: string;
@@ -65,11 +66,12 @@ export function FAQAccordion({
                 isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
-              <div className="overflow-hidden">
+              {/* inert: links in a collapsed answer must not take keyboard focus. */}
+              <div className="overflow-hidden" inert={!isOpen}>
                 <div
                   className="pb-5 text-fg-muted leading-relaxed"
                 >
-                  {faq.a}
+                  {inline(faq.a)}
                 </div>
               </div>
             </div>

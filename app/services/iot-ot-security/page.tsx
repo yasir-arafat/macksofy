@@ -46,6 +46,7 @@ import { getShortAnswer } from "@/content/shortAnswers";
 import { GlossaryLinks } from "@/components/sections/GlossaryLinks";
 import { References } from "@/components/sections/References";
 import { GuidesStrip } from "@/components/sections/GuidesStrip";
+import { CaseStudyProof } from "@/components/case-studies/CaseStudyProof";
 import { Methodology } from "@/components/visuals/methodology/Methodology";
 
 const SLUG = "iot-ot-security";
@@ -703,6 +704,10 @@ export default function IotOtSecurityPage() {
         serviceSlug={service.slug}
       />
 
+      <CaseStudyProof
+        caseStudySlugs={["maharashtra-manufacturer-lockbit-dfir"]}
+        tone="default"
+      />
       <GuidesStrip href="/services/iot-ot-security" />
 
       <References pageKey="service:iot-ot-security" />

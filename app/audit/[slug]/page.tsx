@@ -28,6 +28,8 @@ import {
   pickBlogPostsForAudit,
   pickServicesForAudit,
 } from "@/lib/related";
+import { proofFor } from "@/lib/crossLinks";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { Methodology } from "@/components/visuals/methodology/Methodology";
 import { AuditDeepDive } from "@/components/visuals/audit/AuditDeepDive";
 import { TrustStrip } from "@/components/TrustStrip";
@@ -445,6 +447,12 @@ export default async function AuditDetail({ params }: PageProps) {
           </Container>
         </section>
       )}
+
+      <RelatedLinks
+        items={proofFor("audits", a.slug)}
+        eyebrow="Evidence and templates"
+        heading={`Case studies and free resources for ${a.shortTitle}`}
+      />
 
       <GuidesStrip
         href={`/audit/${a.slug}`}

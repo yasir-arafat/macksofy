@@ -97,3 +97,11 @@ Descriptions also tightened where over budget or generic.
 - Counters: `ComboStats`, `AuditDeepDive` and `VAvsPT` each had a private counter seeded at 0, so the HTML of city, audit and VAPT pages read "0+ engagements" and "IEC-0". All three now use the shared `components/motion/Counter.tsx`, which renders the real number on the server. It gained `decimals` and `grouping` props, and no longer resets off-screen counters to 0 on load: the real number stays in the DOM until the counter scrolls into view.
 - Document dates: `PrintLayout` stamped "Issued <build date>" on every resource, sample report and brochure. It now takes an explicit `issued` value and omits the field when no date is known. Resources show `publishedYear`; brochures show the course's `updated` date if set.
 - Brochures: back to `noindex, follow` and out of the sitemap (reverses 1.7 for brochures only).
+
+## Internal links to case studies, resources and posts (2026-12-16)
+
+- GSC reported case studies, resources and posts as "Crawled - currently not indexed". Most had 2-4 links from outside their index pages.
+- "Related articles" on posts took the first three matches in file order, so recent posts collected most links. `buildRelatedPosts` (`lib/related.ts`) now ranks by shared rare tags and keywords, and spreads links across posts.
+- New `content/crossLinks.ts`: which posts, audits, services and resources each case study and resource belongs with. Shown on posts, audits, case studies, resources and city-service pages via `RelatedLinks`. Unknown slugs fail the build. UAE city pages get no India-only resources.
+- Case-study proof added to the web app, API, mobile and OT service pages; seven resources mapped to more services; contextual links added in post bodies.
+- FAQ answers and blog table cells now render `[label](/path)` links; two posts were showing the raw markup to visitors. FAQ schema gets the plain label.

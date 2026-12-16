@@ -184,7 +184,7 @@ function BlockRenderer({ block }: { block: BlogBlock }) {
                             : "px-4 py-3 align-top text-fg-muted leading-relaxed"
                         }
                       >
-                        {cell}
+                        {inline(cell)}
                       </td>
                     ))}
                   </tr>

@@ -339,7 +339,7 @@ export const SUPPORT_POSTS: BlogPost[] = [
     seoTitle: "AI Fairness and Bias Testing Scope",
     description: "A practical plan for evaluating disparate model outcomes with representative cases, privacy-safe data, and human review.",
     category: "AI Testing",
-    tags: ["AI Fairness", "Model Evaluation", "Governance"],
+    tags: ["AI Fairness", "Model Evaluation", "AI Governance"],
     keywords: ["AI bias testing India", "AI fairness assessment", "machine learning model fairness testing", "AI decision system evaluation", "responsible AI testing"],
     lead: "A fairness test begins with the decision the system influences, the people affected, and the harm an error could cause. A generic prompt list or one aggregate score cannot answer whether outcomes are equitable in the application's actual setting.",
     sections: [
@@ -427,7 +427,7 @@ export const SUPPORT_POSTS: BlogPost[] = [
       },
       {
         title: "Measure reachability and privilege separately",
-        paragraphs: ["First verify whether traffic can cross a boundary. Then determine whether services, credentials, or management protocols permit a meaningful action. Reaching a login page is a weaker result than gaining access to a protected resource. Capture the exact source, destination, protocol, identity, and control that should have blocked the route."],
+        paragraphs: ["First verify whether traffic can cross a boundary; our [Nmap cheatsheet](/blog/nmap-cheatsheet-2026) lists the scan types for this step. Then determine whether services, credentials, or management protocols permit a meaningful action. Reaching a login page is a weaker result than gaining access to a protected resource. Capture the exact source, destination, protocol, identity, and control that should have blocked the route."],
         points: ["Test management interfaces from non-administrative zones.", "Check whether inherited or shared credentials expand access.", "Retest after firewall or identity changes to verify the intended block."],
       },
       {

@@ -36,6 +36,7 @@ import { getShortAnswer } from "@/content/shortAnswers";
 import { GlossaryLinks } from "@/components/sections/GlossaryLinks";
 import { References } from "@/components/sections/References";
 import { GuidesStrip } from "@/components/sections/GuidesStrip";
+import { CaseStudyProof } from "@/components/case-studies/CaseStudyProof";
 import { Methodology } from "@/components/visuals/methodology/Methodology";
 
 const SLUG = "web-application-security";
@@ -359,6 +360,10 @@ export default function WebSecPage() {
         serviceSlug={service.slug}
       />
 
+      <CaseStudyProof
+        caseStudySlugs={["listed-fintech-bola-jwt-pentest"]}
+        tone="default"
+      />
       <GuidesStrip href="/services/web-application-security" />
 
       <References pageKey="service:web-application-security" />

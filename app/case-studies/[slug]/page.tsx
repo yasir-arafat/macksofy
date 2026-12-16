@@ -19,6 +19,8 @@ import { CASE_STUDIES, getCaseStudyBySlug } from "@/content/caseStudies";
 import { cn } from "@/lib/utils";
 import { AnswerBox } from "@/components/sections/AnswerBox";
 import { getShortAnswer } from "@/content/shortAnswers";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
+import { readingForCaseStudy } from "@/lib/crossLinks";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -364,6 +366,12 @@ export default async function CaseStudyDetail({ params }: PageProps) {
           </div>
         </Container>
       </section>
+
+      <RelatedLinks
+        items={readingForCaseStudy(cs.slug)}
+        eyebrow="Put it to work"
+        heading="Guides and free resources on this problem"
+      />
 
       {/* RELATED */}
       {related.length > 0 && (

@@ -31,7 +31,7 @@ import {
   methodologyItemListSchema,
 } from "@/lib/schema";
 import { buildMetadata, TITLE_LIMIT_CORE } from "@/lib/seo";
-import { getCityBySlug, cityGeoMeta } from "@/content/cities";
+import { getCityBySlug, cityGeoMeta, isUaeCity } from "@/content/cities";
 import { getServiceBySlug } from "@/content/services";
 import { COMBO_PAIRS, getCombo } from "@/content/combos";
 import { SITE } from "@/lib/site";
@@ -39,6 +39,8 @@ import { ComboStats } from "@/components/visuals/combo/ComboStats";
 import { ComboTimeline } from "@/components/visuals/combo/ComboTimeline";
 import { AnswerBox } from "@/components/sections/AnswerBox";
 import { References } from "@/components/sections/References";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
+import { proofForCityService } from "@/lib/crossLinks";
 import { comboShortAnswer, getComboDetail } from "@/content/shortAnswers";
 
 interface PageProps {
@@ -514,6 +516,12 @@ export default async function CityServiceComboPage({ params }: PageProps) {
           </Container>
         </section>
       )}
+
+      <RelatedLinks
+        items={proofForCityService(s.slug, c.name, isUaeCity(c))}
+        eyebrow="Proof and templates"
+        heading={`${s.shortTitle} case studies and free resources`}
+      />
 
       {/* ─── INTERNAL LINK GRID — sibling combos ─── */}
       {(siblingsInCity.length > 0 || siblingsInService.length > 0) && (

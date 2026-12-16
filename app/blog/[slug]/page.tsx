@@ -23,6 +23,9 @@ import { BlogContent, BlogToc } from "@/components/blog/BlogContent";
 import { SITE } from "@/lib/site";
 import { dynamicOgImage, dynamicOgImagePath } from "@/lib/seo";
 import { topicHubForPost } from "@/content/topicHubs";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
+import { buildRelatedPosts } from "@/lib/related";
+import { proofFor } from "@/lib/crossLinks";
 
 /**
  * Word count from a post's blocks — used in BlogPosting schema's
@@ -83,6 +86,8 @@ function pickRelatedServices(tags: string[], keywords: string[]) {
     .filter((s): s is (typeof SERVICES)[number] => Boolean(s));
 }
 
+const RELATED_POSTS = buildRelatedPosts(POSTS);
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
@@ -121,11 +126,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const p = getPostBySlug(slug);
   if (!p) notFound();
-  const related = POSTS.filter((r) => r.slug !== p.slug)
-    .filter((r) => r.category === p.category || r.tags.some((t) => p.tags.includes(t)))
-    .slice(0, 3);
-  const fallbackRelated = POSTS.filter((r) => r.slug !== p.slug).slice(0, 3);
-  const finalRelated = related.length > 0 ? related : fallbackRelated;
+  const related = RELATED_POSTS.get(p.slug) ?? [];
   const url = `${SITE.url}/blog/${p.slug}`;
   const author = getAuthor(p.author);
   const relatedServices = pickRelatedServices(p.tags, p.keywords);
@@ -344,7 +345,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </section>
       )}
 
-      {finalRelated.length > 0 && (
+      {related.length > 0 && (
         <section className="py-16">
           <Container>
             <Eyebrow color="purple">Read next</Eyebrow>
@@ -352,7 +353,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               Related articles
             </h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {finalRelated.map((r) => (
+              {related.map((r) => (
                 <Link
                   key={r.slug}
                   href={`/blog/${r.slug}`}
@@ -374,6 +375,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           </Container>
         </section>
       )}
+
+      <RelatedLinks
+        items={proofFor("posts", p.slug)}
+        eyebrow="Go deeper"
+        heading="Case studies and free resources on this topic"
+      />
 
       {relatedServices.length > 0 && (
         <section className="py-16 bg-bg-1">

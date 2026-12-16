@@ -109,7 +109,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: ScrollText,
     accent: "cyan",
-    relatedServiceSlugs: ["vapt", "penetration-testing"],
+    relatedServiceSlugs: ["vapt", "penetration-testing", "vciso"],
     intro:
       "SEBI's Cyber Security & Cyber Resilience Framework (CSCRF) reshapes how regulated entities — stockbrokers, depositories, AMCs, MIIs and intermediaries — prove their security posture. This whitepaper unpacks the framework into a scope-map, a control-evidence matrix, and a 90-day rollout plan that an internal team can run without external hand-holding.",
     blocks: [
@@ -271,7 +271,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: Network,
     accent: "purple",
-    relatedServiceSlugs: ["vapt", "digital-forensics-incident-response"],
+    relatedServiceSlugs: ["vapt", "digital-forensics-incident-response", "iot-ot-security", "network-security-architecture"],
     intro:
       "Most Indian manufacturers we work with discover the cost of a flat network the hard way. This whitepaper shows the segmentation patterns that survive a real incident, anchored to the Purdue model and adapted for the realities of legacy PLCs, vendor support contracts, and patch-cycle constraints common in Indian plants.",
     blocks: [
@@ -406,7 +406,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: Smartphone,
     accent: "pink",
-    relatedServiceSlugs: ["penetration-testing", "web-application-security"],
+    relatedServiceSlugs: ["penetration-testing", "web-application-security", "mobile-application-security"],
     intro:
       "Indian BFSI mobile apps face a tighter scrutiny than most: RBI's Mobile Cyber Security Framework, BBPS / NPCI integration audits, and a customer base that loses trust quickly. This whitepaper distils what we see across mobile pentests for tier-1 banks, listed NBFCs and fintechs.",
     blocks: [
@@ -778,7 +778,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: ListChecks,
     accent: "cyan",
-    relatedServiceSlugs: ["vapt", "penetration-testing"],
+    relatedServiceSlugs: ["vapt", "penetration-testing", "vciso"],
     intro:
       "RBI's Cyber Security Framework circular sets a baseline that every bank, NBFC and co-operative bank must meet. This checklist converts the circular into ~50 binary questions an internal audit team can run in an afternoon — surfacing the gaps that will fail the next ITGC / RBI inspection.",
     blocks: [
@@ -914,7 +914,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: Lock,
     accent: "purple",
-    relatedServiceSlugs: ["web-application-security", "penetration-testing"],
+    relatedServiceSlugs: ["web-application-security", "penetration-testing", "api-security"],
     intro:
       "BOLA — Broken Object-Level Authorization — sits at the top of the OWASP API Security Top 10 because it keeps shipping. This one-pager gives API engineers concrete patterns and anti-patterns drawn from real findings across BFSI, fintech and SaaS pentests.",
     blocks: [
@@ -1015,7 +1015,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: KeySquare,
     accent: "green",
-    relatedServiceSlugs: ["web-application-security", "penetration-testing"],
+    relatedServiceSlugs: ["web-application-security", "penetration-testing", "api-security"],
     intro:
       "JSON Web Tokens are simple to implement and easy to break. This cheat sheet lists the pitfalls we keep finding across BFSI, fintech and SaaS pentests — with the must-haves your auth gateway should enforce on every request.",
     blocks: [
@@ -1239,7 +1239,7 @@ export const RESOURCES: Resource[] = [
     publishedYear: "2026",
     icon: Cloud,
     accent: "cyan",
-    relatedServiceSlugs: ["cloud-security", "managed-soc"],
+    relatedServiceSlugs: ["cloud-security", "managed-soc", "identity-security-zero-trust"],
     intro:
       "M365 ships permissive — that's its design. Hardening is a deliberate set of moves. This checklist is the pragmatic order-of-operations we run on Indian BFSI tenants, sequenced so the biggest risk reduction lands in the first afternoon.",
     blocks: [

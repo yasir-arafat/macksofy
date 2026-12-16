@@ -42,6 +42,7 @@ import { getShortAnswer } from "@/content/shortAnswers";
 import { GlossaryLinks } from "@/components/sections/GlossaryLinks";
 import { References } from "@/components/sections/References";
 import { GuidesStrip } from "@/components/sections/GuidesStrip";
+import { CaseStudyProof } from "@/components/case-studies/CaseStudyProof";
 
 const SLUG = "mobile-application-security";
 
@@ -537,6 +538,10 @@ export default function MobileSecPage() {
         serviceSlug={service.slug}
       />
 
+      <CaseStudyProof
+        caseStudySlugs={["gcc-telecom-mobile-app-takeover"]}
+        tone="default"
+      />
       <GuidesStrip href="/services/mobile-application-security" />
 
       <References pageKey="service:mobile-application-security" />

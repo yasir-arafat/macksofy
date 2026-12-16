@@ -605,7 +605,11 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      // Answers may carry markdown links for the page; schema gets the label.
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1"),
+      },
     })),
   };
 }
