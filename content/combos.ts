@@ -3470,7 +3470,7 @@ export const COMBOS: CityServiceCombo[] = [
       "NIST 800-115 pentest Gurugram",
     ],
     stats: [
-      { value: "600+", label: "GCCs served in NCR" },
+      { value: "600+", label: "GCCs in coverage area" },
       { value: "EDR-aware", label: "CrowdStrike / S1 / Defender" },
       { value: "<2 hrs", label: "Cyber City onsite SLA" },
       { value: "NIST · CREST · TIBER", label: "Parent-standard alignment" },
@@ -7436,7 +7436,7 @@ export const COMBOS: CityServiceCombo[] = [
     stats: [
       { value: "AWS · Azure · GCP", label: "Multi-cloud bench" },
       { value: "RBI + IRDAI + parent", label: "Triple-format evidence" },
-      { value: "600+", label: "Gurugram GCCs served" },
+      { value: "600+", label: "Gurugram GCCs in coverage area" },
       { value: "5-7 wks", label: "BFSI HQ initial assessment" },
     ],
     methodology: [

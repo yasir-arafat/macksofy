@@ -105,3 +105,7 @@ Descriptions also tightened where over budget or generic.
 - New `content/crossLinks.ts`: which posts, audits, services and resources each case study and resource belongs with. Shown on posts, audits, case studies, resources and city-service pages via `RelatedLinks`. Unknown slugs fail the build. UAE city pages get no India-only resources.
 - Case-study proof added to the web app, API, mobile and OT service pages; seven resources mapped to more services; contextual links added in post bodies.
 - FAQ answers and blog table cells now render `[label](/path)` links; two posts were showing the raw markup to visitors. FAQ schema gets the plain label.
+
+## GCC count labels (2026-12-16)
+
+- Gurugram pentest and cloud-security pages said "600+ GCCs served", which conflicts with the "100+ clients" figure. Both now say "in coverage area", matching the wording already used elsewhere in `content/combos.ts`.
