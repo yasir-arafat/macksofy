@@ -112,8 +112,10 @@ export default async function BlogPagedIndex({ params }: PageProps) {
               Insights · Page {n} of {tp}
             </Eyebrow>
             <h1 className="mt-4 font-display text-4xl font-black sm:text-5xl lg:text-6xl text-balance leading-[0.95]">
-              More cybersecurity{" "}
-              <span className="gradient-text">deep dives.</span>
+              Cybersecurity articles —{" "}
+              <span className="gradient-text">
+                Page {n} of {tp}.
+              </span>
             </h1>
             <p className="mt-6 text-lg text-fg-muted text-pretty">
               Continuing the series — career guides, certification face-offs and

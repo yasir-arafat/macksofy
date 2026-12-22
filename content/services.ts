@@ -225,7 +225,7 @@ export const SERVICES: Service[] = [
       "CERT-In empanelled penetration testing — web, API, mobile, cloud and infrastructure. OSCP-certified testers, regulator-ready reports and a free retest.",
     keywords: [
       "penetration testing services India",
-      "penetration testing Mumbai",
+      "penetration testing India",
       "pentest company India",
       "pentest Dubai",
       "OSCP pentest India",
@@ -806,7 +806,7 @@ export const SERVICES: Service[] = [
       "API penetration testing for REST, GraphQL and gRPC — BOLA, broken auth, JWT, OAuth and business logic. CERT-In empanelled, reproducible PoCs.",
     keywords: [
       "API security testing India",
-      "API penetration testing Mumbai",
+      "API penetration testing India",
       "OWASP API Top 10 audit India",
       "GraphQL security audit India",
       "gRPC penetration testing",
@@ -1138,7 +1138,7 @@ export const SERVICES: Service[] = [
       "AWS pentest India",
       "Azure security assessment",
       "Kubernetes security India",
-      "cloud security Dubai",
+      "cloud security India UAE",
     ],
   },
 
@@ -1266,7 +1266,7 @@ export const SERVICES: Service[] = [
       "Goal-based red team services that test attack paths, detection and response against realistic adversaries, with ATT&CK mapping and a purple-team handoff.",
     keywords: [
       "red team services India",
-      "adversary simulation Mumbai",
+      "adversary simulation India",
       "MITRE ATT&CK assessment",
       "EDR bypass India",
       "red team UAE",
@@ -1399,7 +1399,7 @@ export const SERVICES: Service[] = [
       "24×7 incident response and digital forensics in India + UAE. Ransomware, BEC, insider threat. CERT-In reporting, court-admissible reports.",
     keywords: [
       "incident response India",
-      "DFIR services Mumbai",
+      "DFIR services India",
       "digital forensics India",
       "ransomware response India",
       "CERT-In incident reporting",
@@ -2155,7 +2155,7 @@ export const SERVICES: Service[] = [
     keywords: [
       "managed security services India",
       "MSSP India",
-      "managed SOC India",
+      "managed security services provider India",
       "managed XDR India",
       "MSSP Mumbai",
       "MSSP UAE",
@@ -3727,7 +3727,7 @@ export const SERVICES: Service[] = [
       "security awareness programme India",
       "phishing test BFSI",
       "phishing test SEBI compliance",
-      "phishing simulation Mumbai",
+      "phishing simulation India",
       "phishing awareness Dubai",
       "human-risk metric India",
       "ISO 27001 awareness evidence",

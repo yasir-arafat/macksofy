@@ -33,6 +33,9 @@ export const PHP_REDIRECTS: PhpRedirect[] = [
   { source: "/locations/chennai/penetration-testing", destination: "/locations/chennai/vapt" },
   { source: "/locations/noida/penetration-testing", destination: "/locations/noida/vapt" },
   { source: "/locations/delhi/vapt", destination: "/locations/delhi/penetration-testing" },
+  // Merged 2026-12-22: neither Pune page was indexed; /locations/pune/vapt
+  // already covers connected-vehicle, TISAX, IT-services and plant OT scope.
+  { source: "/locations/pune/penetration-testing", destination: "/locations/pune/vapt" },
 
   // The legacy PHP site's homepage. Unmapped .php paths are answered by the
   // Vercel WAF with 403 + x-vercel-mitigated: deny, which is the wrong answer

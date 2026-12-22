@@ -247,7 +247,7 @@ export const AUDITS: Audit[] = [
     keywords: [
       "cybersecurity audit India",
       "cyber audit Mumbai",
-      "NIST CSF audit India",
+      "enterprise cybersecurity audit India",
       "ISO 27001 internal audit India",
     ],
   },
@@ -785,7 +785,7 @@ export const AUDITS: Audit[] = [
       "CERT-In certification India",
       "CERT-In auditor India",
       "CERT-In empanelment Mumbai",
-      "RBI system audit report",
+      "CERT-In RBI audit report",
       "SEBI cybersecurity audit",
       "UIDAI audit",
     ],
@@ -968,7 +968,7 @@ export const AUDITS: Audit[] = [
       "RBI System Audit Report",
       "RBI cyber security framework audit Mumbai",
       "UCB cyber audit",
-      "NBFC IT governance audit",
+      "NBFC cyber framework audit",
       "payment aggregator RBI audit",
     ],
   },
@@ -2007,9 +2007,9 @@ export const AUDITS: Audit[] = [
     keywords: [
       "RBI VAPT India",
       "PCI-DSS VAPT India",
-      "PCI compliance Mumbai",
+      "RBI PCI regulatory VAPT",
       "RBI cyber audit",
-      "payment aggregator VAPT",
+      "regulatory compliance VAPT India",
     ],
   },
 
@@ -5697,7 +5697,7 @@ export const AUDITS: Audit[] = [
       "SAMA insurance cybersecurity",
       "Saudi payment service provider audit",
       "SAMA outsourcing framework",
-      "Riyadh cybersecurity audit",
+      "Saudi SAMA bank cyber audit",
     ],
   },
 

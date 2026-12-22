@@ -992,7 +992,7 @@ export const COMBOS: CityServiceCombo[] = [
             ["Connected-vehicle platform", "Telematics APIs, update servers, owner and driver apps, cloud back end", "ISO/SAE 21434 and UN R155 evidence needs", "Vehicle security, cloud team"],
           ],
         },
-        note: "If you want an attacker-led test against one objective instead of broad coverage, see [penetration testing in Pune](/locations/pune/penetration-testing). Not sure which you need? Our [VAPT and red team comparison](/blog/vapt-vs-red-team-2026) explains the difference.",
+        note: "Need a goal-driven adversary simulation instead of broad VAPT coverage? See our [red team services](/services/red-teaming) or compare scopes in our [VAPT vs red team guide](/blog/vapt-vs-red-team-2026).",
       },
       {
         heading: "How we test a plant without stopping it",
@@ -1390,7 +1390,7 @@ export const COMBOS: CityServiceCombo[] = [
     seoDescription:
       "Red team operations in Gurugram for private banks, NBFCs and fintechs. Loan-origination, BNPL and contact-centre scenarios. RBI Cyber Resilience aligned.",
     keywords: [
-      "red team Gurugram",
+      "manual penetration testing Gurugram",
       "red teaming Gurgaon BFSI",
       "private bank red team India",
       "fintech adversary simulation Gurgaon",
@@ -2856,7 +2856,7 @@ export const COMBOS: CityServiceCombo[] = [
       "red teaming DIFC bank",
       "Smart Dubai red team",
       "DESC ISR v2 red team",
-      "NESA UAE IAS red team",
+      "DESC ISR red team Dubai",
       "adversary simulation Dubai",
       "DIFC fintech red team",
       "Dubai airport red team",
@@ -3191,7 +3191,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "mumbai",
     serviceSlug: "penetration-testing",
-    headline: "Penetration Testing in Mumbai · Scenario-led, BFSI-grade",
+    headline: "Penetration Testing in Mumbai · Manual Exploitation & AD",
     lead: "OSCP/OSEP-led objective-based pentests for Mumbai BFSI, fintech and listed enterprises — beyond the annual VAPT scope.",
     body: [
       "Mumbai BFSI clients increasingly draw a hard line between a CERT-In format annual VAPT (a regulator-driven scope) and a true penetration test (a scenario-led adversary engagement scoped against a defined business objective). Macksofy runs both — but the Mumbai penetration testing engagement is different in three concrete ways. First, the kickoff opens with a single objective written by the CISO and the audit-committee chair: 'reach the SWIFT gateway from a guest Wi-Fi position without SOC detection by D+10', or 'mint balance in a test customer's NEFT corridor without tripping the velocity engine'. Second, scope is asset-blind — we get the objective and the rules of engagement, not a fixed asset list. Third, the success metric is not a CVSS roll-up but whether the objective was met, by what path, in how many hours, with how many missed SOC alerts.",
@@ -3362,7 +3362,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "bengaluru",
     serviceSlug: "penetration-testing",
-    headline: "Penetration Testing in Bengaluru · SaaS, Product & GCC",
+    headline: "Penetration Testing in Bengaluru · Attack-Path & API",
     lead: "Manual-first pentests for Bengaluru SaaS, product and GCC clients — multi-tenant authz, cloud-native and SOC 2-aligned.",
     body: [
       "Bengaluru penetration testing is overwhelmingly a SaaS, product and global-capability-centre (GCC) buyer market — and the difference shows in scope, methodology and report format. The Bengaluru buyer is technical: an AppSec lead, a CTO or a Director of Product Security with one foot inside the engagement, not procurement reading from a checklist. They want manually-validated chained exploits, multi-tenant isolation evidence, IaC-misconfiguration narratives that survive a US-headquartered parent's procurement review, and a deliverable that drops cleanly into the next SOC 2 Type II audit window. Macksofy's Bengaluru bench is wired for exactly this profile.",
@@ -3534,7 +3534,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "gurugram",
     serviceSlug: "penetration-testing",
-    headline: "Penetration Testing in Gurugram · BFSI HQ & GCC",
+    headline: "Penetration Testing in Gurugram · Manual AD & Cloud",
     lead: "Adversary-simulation pentests for Gurugram BFSI HQs, insurers and 600+ GCC operations — Cyber City to Sohna, board-pack outputs.",
     body: [
       "Gurugram penetration testing is shaped by two buyer realities that no other Indian metro matches at the same density. First, the BFSI head-office cluster — private-bank HQs in DLF Phase 3, insurer HQs in Udyog Vihar and Sushant Lok, fintech in DLF Phase 5 and the Sohna belt — runs annual adversary-simulation engagements alongside the regulator-format VAPT. Second, the global-capability-centre (GCC) layer — Deloitte, Accenture, KPMG, EY, Genpact, Concentrix, plus 600+ smaller captives — runs pentest engagements that must pass a US / UK / EU parent's procurement standard, not just an Indian regulator's. Macksofy delivers both, with separate playbooks and a single Gurugram-onsite cadence.",
@@ -4740,7 +4740,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "dubai",
     serviceSlug: "penetration-testing",
-    headline: "Penetration Testing in Dubai · DESC ISR, DIFC & DFSA",
+    headline: "Penetration Testing in Dubai · Manual Exploit & DESC",
     lead: "DESC ISR + DIFC + DFSA-aligned penetration testing for Dubai BFSI, hospitality, smart-city operators and free-zone fintech — Mumbai BKC senior bench.",
     body: [
       "Dubai penetration testing is unusual in the Middle East market because the regulator stack is unusually dense for one emirate. Every Dubai-domiciled entity faces the federal layer (NESA / UAE IA Standards from TDRA, federal PDPL 2021), the emirate layer (DESC Information Security Regulation v2 for Dubai-government-adjacent entities), and — for DIFC-licensed entities — the financial-free-zone layer (DFSA cyber-resilience expectations plus DIFC Data Protection Law). The pentest must produce evidence that closes the most-stringent regulator in the engagement scope. Macksofy delivers Dubai pentest engagements with all four submission formats pre-templated; the senior consultant selects the right one at kickoff based on the entity's regulator profile.",
@@ -5426,7 +5426,7 @@ export const COMBOS: CityServiceCombo[] = [
     citySlug: "hyderabad",
     updated: "2026-12-08",
     serviceSlug: "penetration-testing",
-    headline: "Penetration Testing in Hyderabad · Pharma & SaaS",
+    headline: "Penetration Testing in Hyderabad · Manual Exploit & API",
     lead: "Scenario-led pentests for Hyderabad pharma R&D, HITEC City SaaS and US-healthcare GCCs — regulated-data-flow + cloud-native objectives.",
     body: [
       "Hyderabad penetration testing is shaped by the same bimodal buyer reality that defines our Hyderabad VAPT and SOC work — Genome Valley pharma + Patancheru / Bachupally formulation belt on one side, HITEC City SaaS + US-healthcare GCC on the other. The difference between Hyderabad pentest and Hyderabad VAPT is scope philosophy. VAPT is checklist-driven and regulator-format. Pentest is objective-led and scenario-driven. The two playbooks live in the same firm with two different methodology stacks, and the senior consultant selects the right one at kickoff based on the buyer's question. Macksofy's Hyderabad regional office in Ameerpet makes both playbooks reachable within two hours of any pharma plant or HITEC City office.",
@@ -5932,177 +5932,6 @@ export const COMBOS: CityServiceCombo[] = [
       {
         q: "Do you align findings to our FDA / EMA / DCGI inspection calendar?",
         a: "Yes. Findings are dated against the next inspection on the QA calendar, not the IT change calendar. The inspection-defence rehearsal pack documents likely inspector / sponsor questions per finding category and is delivered as a base artefact. For multi-week pharma engagements that span an inspection window, we accelerate critical-finding closure ahead of the inspection date.",
-      },
-    ],
-  },
-
-  // ─────────────────────────────────────────────────────────────────────
-  // 27 · Pune × Penetration Testing
-  // ─────────────────────────────────────────────────────────────────────
-  {
-    citySlug: "pune",
-    serviceSlug: "penetration-testing",
-    headline: "Penetration Testing in Pune · IT Services & Auto OEM",
-    lead: "Scenario-led pentests for Pune IT-services GCCs, Hinjewadi SaaS, Chakan auto OEMs and Magarpatta BPO — parent-standard + IEC-62443 + TISAX aligned.",
-    body: [
-      "Pune penetration testing splits into three buyer profiles that demand different methodology stacks. IT-services GCCs in Hinjewadi Phase II / III run pentest engagements that must satisfy the US / UK / EU parent's adversary-simulation standard — typically NIST SP 800-115 v2 derivative for US parents, CREST CHECK or CBEST for UK parents, TIBER-EU for European parents. Auto OEMs and Tier-1 suppliers across Chakan / Talegaon / Ranjangaon need IEC-62443-aligned IT-and-OT pentest scopes plus (for German / French / Japanese / Korean automaker customers) TISAX or TISAX-equivalent procurement-audit-driven control catalogue coverage. Magarpatta / Kharadi SaaS and edtech buyers want cloud-native, multi-tenant authz-focused pentest aligned to SOC 2 Type II CC7 evidence requirements. Macksofy's Pune pentest bench runs all three from Mumbai BKC with senior consultants who drive 3 hours over the Mumbai-Pune Expressway for kickoff and major reviews.",
-      "IT-services GCC pentest scoping is the most international. The US / UK / EU parent's adversary-simulation standard sets the methodology baseline — NIST SP 800-115 v2 derivative for US parents, CREST CHECK for UK regulator-light parents, CBEST for UK financial-services parents, TIBER-EU for European parents in financial services. Our Pune bench has shipped against each. The engagement letter aligns to the parent's third-party-pentest standard; the report drops directly into the parent's TPRM tool (Archer, ServiceNow IRM, ProcessUnity). The objective is typically calibrated to the parent's adversary-emulation profile rather than to an Indian regulator's checklist.",
-      "Auto OEM pentest scoping is IT-and-OT combined. The Chakan / Talegaon / Ranjangaon auto belt includes Volkswagen suppliers, Audi suppliers, Mercedes-Benz / BMW / Skoda suppliers, plus Renault-Nissan plant operations and Force Motors / Mahindra / Bajaj's R&D footprint. The pentest scope traverses corporate IT (engineering workstations, AD forest, PLM systems like Teamcenter / Windchill / 3DEXPERIENCE), IT-to-OT segregation (the highest-leverage risk on every auto OEM board — IT-to-OT lateral movement detection / prevention), and OT proper (PLCs, HMIs, SCADA workstations, OPC UA / Modbus TCP / EtherNet/IP / PROFINET protocol stack). IEC-62443-3-3 SR / SL mapping is built in; TISAX or equivalent customer-procurement-driven control catalogues are layered for German-automaker customers.",
-      "Connected-vehicle pentest scope is the auto-OEM 2026 specialty. Pune-based auto OEMs running connected-car back-ends increasingly buy pentest against the telematics platform (TSP), the OTA-update infrastructure, the V2X (vehicle-to-everything) authentication layer, and the cloud-based fleet-data ingestion. Test surface includes TSP authentication-and-authorisation, OTA-update integrity and rollback, V2X PKI integrity, fleet-data customer-isolation, and (for shared-mobility operators) the rider-app authorisation and fraud-stack integration. The deliverable maps onto ISO/SAE 21434 + UN R155 / R156 + WP.29 cybersecurity management system (CSMS) requirements that European customers now mandate.",
-      "Magarpatta / Kharadi SaaS pentest scope follows the Bengaluru SaaS playbook — OWASP ASVS Level 3, multi-tenant authz testing at every role boundary, cloud-native IAM / KMS / Lambda lateral, CI/CD pipeline trust, identity-federation testing (SAML / OIDC / OAuth 2.0 with Okta / Entra ID / Auth0). The Pune SaaS buyer is typically less internationally-customer-focused than Bengaluru (more Indian-enterprise customer base, more domestic-fintech overlap) but the methodology depth is identical.",
-      "Edtech pentest scope is a Pune specialty because Magarpatta and Kharadi host several edtech unicorns. The test surface covers student-data isolation, age-gating / KYC controls, parent / guardian authorisation flows, payment-flow abuse paths, content-delivery DRM bypass, and the AI-tutor LLM surface that increasingly anchors edtech AI products. DPDP Act §16 + (where students are minors) DPDP minor-consent provisions are reconciled in the engagement letter.",
-      "Procurement reality matters. Pune IT-services GCC pentest engagements close through the Indian CISO with the US / UK / EU parent's regional CISO copied. Engagement letters align to the parent's third-party-pentest standard. Auto OEM pentest closes through the IT head, the plant operations head and (for foreign-OEM-customer scope) the customer's regional cyber-security function. SaaS / edtech engagements close through the CTO and AppSec lead in a single weekly sync. Engagement length is typically 4-6 weeks for IT-services GCC, 5-7 weeks for auto OEM IT-and-OT combined, 3-4 weeks for SaaS / edtech.",
-      "Onsite cadence is dictated by Pune geography. Mumbai BKC → Pune is a 3-hour drive (or 30-minute Pune flight). Senior consultants drive over for kickoff (Hinjewadi / Magarpatta / Chakan) and major reviews, return same-evening, and run remote pentest through the week. For multi-week auto OEM engagements with OT-scope onsite legs at multiple plants (Chakan + Talegaon + Ranjangaon), we plan a 3-day onsite block per leg. For sustained IT-services GCC programmes we maintain a Pune-resident lead consultant.",
-    ],
-    buyerConcerns: [
-      "US / UK / EU parent's adversary-simulation standard (NIST SP 800-115 v2 / CREST CHECK / CBEST / TIBER-EU)",
-      "Auto OEM IT-and-OT combined pentest with IEC-62443-3-3 SR / SL mapping",
-      "TISAX / TISAX-equivalent customer-procurement-driven control catalogue for German-automaker Tier-1 suppliers",
-      "Connected-vehicle telematics, OTA-update, V2X PKI, fleet-data customer-isolation pentest",
-      "ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS requirements for connected-vehicle scope",
-      "Magarpatta / Kharadi SaaS multi-tenant authz, IAM and CI/CD pentest objectives",
-      "Edtech student-data isolation, age-gating, parent / guardian authorisation, AI-tutor LLM surface",
-      "Parent's TPRM tool drop-in (Archer / ServiceNow IRM / ProcessUnity) in parent format",
-      "Pune-resident lead consultant for multi-quarter sustained programmes",
-    ],
-    differentiators: [
-      "Three pre-built pentest playbooks under one bench — IT-services GCC parent-standard, auto OEM IT-and-OT combined, SaaS / edtech cloud-native — selected per buyer profile at kickoff.",
-      "Connected-vehicle pentest capability — ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS-aligned deliverable for European-automaker-customer compliance.",
-      "Auto OEM IT-to-OT lateral-movement objective testing — the highest-leverage risk on every auto OEM board, addressed directly in the engagement.",
-      "Parent TPRM drop-in (Archer / ServiceNow IRM / ProcessUnity) — IT-services GCC engagements close without rework at the parent's third-party-risk function.",
-      "Mumbai BKC senior bench at 3-hour drive distance — same-day onsite arrival; Pune-resident lead consultant for multi-quarter programmes.",
-    ],
-    seoDescription:
-      "Scenario-led penetration testing in Pune for IT-services GCCs, Hinjewadi SaaS, Chakan auto OEMs and Magarpatta BPO.",
-    keywords: [
-      "penetration testing Pune",
-      "Pune pentest Hinjewadi",
-      "auto OEM pentest Chakan",
-      "connected vehicle pentest",
-      "TISAX pentest Pune",
-      "IEC 62443 pentest Pune",
-      "GCC penetration testing Pune",
-      "OSCP pentest Pune",
-      "edtech pentest Pune",
-    ],
-    stats: [
-      { value: "Three playbooks", label: "GCC + Auto OEM + SaaS" },
-      { value: "IEC 62443 + ISO 21434", label: "OT + connected-vehicle frameworks" },
-      { value: "3 hr", label: "Drive from Mumbai BKC" },
-      { value: "Parent TPRM", label: "Drop-in deliverable" },
-    ],
-    methodology: [
-      {
-        phase: "01 · Playbook Selection & RoE",
-        activities: [
-          "Joint kickoff with Indian CISO + parent's regional CISO (GCC) / IT head + plant operations (auto OEM) / CTO + AppSec lead (SaaS / edtech)",
-          "Methodology selection — NIST SP 800-115 v2 / CREST CHECK / CBEST / TIBER-EU / IEC-62443-3-3 / OWASP ASVS L3 per scope",
-          "Engagement letter — trespass-and-deception, OT-safe-harbour for plant scope, ISO/SAE 21434 acknowledgement for connected-vehicle",
-          "Parent TPRM tool format confirmation (Archer / ServiceNow IRM / ProcessUnity)",
-        ],
-      },
-      {
-        phase: "02 · Recon & Initial Access",
-        activities: [
-          "OSINT against the GCC parent's customer base, the auto OEM's customer ecosystem or the SaaS / edtech user base",
-          "Spear-phish lure calibration to parent's release cadence (GCC) or auto OEM customer-procurement cycle (auto)",
-          "Hinjewadi / Magarpatta / Chakan tower-lobby tailgate where physical assessment is in scope",
-          "Vendor-portal compromise on the customer's smaller SaaS dependency or PLM vendor",
-        ],
-      },
-      {
-        phase: "03 · Domain-Specific Operations",
-        activities: [
-          "IT-services GCC — ADCS / Kerberos / SCCM privilege paths, parent-control-catalogue-aligned post-exploitation",
-          "Auto OEM — IT-to-OT lateral movement, Purdue-Level segmentation testing, OPC UA / Modbus / EtherNet/IP protocol abuse",
-          "Connected-vehicle — TSP authentication, OTA-update integrity, V2X PKI, fleet-data customer-isolation",
-          "SaaS / edtech — multi-tenant authz, IAM Pass Role, CI/CD trust, identity federation, AI-tutor LLM surface",
-        ],
-      },
-      {
-        phase: "04 · Parent-Standard Reporting",
-        activities: [
-          "GCC — report in parent's preferred template (NIST CSF / CIS Controls / parent-specific) for TPRM drop-in",
-          "Auto OEM — IEC-62443-3-3 SR / SL evidence + TISAX-equivalent procurement-audit-driven control catalogue",
-          "Connected-vehicle — ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS-aligned deliverable",
-          "SaaS / edtech — SOC 2 CC + OWASP LLM Top 10 (2025) + DPDP §16 crosswalk",
-        ],
-      },
-      {
-        phase: "05 · Closure & Re-test",
-        activities: [
-          "Free re-test of every Critical and High inside the parent / regulator / audit-window remediation period",
-          "Joint SOC tabletop with operator-console kill-chain replay",
-          "Paired detection content (Sigma / SPL / KQL) for the customer's SIEM",
-          "Pune-resident lead consultant handover for multi-quarter programme continuity",
-        ],
-      },
-    ],
-    industries: [
-      {
-        name: "IT-services GCCs",
-        blurb: "Hinjewadi Phase II / III delivery centres — parent-standard pentest with TPRM drop-in.",
-      },
-      {
-        name: "Auto OEMs & Tier-1 suppliers",
-        blurb: "Chakan / Talegaon / Ranjangaon — IT-and-OT combined pentest with IEC-62443 + TISAX procurement-audit coverage.",
-      },
-      {
-        name: "Connected-vehicle OEMs",
-        blurb: "Auto OEMs running connected-car back-ends — TSP / OTA / V2X PKI pentest with ISO/SAE 21434 + WP.29 deliverable.",
-      },
-      {
-        name: "Magarpatta SaaS & edtech",
-        blurb: "Magarpatta / Kharadi product companies — OWASP ASVS L3 + cloud-native + AI-tutor LLM surface pentest.",
-      },
-      {
-        name: "Pharma R&D",
-        blurb: "Hinjewadi periphery pharma R&D — GxP-aware pentest adapted from the Hyderabad pharma playbook.",
-      },
-      {
-        name: "BPO / KPO",
-        blurb: "Magarpatta / Kharadi BPO/KPO — customer-data pentest with DPDP §16 cross-border-transfer overlay.",
-      },
-    ],
-    deliverables: [
-      "Pentest report in parent / regulator / audit-window submission format per scope",
-      "Auto OEM IEC-62443-3-3 SR / SL evidence + TISAX-equivalent control catalogue",
-      "Connected-vehicle ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS-aligned deliverable",
-      "GCC parent-standard report (NIST CSF / CIS / parent-specific) for TPRM tool drop-in",
-      "SaaS / edtech SOC 2 CC + OWASP LLM Top 10 + DPDP §16 crosswalk",
-      "Joint SOC tabletop with kill-chain replay",
-      "Paired detection content (Sigma / SPL / KQL) for the customer's SIEM",
-      "Free re-test of every Critical and High inside the regulator-defined remediation window",
-    ],
-    caseStudy: {
-      industry: "Pune-headquartered Auto OEM Tier-1 Supplier (Chakan plant + Hinjewadi engineering centre + connected-car back-end on AWS, German-automaker customer base)",
-      scope: "6-week scenario-led pentest — single objective: compromise the connected-car telematics platform from a corporate IT foothold without OT detection; three-estate scope (corporate IT in Hinjewadi, OT in Chakan plant with PLCs / HMIs / SCADA, connected-car back-end on AWS with TSP + OTA + V2X PKI); IEC-62443-3-3 + TISAX + ISO/SAE 21434 + WP.29 + UN R155 / R156 control-catalogue coverage",
-      outcome: "Objective met at D+8 via Chakan engineering workstation foothold → IT-to-OT lateral movement via an unsegmented vendor-management VLAN → SCADA workstation lateral → OPC UA broker access (controlled-stop) and OTA-update infrastructure compromise → telematics platform access via an OTA-update-signing-key escalation path (controlled-stop); German-automaker customer-procurement audit cleared on first read with the TISAX-equivalent evidence pack; ISO/SAE 21434 + WP.29 CSMS deliverable accepted by the customer's vehicle-cybersecurity function; IEC-62443-3-3 SR / SL evidence accepted by the auto OEM's plant cyber-security function.",
-    },
-    faqs: [
-      {
-        q: "Can the same pentest cover our IT estate and our Chakan plant OT estate?",
-        a: "Yes — auto OEM IT-and-OT combined pentest is the defining Pune capability. Single engagement traverses corporate IT (engineering workstations, AD forest, PLM systems), IT-to-OT segregation testing (the highest-leverage risk on every auto OEM board), and OT proper (PLCs, HMIs, SCADA workstations, OPC UA / Modbus / EtherNet/IP / PROFINET protocol stack). IEC-62443-3-3 SR / SL evidence is the deliverable.",
-      },
-      {
-        q: "Do you handle connected-vehicle scope under ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS?",
-        a: "Yes — connected-vehicle pentest is a 2026 capability for our Pune bench. Test surface covers the telematics platform (TSP), OTA-update infrastructure, V2X PKI, fleet-data customer-isolation and (for shared-mobility operators) the rider-app authorisation. Deliverable maps onto ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS requirements that European automaker customers now mandate.",
-      },
-      {
-        q: "Can our IT-services GCC pentest drop directly into our US / UK / EU parent's TPRM tool?",
-        a: "Yes — engagement aligns to the parent's third-party-pentest standard (NIST SP 800-115 v2 derivative for US parents, CREST CHECK or CBEST for UK parents, TIBER-EU for European parents). Report drops directly into the parent's TPRM tool (Archer, ServiceNow IRM, ProcessUnity) in the parent's preferred template. The parent's third-party-risk function typically signs off inside the same quarter with no rework.",
-      },
-      {
-        q: "How quickly can senior consultants be onsite in Hinjewadi or Chakan?",
-        a: "Mumbai BKC → Pune is a 3-hour drive (or 30-minute Pune flight). Senior consultants drive over for kickoff (Hinjewadi / Magarpatta / Chakan) and major reviews, return same-evening, and run remote pentest through the week. For multi-week auto OEM engagements with OT-scope onsite legs at multiple plants, we plan a 3-day onsite block per leg.",
-      },
-      {
-        q: "Do you cover edtech AI-tutor LLM surface for our Magarpatta-based edtech?",
-        a: "Yes — OWASP Top 10 for LLM Applications (2025) is the default catalogue for any AI surface in scope. AI-tutor LLM surface testing covers direct + indirect prompt-injection (via document corpus or upstream student-data), tool-use-abuse on agent reasoning, training-data exfiltration and student-impersonation paths. DPDP minor-consent provisions apply where students are minors.",
-      },
-      {
-        q: "What is the engagement length per playbook?",
-        a: "4-6 weeks for IT-services GCC pentest, 5-7 weeks for auto OEM IT-and-OT combined (longer if multi-plant OT scope), 4-5 weeks for connected-vehicle scope, 3-4 weeks for SaaS / edtech scope. All engagements include a paired detection-engineering analyst with the blue-team for the closing week.",
       },
     ],
   },
@@ -10217,7 +10046,7 @@ export const COMBOS: CityServiceCombo[] = [
     headline: "Incident Response & DFIR in Abu Dhabi · Energy & Gov",
     lead: "NESA / aeCERT-aligned incident response and digital forensics for Abu Dhabi energy, government, ADGM and healthcare — OT-aware containment, multi-regulator breach reporting, retainer-backed, delivered Mumbai BKC → AUH.",
     body: [
-      "When an Abu Dhabi entity is breached, the response has to satisfy more than one clock at once, and none of them is India’s CERT-In six-hour rule. UAE notification obligations stack: aeCERT / TDRA expects prompt incident notification, NESA / UAE IAS sets the incident-handling controls a critical-infrastructure operator is measured against, the PDPL (Federal Decree-Law 45/2021) requires breach notification to the UAE Data Office and affected individuals without undue delay, and the sector regulator adds its own — FSRA for ADGM entities, ADHICS for DoH-licensed healthcare, ADDA for government entities. Macksofy’s DFIR practice runs the response so each of those obligations is met from one coordinated incident, with a UAE-resident responder onsite and senior forensic support flying Mumbai BKC → AUH within hours.",
+      "When an Abu Dhabi entity is breached, the response has to satisfy more than one clock at once, and none of them is India’s CERT-In six-hour rule. UAE notification obligations stack: aeCERT / TDRA expects prompt incident notification, NESA / UAE IAS sets the incident-handling controls a critical-infrastructure operator is measured against, the PDPL (Federal Decree-Law 45/2021) requires breach notification to the UAE Data Office and affected individuals without undue delay, and the sector regulator adds its own — FSRA for ADGM entities, ADHICS for DoH-licensed healthcare, ADDA for government entities. Macksofy’s DFIR practice runs the response so each of those obligations is met from one coordinated incident, with a UAE-resident responder onsite and senior forensic support flying Mumbai BKC → AUH.",
       "The first hours decide the engagement, and our triage runs in parallel rather than in sequence: one responder scopes blast radius and preserves volatile evidence, a second opens the regulator-notification workstream (aeCERT/TDRA, PDPL Data Office, and the sector regulator), and a third agrees the containment plan with the client SOC. Acquisition is forensically sound from the first image — memory, disk and cloud-snapshot captures with cryptographic hashes and a documented chain of custody — because in an Abu Dhabi energy, sovereign or government incident the same artefacts will be examined by an internal-audit function, the federal regulator and potentially a court. Containment is calibrated to keep safety- and money-critical systems stable without destroying the evidence that explains the intrusion.",
       "Abu Dhabi incidents cluster into patterns we scope to directly. Energy and utilities incidents demand OT-aware forensics: an IT-side compromise that reached or threatened the process-network boundary needs the historian, engineering-workstation and jump-host timeline reconstructed without disturbing a running process, and the analysis must answer the operator’s real question — did the attacker cross into OT, and is the plant safe. Human-operated ransomware and pre-ransomware intrusions demand AD-forest forensics (Kerberoasting and ADCS-abuse traces, golden/silver-ticket detection, lateral-movement timelines). ADGM-fintech and BFSI incidents demand settlement- and customer-data-flow forensics. Government incidents demand identity, session and access-log reconstruction across the ADDA-governed estate. Each gets a documented timeline, a root-cause narrative and an indicator set the SOC can hunt across the rest of the estate.",
       "Eradication and recovery are part of the engagement, not a hand-off. We verify the attacker is fully evicted before rebuild — no half-cleaned forest, no surviving backdoor, no rogue trust, and for energy scope, explicit confirmation that no OT-side persistence remains — and we pair recovery with hardening so the same path cannot be re-walked: identity tightening, ADCS template fixes, IT/OT segmentation, and detection-engineering so this incident’s indicators become permanent SOC coverage. For retainer clients we run a post-incident tabletop and feed the lessons into the IR playbook.",
@@ -10453,9 +10282,9 @@ export const COMBOS: CityServiceCombo[] = [
     citySlug: "dubai",
     serviceSlug: "digital-forensics-incident-response",
     headline: "Incident Response & DFIR in Dubai · DIFC, DESC & Gov",
-    lead: "DESC- and aeCERT-aligned incident response and digital forensics for Dubai — DIFC BFSI, Smart Dubai / government, free-zone fintech and DXB / DWC aviation — rapid containment, multi-regulator breach reporting, retainer-backed, delivered Mumbai BKC → AUH.",
+    lead: "DESC- and aeCERT-aligned incident response and digital forensics for Dubai — DIFC BFSI, Smart Dubai / government, free-zone fintech and DXB / DWC aviation — rapid containment, multi-regulator breach reporting, retainer-backed, delivered Mumbai BKC → DXB.",
     body: [
-      "When a Dubai entity is breached, the response has to satisfy Dubai-specific and federal obligations at once. Dubai-government and Dubai-government-adjacent entities sit under the DESC (Dubai Electronic Security Centre) Information Security Regulation, which carries its own incident-reporting and handling expectations; on top of that the federal layer applies — aeCERT / TDRA expects prompt notification, NESA / UAE IAS sets the incident-handling controls, and the PDPL (Federal Decree-Law 45/2021) requires breach notification to the UAE Data Office and affected individuals without undue delay. DIFC-regulated entities add the DFSA Technology Risk expectations and the DIFC Data Protection Law breach-notification regime, distinct from the federal PDPL. Macksofy runs the response so every applicable obligation is met from one coordinated incident, with a UAE-resident responder onsite and senior forensic support flying Mumbai BKC → AUH within hours.",
+      "When a Dubai entity is breached, the response has to satisfy Dubai-specific and federal obligations at once. Dubai-government and Dubai-government-adjacent entities sit under the DESC (Dubai Electronic Security Centre) Information Security Regulation, which carries its own incident-reporting and handling expectations; on top of that the federal layer applies — aeCERT / TDRA expects prompt notification, NESA / UAE IAS sets the incident-handling controls, and the PDPL (Federal Decree-Law 45/2021) requires breach notification to the UAE Data Office and affected individuals without undue delay. DIFC-regulated entities add the DFSA Technology Risk expectations and the DIFC Data Protection Law breach-notification regime, distinct from the federal PDPL. Macksofy runs the response so every applicable obligation is met from one coordinated incident, with a UAE-resident responder onsite and senior forensic support flying Mumbai BKC → DXB within hours.",
       "The first hours decide the engagement, and our triage runs in parallel: one responder scopes blast radius and preserves volatile evidence, a second opens the notification workstreams (DESC where applicable, aeCERT/TDRA, the PDPL or DIFC DP regulator, and the sector regulator), and a third agrees containment with the client SOC. Acquisition is forensically sound from the first image — memory, disk and cloud-snapshot captures with cryptographic hashes and chain of custody — because a Dubai DIFC, government or aviation incident will be examined by internal audit, the DFSA or DESC, and potentially a court. Containment is calibrated to keep money-movement and operational systems stable without destroying the evidence that explains the intrusion.",
       "Dubai incidents cluster into patterns we scope to. DIFC BFSI and free-zone fintech incidents demand money-movement and settlement-flow forensics, account-takeover and BEC reconstruction, and — for the LAPSUS$-style IdP-token-theft pattern that hit regional banks in 2024–25 — Azure AD / Okta / PingFederate and ADCS-abuse forensics. Human-operated ransomware demands AD-forest forensics: Kerberoasting and ADCS-abuse traces, golden/silver-ticket detection, lateral-movement timelines. Smart Dubai and government incidents demand identity, session and citizen-services access-log reconstruction with the DESC handling discipline. Aviation incidents at the Emirates Group and Dubai Airports estates demand passenger-systems, cargo and ground-operations forensics handled inside Annex 17 operational-safety constraints. Each gets a documented timeline, a root-cause narrative and an indicator set the SOC can hunt across the estate.",
       "Eradication and recovery are part of the engagement, not a hand-off. We verify the attacker is fully evicted before rebuild — no half-cleaned forest, no surviving backdoor, no rogue trust — and pair recovery with hardening so the same path can’t be re-walked: identity tightening, ADCS template fixes, segmentation, and detection-engineering so this incident’s indicators become permanent SOC coverage. For retainer clients we run a post-incident tabletop and feed the lessons into the IR playbook. For DESC-regulated entities the adversary-action and response audit trail is retained in tamper-evident storage to the disposition DESC expects.",
@@ -10477,7 +10306,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Parallel triage across the stacked clocks — containment, evidence preservation and every applicable notification workstream run simultaneously, not in sequence.",
       "BFSI-pattern forensics tuned to how Dubai incidents actually unfold — money-movement, IdP-token theft and AD-forest reconstruction mapped to MITRE ATT&CK.",
       "Evidence handled to internal-audit, regulator and legal standard from the first image, with tamper-evident retention to the DESC disposition for government-adjacent scope.",
-      "UAE-resident lead responder onsite with senior forensic support flying Mumbai BKC → AUH; remote acquisition starts within the hour while they travel, and a retainer removes the mid-incident procurement scramble.",
+      "UAE-resident lead responder onsite with senior forensic support flying Mumbai BKC → DXB; remote acquisition starts within the hour while they travel, and a retainer removes the mid-incident procurement scramble.",
     ],
     seoDescription:
       "DFIR & incident response in Dubai for DIFC BFSI, Smart Dubai / government, fintech & aviation — DESC ISR, aeCERT / NESA-aligned reporting.",
@@ -10503,28 +10332,28 @@ export const COMBOS: CityServiceCombo[] = [
         "Parallel kickoff — blast-radius scoping, volatile-evidence preservation and the notification workstreams at once",
         "DESC ISR (where applicable), aeCERT / TDRA, PDPL or DIFC DP, and DFSA (DIFC) notification paths opened",
         "Containment plan agreed with the SOC, calibrated to protect money-movement and operational systems without destroying evidence",
-        "Rules of engagement, legal/privilege and a UAE-resident-led communications channel established",
+        "DIFC/Dubai legal-privilege protocol, escalation tree and bilingual crisis comms activated",
       ] },
       { phase: "02 · Acquire & contain", duration: "Day 1", activities: [
-        "Forensically-sound memory, disk and cloud-snapshot acquisition with hashes and chain of custody",
-        "Account, session and access containment — disable, rotate, isolate — without tipping a destructive actor",
+        "Evidentiary capture of M365, Azure AD/Okta tokens, endpoint RAM and disk images with SHA-256 manifests",
+        "Stealth session revocation, OAuth-token invalidation and conditional-access lockdowns to halt lateral movement",
         "AD-forest integrity check (ADCS templates, trusts, privileged groups) and IdP-token-theft check",
         "Initial regulator notifications filed; DFSA / sector incident note prepared",
       ] },
       { phase: "03 · Analyse & investigate", duration: "Days 1–3", activities: [
         "Timeline reconstruction, malware analysis and TTP mapping to MITRE ATT&CK",
-        "Root-cause determination — initial access, persistence, privilege escalation, lateral movement",
+        "Attack-chain reconstruction across BEC phishing, token theft, privilege escalation and payment-rail pivoting",
         "Money-movement / settlement forensics, BEC or identity-takeover reconstruction as applicable",
         "Scope confirmation: personal data accessed/exfiltrated for the PDPL / DIFC DP breach-notification decision",
       ] },
       { phase: "04 · Eradicate & recover", duration: "Days 3–7", activities: [
         "Verified attacker eviction — no surviving backdoor, rogue trust or half-cleaned forest",
         "Recovery sequencing with hardening: identity tightening, ADCS fixes, segmentation",
-        "Detection-engineering — incident indicators converted to permanent Sigma / SIEM SOC coverage",
+        "Dubai-specific hunt queries and custom Sentinel/Splunk rules deployed to prevent replay across free-zone tenants",
         "PDPL / DIFC DP notification to the regulator and affected individuals where required",
       ] },
       { phase: "05 · Report & learn", duration: "Week 2+", activities: [
-        "Technical, regulator-facing and board-level reports with evidence references (bilingual where required)",
+        "DFSA/DESC-ready evidence dossier, full technical timeline and English/Arabic executive summary",
         "DESC ISR follow-up, aeCERT / NESA closure and DFSA supervisor note finalised",
         "Post-incident tabletop and IR-playbook update for retainer clients",
         "Hardening roadmap tracked against the audit-committee’s commitments; DESC-disposition tamper-evident retention",
@@ -10545,7 +10374,7 @@ export const COMBOS: CityServiceCombo[] = [
       "NESA / UAE IAS incident evidence + DFSA Technology Risk supervisor note (DIFC entities)",
       "PDPL / DIFC Data Protection breach-notification trail to the regulator and affected individuals",
       "Eradication verification and a hardening roadmap with detection rules",
-      "Board-level one-page narrative with exposure and remediation commitments (bilingual where required)",
+      "Audit-committee executive brief quantifying business exposure, DIFC liability and 90-day remediation milestones",
       "Tamper-evident adversary-action / response audit trail to the DESC disposition (government-adjacent scope)",
     ],
     caseStudy: {
@@ -10607,7 +10436,7 @@ export const COMBOS: CityServiceCombo[] = [
       "prompt injection testing Bangalore SaaS",
       "RAG security assessment Bengaluru",
       "AI red teaming Bangalore GCC",
-      "agentic AI security testing India",
+      "agentic AI security testing Mumbai",
       "MITRE ATLAS assessment Bengaluru",
     ],
     stats: [
