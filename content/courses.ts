@@ -1399,7 +1399,7 @@ export const COURSES: Course[] = [
     ],
     // Keep both certification identifiers in the rendered title.
     seoTitle: "OSAI / AI-300 Training India 2026",
-    seoDescription: "Offensive Security OSAI / AI-300 Advanced AI Red Teaming training in India 2026 — agents, A2A, RAG, embeddings, MCP and AI infrastructure, with a 24-hour exam. Mentor-led, lab-first.",
+    seoDescription: "Offensive Security OSAI (AI-300) training in India 2026 — agents, RAG, A2A, embeddings, MCP & 24-hour exam prep. Mentor-led, lab-first.",
     keywords: [
       "OSAI training India",
       "OSAI certification India 2026",

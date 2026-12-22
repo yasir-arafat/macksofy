@@ -6278,7 +6278,7 @@ export const AUDITS: Audit[] = [
           "23 chained-exploit findings closed pre-disclosure; report shipped as vendor-pack annex for 18 enterprise RFPs over the next 12 months; SOC 2 Type II audit cleared with zero AppSec findings carried forward.",
       },
       {
-        industry: "RBI PA-PG licensee (Sector 18, Noida)",
+        industry: "RBI Payment Aggregator licensee (Sector 18, Noida)",
         engagement: "WASA + CERT-In submission-format report + RBI Master Direction Annex-1 crosswalk",
         outcome:
           "Three settlement-flow abuse paths closed pre-disclosure; one indirect-prompt-injection-via-RAG path on the AI customer-service assistant closed; RBI DPSS thematic review cleared with zero clarifications.",

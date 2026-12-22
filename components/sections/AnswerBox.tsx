@@ -99,7 +99,7 @@ export function AnswerBox({
         };
 
   return (
-    <div className={cn("max-w-3xl", className)}>
+    <div data-answer-box className={cn("max-w-3xl", className)}>
       <motion.div {...reveal(0)}>
         <Eyebrow className={t.eyebrow}>In short</Eyebrow>
       </motion.div>

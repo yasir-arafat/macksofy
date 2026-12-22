@@ -259,7 +259,7 @@ export const POSTS: BlogPost[] = [
     slug: "vapt-cost-india-2026",
     title: "How Much Does VAPT Cost in India in 2026? Pricing Breakdown by Scope",
     seoTitle: "VAPT Cost India 2026: Pricing by Scope & Complexity",
-    seoDescription: "VAPT pricing in India for 2026 — what drives cost, typical price ranges by scope (web app, network, API, mobile, cloud), and how to compare quotes from CERT-In empanelled vendors.",
+    seoDescription: "VAPT pricing in India 2026 — web app VAPT from ₹40,000 (typical ₹60k–₹1.5L). Scope breakdown for web, API, mobile, cloud & network + vendor checklist.",
     description:
       "VAPT pricing in India for 2026 — what drives cost, typical price ranges by scope (web app, network, API, mobile, cloud), and how to compare quotes honestly.",
     date: "2026-10-27",
@@ -411,7 +411,7 @@ export const POSTS: BlogPost[] = [
     slug: "penetration-testing-rfp-checklist-india-2026",
     title: "Penetration Testing RFP Checklist for Indian Enterprises (2026)",
     seoTitle: "Penetration Testing RFP Checklist India 2026",
-    seoDescription: "A 2026 penetration testing RFP checklist for Indian enterprises — what to specify in scope, how to evaluate vendor responses, and the compliance clauses RBI/SEBI/CERT-In expect.",
+    seoDescription: "2026 penetration testing RFP checklist for Indian enterprises — scoping rules, vendor evaluation criteria, and RBI/SEBI/CERT-In compliance clauses.",
     description:
       "Penetration testing RFP checklist for Indian enterprises — what to specify, how to evaluate vendor responses, and the compliance clauses regulators expect.",
     date: "2026-10-27",
@@ -559,7 +559,7 @@ export const POSTS: BlogPost[] = [
     slug: "managed-soc-pricing-india-2026",
     title: "Managed SOC Pricing in India 2026: In-House vs Outsourced Cost Breakdown",
     seoTitle: "Managed SOC Pricing India 2026: Cost Breakdown",
-    seoDescription: "Managed SOC pricing in India for 2026 — in-house vs outsourced cost comparison, pricing models (per-endpoint, per-EPS, flat fee), and what to negotiate before signing.",
+    seoDescription: "Managed SOC pricing in India 2026 — in-house vs outsourced cost, per-endpoint/EPS/flat-fee models, and key contract SLAs to negotiate.",
     description:
       "Managed SOC pricing in India for 2026 — in-house vs outsourced cost breakdown, pricing models, and what to negotiate before signing a managed detection contract.",
     date: "2026-10-27",

@@ -15,6 +15,7 @@ const AI_BOT_PATTERNS: { name: string; re: RegExp }[] = [
   { name: "ChatGPT-User", re: /\bChatGPT-User\b/i },
   // Anthropic
   { name: "ClaudeBot", re: /\bClaudeBot\b/i },
+  { name: "Claude-SearchBot", re: /\bClaude-SearchBot\b/i },
   { name: "Claude-Web", re: /\bClaude-Web\b/i },
   { name: "anthropic-ai", re: /\banthropic-ai\b/i },
   // Google Gemini
@@ -24,6 +25,10 @@ const AI_BOT_PATTERNS: { name: string; re: RegExp }[] = [
   // Perplexity
   { name: "PerplexityBot", re: /\bPerplexityBot\b/i },
   { name: "Perplexity-User", re: /\bPerplexity-User\b/i },
+  // xAI / Grok & DeepSeek
+  { name: "Grok", re: /\bGrok\b/i },
+  { name: "xAI-Bot", re: /\bxAI-Bot\b/i },
+  { name: "DeepSeekBot", re: /\bDeepSeekBot\b/i },
   // ByteDance / TikTok
   { name: "Bytespider", re: /\bBytespider\b/i },
   // Common Crawl
@@ -33,6 +38,7 @@ const AI_BOT_PATTERNS: { name: string; re: RegExp }[] = [
   // Meta (Llama)
   { name: "FacebookBot", re: /\bFacebookBot\b/i },
   { name: "Meta-ExternalAgent", re: /\bMeta-ExternalAgent\b/i },
+  { name: "Meta-ExternalFetcher", re: /\bMeta-ExternalFetcher\b/i },
   // DuckDuckGo / DuckAssist
   { name: "DuckAssistBot", re: /\bDuckAssistBot\b/i },
   // Cohere

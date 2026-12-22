@@ -39,7 +39,7 @@ export function StickyWhatsApp() {
                 /* Out of flow on purpose: anchored to the button rather than
                    laid out beside it, so mounting/unmounting the bubble can
                    never resize the container and shift the button. */
-                className="absolute bottom-0 right-full mr-3 w-[250px] rounded-2xl rounded-br-sm glass-strong p-4 text-sm text-fg shadow-2xl"
+                className="hidden sm:block absolute bottom-full right-0 mb-3 w-[250px] rounded-2xl rounded-br-sm glass-strong p-4 text-sm text-fg shadow-2xl"
               >
                 <button
                   onClick={() => setBubble(false)}

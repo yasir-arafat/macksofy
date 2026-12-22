@@ -14,7 +14,8 @@ import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { LeadCapture } from "@/components/home/LeadCapture";
 import { WhereWeDeliver } from "@/components/sections/WhereWeDeliver";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema, faqSchema, serviceSchema, methodologyItemListSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema,
+  serviceWebPageSchema, methodologyItemListSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { getServiceBySlug } from "@/content/services";
@@ -55,6 +56,7 @@ export default function PentestPage() {
       <JsonLd
         data={[
           serviceSchema(service),
+          serviceWebPageSchema(service),
           breadcrumbSchema([
             { name: "Services", url: "/services" },
             { name: service.title, url: `/services/${service.slug}` },

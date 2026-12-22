@@ -361,7 +361,7 @@ export const AUTHORS: Record<string, Author> = {
     name: "Macksofy OT Security Team",
     role: "OT / ICS / SCADA security · IEC 62443",
     description:
-      "Macksofy's operational-technology security practice — ICS/SCADA assessment, Purdue-model segmentation and IEC 62443 zoning for manufacturing, energy and critical infrastructure. Aligned to NCIIPC §70A and CEA power-sector cyber guidelines.",
+      "Macksofy's operational-technology security practice — ICS/SCADA assessment, Purdue-model segmentation and IEC 62443 zoning for manufacturing, energy and critical infrastructure. Aligned to NCIIPC §70A and the CEA Cyber Security in Power Sector Regulations, 2026.",
     knowsAbout: [
       "OT Security",
       "ICS Security",

@@ -183,7 +183,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Payment aggregators",
-        blurb: "BKC/Lower Parel PA-PG licensees — payout, refund and settlement-reconciliation API abuse with RBI PA submission format.",
+        blurb: "BKC/Lower Parel payment-aggregator licensees — payout, refund and settlement-reconciliation API abuse with RBI PA submission format.",
       },
       {
         name: "Life & general insurers",
@@ -251,7 +251,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Findings are written for engineers, not auditors. Repro steps are curl/Burp/Postman/HTTPie one-liners. Remediation is a pull-request-ready snippet — a corrected GraphQL resolver, a tightened OPA/Rego policy, a Helm values diff, a Terraform IAM-policy patch. The deliverable also ships as a Jira-importable CSV with severity, CWE, CVSS, affected service and a suggested epic-link so the AppSec team can drop it straight into the next sprint without re-typing. We map every finding to OWASP ASVS L2, OWASP API Security Top 10 (2023), SOC 2 CC6/CC7 controls and ISO 27001:2022 Annex A — same VAPT closes the next enterprise customer's questionnaire and the auditor's evidence ask.",
       "Procurement at Bengaluru product companies usually closes on the engineering side, not procurement. The CTO or VP Engineering signs off, AppSec sets the technical SoW, and finance attaches a fixed-fee PO. We size proposals around a 1-week threat-model + scoping block, 2-3 weeks of testing, and a 1-week re-test window — total elapsed 4-5 weeks. For Series-C and later companies shipping weekly we offer a continuous-testing retainer with monthly delta tests against new releases and a full-coverage quarterly cycle, which most ORR clients prefer to a once-a-year point-in-time scan.",
       "Bengaluru clients preparing for SOC 2 Type II or an enterprise customer's security review get a sanitised vendor-pack alongside the technical report — the same artefact answers the auditor and the customer's CISO without re-assembly. For Series-D-and-later SaaS preparing for a US or European enterprise sale, we include a TPRM-ready summary mapped to the SIG Lite and CAIQ Lite question sets, which compresses the typical 6-week procurement back-and-forth into something closer to two weeks.",
-      "Where the engagement intersects the Bengaluru fintech ecosystem — a payments product, a wealth app, a lending platform with an RBI Account Aggregator integration — we layer in RBI Master Direction on IT Governance (November 2023) and PA-PG audit evidence so the same VAPT closes both the SaaS questionnaire flow and the regulator submission. Bengaluru fintech founders are almost always running a parallel Mumbai compliance track; we make sure the VAPT does not become a duplicate spend.",
+      "Where the engagement intersects the Bengaluru fintech ecosystem — a payments product, a wealth app, a lending platform with an RBI Account Aggregator integration — we layer in RBI Master Direction on IT Governance (November 2023) and RBI PA audit evidence so the same VAPT closes both the SaaS questionnaire flow and the regulator submission. Bengaluru fintech founders are almost always running a parallel Mumbai compliance track; we make sure the VAPT does not become a duplicate spend.",
     ],
     buyerConcerns: [
       "Multi-tenant data isolation in shared-DB SaaS architectures (Postgres RLS, row-key fences, KMS key separation)",
@@ -262,7 +262,7 @@ export const COMBOS: CityServiceCombo[] = [
       "VAPT cadence that keeps up with fortnightly release trains, not annual point-in-time scans",
       "Reports developers will actually read and ship from, not 200-page PDFs that die in Confluence",
       "TPRM-ready vendor pack mapped to SIG Lite and CAIQ Lite for US/EU enterprise procurement",
-      "RBI PA-PG and Account Aggregator overlay for Bengaluru fintechs running a parallel Mumbai compliance track",
+      "RBI Payment Aggregator and Account Aggregator overlay for Bengaluru fintechs running a parallel Mumbai compliance track",
     ],
     differentiators: [
       "Threat-modelling whiteboard kickoff onsite at Embassy Tech Village, ORR or the Koramangala/Indiranagar belt before any active testing — Bengaluru engineering leads consistently rate this the highest-ROI part of the engagement.",
@@ -344,7 +344,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Bengaluru fintechs",
-        blurb: "Payments, wealth, lending and AA integrations — RBI MD-ITGRC + PA-PG overlay folded into the SaaS VAPT cycle.",
+        blurb: "Payments, wealth, lending and AA integrations — RBI MD-ITGRC + RBI PA overlay folded into the SaaS VAPT cycle.",
       },
       {
         name: "Healthtech & medtech",
@@ -371,7 +371,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Engineering-readable PDF with curl/Burp/Postman repros per finding",
       "Free re-test of Critical and High inside the same SoW",
       "Optional continuous-testing retainer with monthly delta + quarterly full-coverage",
-      "CERT-In empanelled letter and (where in scope) RBI PA-PG / AA submission pack",
+      "CERT-In empanelled letter and (where in scope) RBI Payment Aggregator / AA submission pack",
     ],
     caseStudy: {
       industry: "Series-C SaaS on Outer Ring Road (Bellandur)",
@@ -400,8 +400,8 @@ export const COMBOS: CityServiceCombo[] = [
         a: "Yes — Apollo Federation, Hasura, AWS AppSync and Postgraphile are all common scopes. We bring the GraphQL-specific abuse playbook (introspection, batching/aliasing, field-level authz drift, persisted-query bypass) rather than treating GraphQL as REST under a new wrapper.",
       },
       {
-        q: "Can a Bengaluru fintech client run RBI PA-PG and SOC 2 evidence off the same VAPT?",
-        a: "Yes — and this is one of our highest-frequency scope shapes. The single engagement produces a SOC 2 CC + ISO 27001 + RBI PA-PG submission crosswalk, with the RBI exhibits formatted for Payment System Department submission rather than a generic CERT-In template.",
+        q: "Can a Bengaluru fintech client run RBI Payment Aggregator and SOC 2 evidence off the same VAPT?",
+        a: "Yes — and this is one of our highest-frequency scope shapes. The single engagement produces a SOC 2 CC + ISO 27001 + RBI Payment Aggregator submission crosswalk, with the RBI exhibits formatted for Payment System Department submission rather than a generic CERT-In template.",
       },
     ],
   },
@@ -521,7 +521,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Fintech & lending HQs",
-        blurb: "Cyber City and Cyberhub fintechs — RBI PA-PG, loan-origination and partner-fintech API VAPT.",
+        blurb: "Cyber City and Cyberhub fintechs — RBI Payment Aggregator, loan-origination and partner-fintech API VAPT.",
       },
       {
         name: "Big-4 & consulting",
@@ -1302,7 +1302,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Payment aggregators",
-        blurb: "BKC / Lower Parel PA-PG licensees — payout-rail and merchant-impersonation scenarios.",
+        blurb: "BKC / Lower Parel payment-aggregator licensees — payout-rail and merchant-impersonation scenarios.",
       },
       {
         name: "Listed insurers",
@@ -1686,7 +1686,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         q: "Can a Bengaluru fintech client run RBI cloud-adoption-framework evidence off this audit too?",
-        a: "Yes — we layer an RBI cloud-adoption framework crosswalk (mapped to the current Master Direction on IT Outsourcing of IT Services) on top of the standard SaaS cloud audit for Bengaluru fintechs running a parallel Mumbai compliance track. The same engagement produces SOC 2 + ISO 27017 evidence for the enterprise customer side and RBI cloud-adoption + PA-PG cloud-control evidence for the regulator side.",
+        a: "Yes — we layer an RBI cloud-adoption framework crosswalk (mapped to the current Master Direction on IT Outsourcing of IT Services) on top of the standard SaaS cloud audit for Bengaluru fintechs running a parallel Mumbai compliance track. The same engagement produces SOC 2 + ISO 27017 evidence for the enterprise customer side and RBI cloud-adoption + RBI PA cloud-control evidence for the regulator side.",
       },
     ],
   },
@@ -1810,7 +1810,7 @@ export const COMBOS: CityServiceCombo[] = [
       {
         name: "Payment aggregators + wallets",
         blurb:
-          "PA / PG cloud workloads under RBI PA-PG guidelines plus PCI-DSS cloud overlay — Mumbai-heavy buyer cluster.",
+          "PA / PG cloud workloads under RBI Payment Aggregator Master Direction plus PCI-DSS cloud overlay — Mumbai-heavy buyer cluster.",
       },
       {
         name: "Stock brokers + AMCs",
@@ -2388,7 +2388,7 @@ export const COMBOS: CityServiceCombo[] = [
       {
         name: "Listed fintechs + payment aggregators",
         blurb:
-          "Lower Parel + BKC fintech HQs — RBI PA-PG guidelines + PCI-DSS overlay + partner-fintech API abuse focus.",
+          "Lower Parel + BKC fintech HQs — RBI Payment Aggregator Master Direction + PCI-DSS overlay + partner-fintech API abuse focus.",
       },
     ],
     deliverables: [
@@ -3298,7 +3298,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Payment aggregators",
-        blurb: "BKC PA-PG licensees — settlement, payout and reconciliation API objectives with RBI PA inspection-defence overlay.",
+        blurb: "BKC payment-aggregator licensees — settlement, payout and reconciliation API objectives with RBI PA inspection-defence overlay.",
       },
       {
         name: "Listed pharma & FMCG",
@@ -4398,9 +4398,9 @@ export const COMBOS: CityServiceCombo[] = [
     headline: "Web Application Security in Noida · Fintech & Payments",
     lead: "Manual-first AppSec for Noida fintechs, payment aggregators, Sector 18 SaaS and IT-services majors — OWASP ASVS L3, RBI and DPDP-aligned.",
     body: [
-      "Noida web-application-security work is dominated by the payment-aggregator-and-fintech cluster that has accumulated in Sectors 16, 18, 62 and 132 across the last five years — RBI PA-PG licensees, lending fintechs, neo-banks, BNPL operators and the back-office captives of foreign banks. The AppSec scope here is structurally different from Bengaluru SaaS because the regulator is RBI not just SOC 2, and structurally different from Mumbai BFSI because the buyer is a CTO + AppSec lead pair, not an audit-committee chair. Macksofy's Noida web-application-security practice runs against OWASP ASVS Level 3 by default with an RBI master direction overlay calibrated to the licensee category — PA, PG, NBFC, lending fintech or BNPL.",
+      "Noida web-application-security work is dominated by the payment-aggregator-and-fintech cluster that has accumulated in Sectors 16, 18, 62 and 132 across the last five years — RBI Payment Aggregator licensees, lending fintechs, neo-banks, BNPL operators and the back-office captives of foreign banks. The AppSec scope here is structurally different from Bengaluru SaaS because the regulator is RBI not just SOC 2, and structurally different from Mumbai BFSI because the buyer is a CTO + AppSec lead pair, not an audit-committee chair. Macksofy's Noida web-application-security practice runs against OWASP ASVS Level 3 by default with an RBI master direction overlay calibrated to the licensee category — PA, PG, NBFC, lending fintech or BNPL.",
       "Methodology is manual-first. Burp Suite Pro, Caido and Nuclei run as supporting infrastructure. Every High and Critical finding is manually validated with a reproducible exploit (curl, Burp .req, Python harness or proxy script) attached to the report. We default to OWASP ASVS L3 for fintech (the Noida regulator-licensee subset effectively requires it), OWASP API Security Top 10 (2023) for API-first scopes, and the OWASP Top 10 for LLM Applications (2025) for any AI surface in scope. The deliverable is a binder the customer's CTO can hand directly to engineering with no translation layer.",
-      "Payment-aggregator scope has its own shape. The RBI PA-PG Master Direction (Payment Aggregators and Payment Gateways) imposes specific control expectations — escrow account integrity, settlement-and-payout reconciliation isolation, dispute-flow integrity, customer-data-encryption (PCI-DSS-aligned), and the cyber-resilience audit cadence that PA-PG licensees submit to the RBI Department of Payment and Settlement Systems. We run AppSec scopes that close these expectations alongside the technical depth — payment-flow abuse cases (token replay, refund-race, settlement-spoof, payout-amount tampering), partner-merchant-onboarding-API hygiene, KYC-vendor-integration trust chain, and the merchant-portal authorisation matrix.",
+      "Payment-aggregator scope has its own shape. The RBI Master Direction on Regulation of Payment Aggregators imposes specific control expectations — escrow account integrity, settlement-and-payout reconciliation isolation, dispute-flow integrity, customer-data-encryption (PCI-DSS-aligned), and the cyber-resilience audit cadence that payment-aggregator licensees submit to the RBI Department of Payment and Settlement Systems. We run AppSec scopes that close these expectations alongside the technical depth — payment-flow abuse cases (token replay, refund-race, settlement-spoof, payout-amount tampering), partner-merchant-onboarding-API hygiene, KYC-vendor-integration trust chain, and the merchant-portal authorisation matrix.",
       "Lending fintech and BNPL scopes have a different abuse surface. Loan-origination flow abuse (KYC bypass, OVD-tamper, income-document-forgery, multi-account-stitching), partner-API trust chains (account aggregator integration, credit-bureau integration, lending-service-provider integration), collections-app abuse paths (skiptrace-data-egress, customer-impersonation through the collections agent app), and the BNPL-specific surface — merchant-side payment-intent tampering, deferred-payment-schedule manipulation, and the partner-bank settlement-reconciliation layer. We layer RBI's Digital Lending Guidelines (2022, as amended) clause expectations onto the technical scope.",
       "DPDP Act §16 cross-border-transfer and consent-flow integrity is the second overlay. Noida fintech customer data flows are complex — Aadhaar-enabled KYC (UIDAI), DigiLocker integration (MeitY), account aggregator integration (RBI / NSDL), credit-bureau queries (CIBIL / Experian / Equifax), and (for foreign-bank GCC scopes) cross-border-transfer to a US or UK parent. Every web-application-security engagement includes DPDP §16 cross-border-transfer evidence collection and consent-flow integrity testing — informed-consent capture, withdrawal-propagation through downstream systems, and the contractual-safeguard reference for cross-border data flows.",
       "AI/LLM surface coverage has become standard in 2026. Noida fintechs increasingly deploy LLM-based customer-service assistants, RAG-backed FAQ systems, and agent-orchestrated KYC-document-processing flows. Every Noida web-application-security engagement now includes the OWASP Top 10 for LLM Applications (2025) coverage by default — direct + indirect prompt-injection (via RAG document corpus or upstream customer-data), tool-use abuse on agent reasoning, training-data exfiltration via inference-API probing, and the BFSI-specific customer-impersonation paths that LLM applications expose.",
@@ -4409,7 +4409,7 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     buyerConcerns: [
       "OWASP ASVS Level 3 + API Security Top 10 (2023) + LLM Top 10 (2025) coverage by default",
-      "RBI PA-PG Master Direction clause closure for payment aggregator licensees",
+      "RBI Payment Aggregator Master Direction clause closure for payment aggregator licensees",
       "RBI Digital Lending Guidelines (2022) clause closure for lending fintech scopes",
       "Payment-flow abuse — token replay, refund-race, settlement-spoof, payout-amount tampering",
       "Account aggregator / DigiLocker / Aadhaar AUA-KUA integration trust chains",
@@ -4419,7 +4419,7 @@ export const COMBOS: CityServiceCombo[] = [
       "RBI inspection-defence support for CSITE / DPSS thematic-review cycles",
     ],
     differentiators: [
-      "RBI PA-PG + Digital Lending Guidelines clause closure built into the AppSec scope — not a separate compliance pass.",
+      "RBI Payment Aggregator + Digital Lending directions clause closure built into the AppSec scope — not a separate compliance pass.",
       "Manual-first methodology defaulting to OWASP ASVS L3 + API Top 10 + LLM Top 10 — automated scanners as supporting infrastructure.",
       "Account aggregator / DigiLocker / Aadhaar AUA-KUA integration trust-chain testing for fintech-licensee scopes.",
       "Yotta NM1 tenant shared-responsibility evidence collection for hyperscale-data-centre-resident workloads.",
@@ -4431,7 +4431,7 @@ export const COMBOS: CityServiceCombo[] = [
       "web application security Noida",
       "Noida AppSec fintech",
       "OWASP ASVS Noida",
-      "RBI PA-PG audit Noida",
+      "RBI Payment Aggregator audit Noida",
       "API security Noida",
       "manual pentest Noida",
       "Sector 18 cybersecurity",
@@ -4441,7 +4441,7 @@ export const COMBOS: CityServiceCombo[] = [
     stats: [
       { value: "Manual-first", label: "Scanner as substrate" },
       { value: "ASVS L3", label: "Default methodology" },
-      { value: "RBI PA-PG", label: "Licensee scope ready" },
+      { value: "RBI Payment Aggregator", label: "Licensee scope ready" },
       { value: "4-5 wks", label: "Typical engagement" },
     ],
     methodology: [
@@ -4458,7 +4458,7 @@ export const COMBOS: CityServiceCombo[] = [
         phase: "02 · Recon & Surface Map",
         activities: [
           "Authenticated and unauthenticated surface map against staging and controlled prod (Burp Pro, Caido, Nuclei)",
-          "Payment-flow graph mapping (PA-PG) or loan-origination graph mapping (lending) end-to-end",
+          "Payment-flow graph mapping (PA) or loan-origination graph mapping (lending) end-to-end",
           "Partner-API inventory — KYC vendor, account aggregator, credit bureau, AA, DigiLocker, Aadhaar AUA / KUA",
           "AI surface inventory — RAG corpus, agent tool catalogue, model endpoints, prompt-template repository",
         ],
@@ -4475,7 +4475,7 @@ export const COMBOS: CityServiceCombo[] = [
       {
         phase: "04 · Regulator + Customer Reporting",
         activities: [
-          "RBI PA-PG / Digital Lending Guidelines crosswalk per finding, in submission-format language",
+          "RBI Payment Aggregator / Digital Lending directions crosswalk per finding, in submission-format language",
           "DPDP §16 cross-border-transfer evidence pack with contractual-safeguard reference",
           "Yotta NM1 tenant shared-responsibility evidence where in scope",
           "Customer-procurement vendor-pack annex for foreign-bank GCC scopes",
@@ -4493,8 +4493,8 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     industries: [
       {
-        name: "Payment aggregators (RBI PA-PG)",
-        blurb: "Sector 18 / 62 PA-PG licensees — payment-flow abuse, escrow integrity and DPSS-format reporting.",
+        name: "Payment aggregators (RBI Payment Aggregator)",
+        blurb: "Sector 18 / 62 payment-aggregator licensees — payment-flow abuse, escrow integrity and DPSS-format reporting.",
       },
       {
         name: "Lending fintech & BNPL",
@@ -4520,7 +4520,7 @@ export const COMBOS: CityServiceCombo[] = [
     deliverables: [
       "Manual-first AppSec report with reproducible exploit code per High and Critical",
       "OWASP ASVS L3 + API Top 10 + LLM Top 10 finding catalogue",
-      "RBI PA-PG / Digital Lending Guidelines crosswalk per finding",
+      "RBI Payment Aggregator / Digital Lending directions crosswalk per finding",
       "Payment-flow / loan-origination abuse-case evidence pack",
       "DPDP §16 cross-border-transfer evidence pack with contractual-safeguard reference",
       "Yotta NM1 tenant shared-responsibility evidence where in scope",
@@ -4529,13 +4529,13 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     caseStudy: {
       industry: "Noida-headquartered Payment Aggregator (RBI PA licensee, Sector 18, Yotta NM1 tenant)",
-      scope: "Manual-first AppSec — merchant portal (44 endpoints), payout API, settlement API, dispute-flow API, KYC-vendor integration trust chain, account aggregator integration, AI-customer-service-assistant LLM surface; OWASP ASVS L3 + RBI PA-PG + DPDP §16 + Yotta NM1 shared-responsibility scope; 5-week engagement with two onsite legs",
-      outcome: "Three High-severity payment-flow abuse paths closed pre-disclosure (refund-race, settlement-spoof, payout-amount tampering); one indirect-prompt-injection-via-RAG path on the LLM customer-service assistant that allowed cross-merchant FAQ leak, closed and the corpus-isolation control redesigned; RBI PA-PG inspection at the next DPSS thematic review cleared with zero clarification requests; Yotta NM1 shared-responsibility evidence pack accepted by the RBI inspector first read.",
+      scope: "Manual-first AppSec — merchant portal (44 endpoints), payout API, settlement API, dispute-flow API, KYC-vendor integration trust chain, account aggregator integration, AI-customer-service-assistant LLM surface; OWASP ASVS L3 + RBI Payment Aggregator + DPDP §16 + Yotta NM1 shared-responsibility scope; 5-week engagement with two onsite legs",
+      outcome: "Three High-severity payment-flow abuse paths closed pre-disclosure (refund-race, settlement-spoof, payout-amount tampering); one indirect-prompt-injection-via-RAG path on the LLM customer-service assistant that allowed cross-merchant FAQ leak, closed and the corpus-isolation control redesigned; RBI Payment Aggregator inspection at the next DPSS thematic review cleared with zero clarification requests; Yotta NM1 shared-responsibility evidence pack accepted by the RBI inspector first read.",
     },
     faqs: [
       {
-        q: "Will your AppSec close my RBI PA-PG or Digital Lending Guidelines audit obligation?",
-        a: "Yes — the scope is built around the RBI master direction clauses for your licensee category. Every finding includes the specific PA-PG or Digital Lending Guidelines clause it closes, the evidence the inspector reads at the next CSITE Cell or DPSS thematic review, and the inspection-defence brief our senior delivers if the inspector asks clarification questions.",
+        q: "Will your AppSec close my RBI Payment Aggregator or Digital Lending Guidelines audit obligation?",
+        a: "Yes — the scope is built around the RBI master direction clauses for your licensee category. Every finding includes the specific RBI PA or Digital Lending Guidelines clause it closes, the evidence the inspector reads at the next CSITE Cell or DPSS thematic review, and the inspection-defence brief our senior delivers if the inspector asks clarification questions.",
       },
       {
         q: "Do you cover Aadhaar AUA / KUA, DigiLocker and account aggregator integration trust chains?",
@@ -5090,7 +5090,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Methodology defaults to OWASP ASVS Level 3 plus OWASP API Security Top 10 (2023) plus the BFSI-specific abuse-case catalogue Macksofy has accumulated across 200+ Mumbai engagements. Burp Suite Pro, Caido and Nuclei run as supporting infrastructure. Every High and Critical finding is manually validated with a reproducible exploit (curl, Burp .req, Python harness or proxy script) attached to the report. The deliverable is a regulator-grade binder the bank's audit committee chair reads at the quarterly cyber review — not a Burp HTML export.",
       "Net-banking and mobile-banking web-application security has its own playbook. The transaction-graph end-to-end: customer authentication, OTP / 2FA challenge, beneficiary-add flow, IMPS / NEFT / RTGS / UPI rails, reconciliation-to-book-of-record, dispute-flow and the fraud-stack integration. Abuse-case testing on velocity-control bypass, OTP reuse via SS7-style mobile-side weaknesses, beneficiary-add race conditions, reconciliation-drift exploitation, IMPS dispute-fraud paths and the UPI VPA-spoofing surface. Every finding maps to RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices (November 2023) Annex-1 clauses and the RBI Cyber Security Framework CSITE Cell submission format.",
       "Broker-terminal and AMC web-platform scope is the second Mumbai sub-segment. SEBI-regulated broker web platforms (Zerodha-style Kite, equivalent broker-terminals), AMC investor-portal apps and the broker-OMS-to-exchange gateway. Test surface includes broker-authorisation matrix exercise (sub-broker, dealer, RM, customer roles), algo-API rate-limit bypass, market-data tampering on Refinitiv / Bloomberg feed-handlers, order-management-to-NSE / BSE gateway authorisation, and the SEBI CSCRF Annexure-K AppSec evidence (CCI / CRMM scoring requires application-layer evidence the inspector reads).",
-      "Payment-gateway and aggregator web-platform scope is third. RBI PA-PG licensees in BKC and Lower Parel run merchant-portal apps, payout-and-settlement APIs, dispute-flow systems and reconciliation-layer apps. AppSec scope here closes RBI Payment Aggregator and Payment Gateway Master Direction clauses through the application-layer evidence — payment-flow abuse cases (token replay, refund-race, settlement-spoof, payout-amount tampering, merchant-side payment-intent manipulation), partner-merchant-onboarding-API hygiene, KYC-vendor-integration trust chain and the merchant-portal authorisation matrix.",
+      "Payment-gateway and aggregator web-platform scope is third. RBI Payment Aggregator licensees in BKC and Lower Parel run merchant-portal apps, payout-and-settlement APIs, dispute-flow systems and reconciliation-layer apps. AppSec scope here closes RBI Payment Aggregator and Payment Gateway Master Direction clauses through the application-layer evidence — payment-flow abuse cases (token replay, refund-race, settlement-spoof, payout-amount tampering, merchant-side payment-intent manipulation), partner-merchant-onboarding-API hygiene, KYC-vendor-integration trust chain and the merchant-portal authorisation matrix.",
       "Insurer web-platform scope adds IRDAI overlay. Life and general insurer customer-facing apps (policy issuance, claims-intake, renewal flows), Policy Administration System (PAS) web modules and partner-agent portals. Test surface includes claims-fraud paths (OVD-tamper, multi-policy-stitching, beneficiary-impersonation), KYC-impersonation via OVD upload portals and the PAS authorisation matrix tested role-by-role. Every finding maps to IRDAI Information and Cyber Security Guidelines (April 2023) clauses for the insurer's next IRDAI cyber-supervision review.",
       "MII platform scope is the rarest and most consequential. SEBI Market Infrastructure Institutions (NSE, BSE, NSDL, CDSL) and the clearing-corporation web platforms face the highest evidence-quality bar in Indian financial-services AppSec. Macksofy's Mumbai bench has shipped AppSec into MII and MII-adjacent platforms — the methodology runs deeper, the report format follows SEBI's MII-specific guidelines, and the engagement letter includes a no-data-exfiltration acknowledgement plus an explicit market-disruption-prevention clause.",
       "Procurement reality matters. Mumbai BFSI AppSec procurement closes through the CISO, the AppSec lead and (for the larger banks) the chief technology officer in a single weekly sync, plus a one-page engagement letter from the General Counsel covering production safe-harbour and regulator-submission attribution. Engagement letters typically include a Bombay High Court jurisdiction clause and explicit no-data-exfiltration acknowledgement. Reports are encrypted, double-key delivered (Macksofy senior + CISO) and the master is destroyed inside 30 days of closure unless the bank requests retention. Onsite cadence — BKC walk-in same day for kickoff and exit; Andheri MIDC, Powai, Goregaon SEEPZ, Thane and Navi Mumbai reachable inside four hours. Engagement length is typically 4-6 weeks per AppSec scope, scaled by application count.",
@@ -5099,7 +5099,7 @@ export const COMBOS: CityServiceCombo[] = [
       "OWASP ASVS Level 3 + API Top 10 (2023) + BFSI-specific abuse-case catalogue",
       "Net-banking transaction-graph abuse (velocity bypass, OTP reuse, beneficiary race, reconciliation drift)",
       "Broker-terminal / AMC / SEBI MII web-platform scope with CSCRF Annexure-K AppSec evidence",
-      "Payment-gateway / aggregator payment-flow abuse for RBI PA-PG Master Direction closure",
+      "Payment-gateway / aggregator payment-flow abuse for RBI Payment Aggregator Master Direction closure",
       "Insurer customer-app + PAS web-module testing for IRDAI 2023 evidence",
       "RBI Master Direction on IT Governance Annex-1 clause closure",
       "Reproducible exploit code (curl / Burp .req / Python) per High and Critical finding",
@@ -5194,7 +5194,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Payment aggregators",
-        blurb: "BKC / Lower Parel PA-PG licensees — merchant-portal and payment-flow abuse testing with RBI PA-PG closure.",
+        blurb: "BKC / Lower Parel payment-aggregator licensees — merchant-portal and payment-flow abuse testing with RBI Payment Aggregator closure.",
       },
       {
         name: "Life & general insurers",
@@ -6462,19 +6462,19 @@ export const COMBOS: CityServiceCombo[] = [
     serviceSlug: "managed-soc",
     updated: "2026-12-08",
     headline: "Managed SOC in Noida · Fintech, Payment Aggregators & GCC",
-    lead: "24×7 SOC for Noida fintechs, RBI PA-PG licensees, Sector 132 foreign-bank GCCs and Yotta NM1 tenants — RBI-aligned, parent-customer cadence.",
+    lead: "24×7 SOC for Noida fintechs, RBI Payment Aggregator licensees, Sector 132 foreign-bank GCCs and Yotta NM1 tenants — RBI-aligned, parent-customer cadence.",
     body: [
       "Noida managed-SOC demand mirrors the city's pentest and AppSec buyer profiles — payment-aggregator and fintech clusters across Sectors 16, 18, 62 and 132, foreign-bank GCC back-office captives in Sector 132 and Greater Noida, and Yotta NM1 hyperscale-data-centre tenants. The SOC platform model is identical to our Hyderabad and Pune SOC operations — bring-your-own SIEM (Splunk Enterprise Security, Microsoft Sentinel, IBM QRadar, Elastic Security, Sumo Logic, Panther, Datadog Cloud SIEM), bring-your-own EDR, three-tier analyst structure (T1 24×7, T2 8×5, T3 on-call DFIR), standard cadence (monthly executive summary, quarterly board pack, half-yearly purple-team, annual SOC 2 / RBI / parent-standard evidence pack). The detection-content library is calibrated for Noida's specific BFSI-fintech-and-GCC estate.",
-      "Fintech and payment-aggregator detection content is the headline. The Noida library covers 100+ pre-built use-cases for RBI PA-PG licensee monitoring — settlement-flow anomaly (payout-without-debit detection, reconciliation-drift events), merchant-portal-authz anomaly (role-escalation, tenant-bleed), partner-API trust-chain anomaly (upstream payment-stack vendor session-anomaly, KYC vendor token-replay, account aggregator integration anomaly), and dispute-flow integrity events. Every use-case maps to RBI PA-PG Master Direction clauses and the DPSS submission-format. Lending fintech and BNPL clients add a 40+ use-case extension covering loan-origination-anomaly, multi-account-stitching detection, collections-app abuse anomaly and skiptrace-data-egress detection mapped to RBI Digital Lending Guidelines.",
+      "Fintech and payment-aggregator detection content is the headline. The Noida library covers 100+ pre-built use-cases for RBI Payment Aggregator licensee monitoring — settlement-flow anomaly (payout-without-debit detection, reconciliation-drift events), merchant-portal-authz anomaly (role-escalation, tenant-bleed), partner-API trust-chain anomaly (upstream payment-stack vendor session-anomaly, KYC vendor token-replay, account aggregator integration anomaly), and dispute-flow integrity events. Every use-case maps to RBI Payment Aggregator Master Direction clauses and the DPSS submission-format. Lending fintech and BNPL clients add a 40+ use-case extension covering loan-origination-anomaly, multi-account-stitching detection, collections-app abuse anomaly and skiptrace-data-egress detection mapped to RBI Digital Lending Guidelines.",
       "Aadhaar / DigiLocker / account-aggregator integration anomaly is a Noida specialty. Most Noida fintech estates integrate with Aadhaar AUA / KUA, DigiLocker, account aggregators (NSDL / Sahamati), and credit bureaus (CIBIL / Experian / Equifax). The detection-content library covers integration-anomaly events for each — Aadhaar AUA / KUA replay attempts, DigiLocker scope confusion, account aggregator consent-flow anomaly, credit-bureau query rate spikes. Output is a memo to the customer's data-protection-officer alongside the monthly executive summary.",
       "Foreign-bank GCC content is the second pillar. Sector 132 + Greater Noida foreign-bank captives need detection content calibrated to the parent's preferred catalogue — NIST CSF + parent-specific overlay (Standard Chartered, HSBC, Deutsche Bank, Barclays, BNP Paribas each have their own internal SOC operational standards), with HIPAA Security Rule §164.308-312 where US-customer health data is in scope, and PCI-DSS where payment-card data is in scope. The detection content is shipped in vendor-native format (the parent's preferred SIEM) and the engagement-letter clause-set aligns to the parent's third-party-SOC-monitoring standard.",
       "Yotta NM1 tenant SOC content adds shared-responsibility-model monitoring. The tenant's workload telemetry is the primary monitoring scope. The operator-side (Yotta's network, physical, hypervisor) is monitored through the operator's own SOC. The shared-responsibility boundary is reconciled in monthly executive summaries — what the tenant's SOC saw, what the operator's SOC saw, and the joint-review evidence the RBI inspector reads. The Macksofy Noida SOC has shipped this for multiple NM1 tenants.",
       "US-customer-friendly cadence and parent-handover capability are inherited from Hyderabad. Daily handover briefing during the India-afternoon / US-morning overlap (3:00-6:00 PM IST). Joint threat-hunt sessions on demand. Quarterly customer-security-questionnaire annex updates so the fintech's customer-success team can attach current SOC operational evidence to enterprise RFPs. For UK / EU-parent foreign-bank GCCs the cadence shifts to UK / EU-morning overlap (12:00-3:00 PM IST).",
       "DPDP Act §16 cross-border-transfer monitoring is a base deliverable. Noida fintech customer data flows to global customers, foreign-bank GCC PHI / PCI / customer-data flows to US / UK / EU parents, and Yotta NM1 tenant data flows to global tenant operators. Each requires DPDP §16 cross-border-transfer-control evidence — contractual safeguards (SCC equivalents, EU-style DPAs), technical safeguards (encryption-in-transit + at-rest with customer-managed keys), operational evidence (egress monitoring, consent-flow integrity, withdrawal-propagation).",
-      "Procurement reality matters. Noida fintech SOC engagements close through the CTO, the AppSec lead, the head of compliance and (for RBI PA-PG licensees) the head of customer service. Foreign-bank GCC SOC closes through the Indian CISO with the parent's regional CISO copied. Yotta NM1 tenant SOC closes through the CTO with the head of cloud-operations copied. Onsite cadence — Mumbai BKC senior consultants fly Mumbai → Delhi and reach any Noida sector in 45-90 minutes. Engagement length is typically 12 months minimum with 30-day onboarding window; for sustained multi-year programmes we offer preferred pricing and a Noida-resident embedded senior.",
+      "Procurement reality matters. Noida fintech SOC engagements close through the CTO, the AppSec lead, the head of compliance and (for RBI Payment Aggregator licensees) the head of customer service. Foreign-bank GCC SOC closes through the Indian CISO with the parent's regional CISO copied. Yotta NM1 tenant SOC closes through the CTO with the head of cloud-operations copied. Onsite cadence — Mumbai BKC senior consultants fly Mumbai → Delhi and reach any Noida sector in 45-90 minutes. Engagement length is typically 12 months minimum with 30-day onboarding window; for sustained multi-year programmes we offer preferred pricing and a Noida-resident embedded senior.",
     ],
     buyerConcerns: [
-      "RBI PA-PG licensee SOC monitoring — settlement-flow / merchant-portal-authz / partner-API / dispute-flow anomaly",
+      "RBI Payment Aggregator licensee SOC monitoring — settlement-flow / merchant-portal-authz / partner-API / dispute-flow anomaly",
       "RBI Digital Lending Guidelines monitoring for lending fintech / BNPL",
       "Aadhaar AUA / KUA / DigiLocker / account-aggregator / credit-bureau integration anomaly",
       "Foreign-bank GCC parent-standard SOC content (NIST CSF + parent-specific + HIPAA + PCI-DSS)",
@@ -6485,18 +6485,18 @@ export const COMBOS: CityServiceCombo[] = [
       "Bring-your-own SIEM + EDR — no vendor lock-in",
     ],
     differentiators: [
-      "RBI PA-PG + Digital Lending Guidelines detection-content library — 100+ use-cases mapped to RBI clauses with DPSS submission-format evidence.",
+      "RBI Payment Aggregator + Digital Lending directions detection-content library — 100+ use-cases mapped to RBI clauses with DPSS submission-format evidence.",
       "Aadhaar AUA / KUA / DigiLocker / account-aggregator integration anomaly content — Noida-specific capability not available from generic SOC providers.",
       "Yotta NM1 tenant shared-responsibility-model monitoring with operator-side reconciliation in the monthly executive summary.",
       "Multi-region parent cadence — US-morning, UK-morning and EU-morning daily-handover briefings supported.",
       "DPDP §16 cross-border-transfer monitoring as base deliverable with DPO memo cadence.",
     ],
     seoDescription:
-      "24×7 managed SOC in Noida for fintechs, RBI PA-PG licensees, Sector 132 foreign-bank GCCs and Yotta NM1 tenants. RBI / DPDP / parent-standard aligned.",
+      "24×7 managed SOC in Noida for fintechs, RBI Payment Aggregator licensees, Sector 132 foreign-bank GCCs and Yotta NM1 tenants. RBI / DPDP / parent-standard aligned.",
     keywords: [
       "managed SOC Noida",
       "Noida fintech SOC",
-      "RBI PA-PG SOC",
+      "RBI Payment Aggregator SOC",
       "foreign bank GCC SOC Noida",
       "Yotta NM1 SOC monitoring",
       "Sector 18 SOC services",
@@ -6550,7 +6550,7 @@ export const COMBOS: CityServiceCombo[] = [
       {
         phase: "05 · Compliance & Customer-Procurement Cadence",
         activities: [
-          "Monthly executive summary with RBI PA-PG / Digital Lending Guidelines crosswalk",
+          "Monthly executive summary with RBI Payment Aggregator / Digital Lending directions crosswalk",
           "Quarterly board pack with trend narrative and detection-content refresh",
           "Quarterly customer-security-questionnaire annex for enterprise RFP attachment",
           "Annual RBI / SOC 2 / parent-standard evidence-pack delivery + DPDP §16 DPO memo cadence",
@@ -6559,8 +6559,8 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     industries: [
       {
-        name: "Payment aggregators (RBI PA-PG)",
-        blurb: "Sector 18 / 62 PA-PG licensees — settlement-flow + merchant-portal + dispute-flow monitoring with RBI DPSS submission-format.",
+        name: "Payment aggregators (RBI Payment Aggregator)",
+        blurb: "Sector 18 / 62 payment-aggregator licensees — settlement-flow + merchant-portal + dispute-flow monitoring with RBI DPSS submission-format.",
       },
       {
         name: "Lending fintech & BNPL",
@@ -6586,7 +6586,7 @@ export const COMBOS: CityServiceCombo[] = [
     deliverables: [
       "24×7 SOC operation with documented SLA per severity tier",
       "Vendor-native detection content shipped into the customer's SIEM",
-      "Fintech library — 100+ use-cases mapped to RBI PA-PG + Digital Lending Guidelines clauses",
+      "Fintech library — 100+ use-cases mapped to RBI Payment Aggregator + Digital Lending directions clauses",
       "Aadhaar / DigiLocker / AA / credit-bureau integration-anomaly content",
       "Foreign-bank GCC parent-standard content (NIST CSF + parent-specific + HIPAA + PCI-DSS)",
       "Yotta NM1 tenant shared-responsibility-model evidence pack",
@@ -6594,14 +6594,14 @@ export const COMBOS: CityServiceCombo[] = [
       "Annual RBI / SOC 2 / parent-standard evidence-pack delivery",
     ],
     caseStudy: {
-      industry: "Noida-headquartered RBI PA-PG Licensee (Sector 18 HQ, Yotta NM1 tenant, foreign-bank-partner integration)",
-      scope: "24×7 managed SOC across the merchant portal, payout API, settlement API, dispute-flow API, KYC-vendor integration, account aggregator integration, AI customer-service assistant and Yotta NM1 tenant workload; Microsoft Sentinel platform; RBI PA-PG detection content + Aadhaar / DigiLocker / AA integration anomaly content + Yotta NM1 shared-responsibility-model monitoring shipped; quarterly DPSS-format evidence cycle",
+      industry: "Noida-headquartered RBI Payment Aggregator Licensee (Sector 18 HQ, Yotta NM1 tenant, foreign-bank-partner integration)",
+      scope: "24×7 managed SOC across the merchant portal, payout API, settlement API, dispute-flow API, KYC-vendor integration, account aggregator integration, AI customer-service assistant and Yotta NM1 tenant workload; Microsoft Sentinel platform; RBI Payment Aggregator detection content + Aadhaar / DigiLocker / AA integration anomaly content + Yotta NM1 shared-responsibility-model monitoring shipped; quarterly DPSS-format evidence cycle",
       outcome: "Two settlement-flow reconciliation-drift events flagged and remediated within minutes of first detection; one Aadhaar AUA replay-attempt campaign blocked at the API boundary; three account aggregator consent-flow anomaly events flagged and reconciled with the customer's DPO; Yotta NM1 shared-responsibility evidence accepted by RBI inspector first read; RBI DPSS thematic review cleared with zero clarifications on the monitoring evidence.",
     },
     faqs: [
       {
-        q: "Will your SOC produce RBI PA-PG / Digital Lending Guidelines evidence for our next CSITE / DPSS thematic review?",
-        a: "Yes — RBI PA-PG and Digital Lending Guidelines monitoring is the Noida SOC's headline library. 100+ use-cases mapped to RBI clauses with DPSS submission-format evidence. Monthly executive summary in RBI-inspector-readable language; quarterly evidence pack for CSITE Cell or DPSS thematic review.",
+        q: "Will your SOC produce RBI Payment Aggregator / Digital Lending directions evidence for our next CSITE / DPSS thematic review?",
+        a: "Yes — RBI Payment Aggregator and Digital Lending Guidelines monitoring is the Noida SOC's headline library. 100+ use-cases mapped to RBI clauses with DPSS submission-format evidence. Monthly executive summary in RBI-inspector-readable language; quarterly evidence pack for CSITE Cell or DPSS thematic review.",
       },
       {
         q: "Do you handle Yotta NM1 tenant shared-responsibility-model monitoring?",
@@ -6634,19 +6634,19 @@ export const COMBOS: CityServiceCombo[] = [
     serviceSlug: "cloud-security",
     updated: "2026-09-29",
     headline: "Cloud Security in Noida · Fintech, GCC & Yotta NM1",
-    lead: "AWS / Azure / GCP cloud security for Noida fintechs, RBI PA-PG licensees, foreign-bank GCC parent-cloud and Yotta NM1 tenants — RBI + DPDP §16 evidence.",
+    lead: "AWS / Azure / GCP cloud security for Noida fintechs, RBI Payment Aggregator licensees, foreign-bank GCC parent-cloud and Yotta NM1 tenants — RBI + DPDP §16 evidence.",
     body: [
-      "Noida cloud-security demand is split across four buyer profiles. RBI PA-PG licensee cloud workloads (settlement infrastructure, merchant-portal stack, AI fraud-detection workloads) running on AWS / Azure / GCP need cloud-security evidence the RBI Department of Payment and Settlement Systems reads. Lending fintech and BNPL cloud workloads need RBI Digital Lending Guidelines cloud overlay plus DPDP §16 cross-border-transfer evidence for partner-bank settlement flows. Foreign-bank GCC parent-cloud workloads in Sector 132 / Greater Noida inherit parent-controlled IAM, parent-controlled encryption and parent-mandated CSPM tooling. Yotta NM1 tenant cloud workloads need shared-responsibility-model security evidence at the operator-tenant boundary. Macksofy's Noida cloud-security practice runs all four from Mumbai BKC with a Noida-resident lead consultant for sustained programmes.",
+      "Noida cloud-security demand is split across four buyer profiles. RBI Payment Aggregator licensee cloud workloads (settlement infrastructure, merchant-portal stack, AI fraud-detection workloads) running on AWS / Azure / GCP need cloud-security evidence the RBI Department of Payment and Settlement Systems reads. Lending fintech and BNPL cloud workloads need RBI Digital Lending Guidelines cloud overlay plus DPDP §16 cross-border-transfer evidence for partner-bank settlement flows. Foreign-bank GCC parent-cloud workloads in Sector 132 / Greater Noida inherit parent-controlled IAM, parent-controlled encryption and parent-mandated CSPM tooling. Yotta NM1 tenant cloud workloads need shared-responsibility-model security evidence at the operator-tenant boundary. Macksofy's Noida cloud-security practice runs all four from Mumbai BKC with a Noida-resident lead consultant for sustained programmes.",
       "Fintech cloud-security work is methodology-heavy. The OWASP Cloud-Native Application Security Top 10 (2024) is the default catalogue plus an RBI-specific cloud-control overlay (the RBI 'Master Direction on IT Outsourcing' clauses apply to cloud workloads handling regulated-financial data). Test surface covers cloud-native IAM (Pass Role, AssumeRole spike, KMS key-policy modification, S3 bucket-policy modification, Lambda execution-role lateral movement), CI/CD pipeline trust (GitHub Actions OIDC, GitLab CI runner, Buildkite agent compromise), customer-managed encryption keys (KMS-backed, with documented rotation policy and break-glass procedure), and the customer-data-egress controls the DPSS inspector reads at the next thematic review.",
-      "Payment-aggregator cloud-security adds settlement-infrastructure-specific scope. Test surface covers the settlement-API cloud workload's isolation (so a compromised tenant cannot reach another aggregator's settlement flow), the payout-API cloud workload's customer-data-egress controls, the dispute-flow cloud workload's integrity (so a compromised tenant cannot frame an unauthorised chargeback), and the upstream payment-stack vendor integration trust chain (the partner-API integration boundary is a high-yield attack vector). RBI PA-PG Master Direction clauses are crosswalked per control.",
+      "Payment-aggregator cloud-security adds settlement-infrastructure-specific scope. Test surface covers the settlement-API cloud workload's isolation (so a compromised tenant cannot reach another aggregator's settlement flow), the payout-API cloud workload's customer-data-egress controls, the dispute-flow cloud workload's integrity (so a compromised tenant cannot frame an unauthorised chargeback), and the upstream payment-stack vendor integration trust chain (the partner-API integration boundary is a high-yield attack vector). RBI Payment Aggregator Master Direction clauses are crosswalked per control.",
       "Lending fintech cloud-security adds RBI Digital Lending Guidelines (2022, as amended) cloud overlay. Loan-origination cloud workloads, KYC-vendor integration cloud workloads, account aggregator integration, credit-bureau query infrastructure, and (where applicable) the AI fraud-detection / underwriting cloud workload. DPDP §16 cross-border-transfer evidence covers partner-bank settlement-data flows that often route through US / UK / EU partner-bank cloud estates.",
       "Foreign-bank GCC parent-cloud security follows the Pune pattern at platform-level — the parent's cloud-control catalogue rather than generic OWASP, parent-mandated CSPM tooling (Wiz, Lacework, Prisma Cloud, Snyk Cloud, or parent's proprietary), parent-controlled IAM with hybrid Entra ID + on-premises AD federation, and parent-customer cyber expectations (HIPAA for US-healthcare customers, PCI-DSS for payment-card scope, NIST CSF for general controls). Reports drop directly into the parent's TPRM tool (Archer, ServiceNow IRM, ProcessUnity).",
       "Yotta NM1 tenant cloud-security is a Noida 2026 specialty. The shared-responsibility model between Yotta (operator) and the tenant covers: network controls (operator's responsibility), physical controls (operator's responsibility), hypervisor isolation (operator's responsibility), tenant-workload IAM (tenant's responsibility), tenant-workload encryption (tenant's responsibility), and the data-residency / customer-isolation evidence (shared). The engagement reconciles the boundary in a shared-responsibility-model evidence pack the RBI inspector reads.",
-      "DPDP Act §16 cross-border-transfer evidence is layered into every Noida cloud engagement. Fintech customer data flows to global customers, RBI PA-PG settlement data flows to partner-bank operators (some routes through US / UK / EU partner-bank cloud estates), foreign-bank GCC customer / PHI / PCI data flows to US / UK / EU parents, and Yotta NM1 tenant data flows to global tenant operators. Each requires DPDP §16 cross-border-transfer-control evidence.",
-      "Procurement reality matters. Fintech cloud-security engagements close through the CTO, the head of SRE, the head of compliance and (for RBI PA-PG licensees) the head of customer service. Foreign-bank GCC closes through the Indian CISO with the parent's regional CISO copied. Yotta NM1 tenant closes through the CTO with the head of cloud-operations copied. Engagement length is typically 4-6 weeks for the initial assessment, then steady-state monthly retainer with quarterly board pack and annual evidence-pack delivery.",
+      "DPDP Act §16 cross-border-transfer evidence is layered into every Noida cloud engagement. Fintech customer data flows to global customers, RBI Payment Aggregator settlement data flows to partner-bank operators (some routes through US / UK / EU partner-bank cloud estates), foreign-bank GCC customer / PHI / PCI data flows to US / UK / EU parents, and Yotta NM1 tenant data flows to global tenant operators. Each requires DPDP §16 cross-border-transfer-control evidence.",
+      "Procurement reality matters. Fintech cloud-security engagements close through the CTO, the head of SRE, the head of compliance and (for RBI Payment Aggregator licensees) the head of customer service. Foreign-bank GCC closes through the Indian CISO with the parent's regional CISO copied. Yotta NM1 tenant closes through the CTO with the head of cloud-operations copied. Engagement length is typically 4-6 weeks for the initial assessment, then steady-state monthly retainer with quarterly board pack and annual evidence-pack delivery.",
     ],
     buyerConcerns: [
-      "RBI PA-PG cloud-control overlay — settlement infrastructure isolation and customer-data-egress controls",
+      "RBI Payment Aggregator cloud-control overlay — settlement infrastructure isolation and customer-data-egress controls",
       "RBI Digital Lending Guidelines cloud overlay — loan-origination, AA, credit-bureau cloud workload coverage",
       "RBI Master Direction on IT Outsourcing cloud-workload application for regulated-financial-data scope",
       "OWASP Cloud-Native Application Security Top 10 (2024) as default catalogue",
@@ -6657,19 +6657,19 @@ export const COMBOS: CityServiceCombo[] = [
       "DPDP §16 cross-border-transfer evidence for partner-bank / parent / customer data flows",
     ],
     differentiators: [
-      "RBI PA-PG + Digital Lending Guidelines + Master Direction on IT Outsourcing cloud-control overlay — RBI-specific cloud expertise not generic OWASP-cloud audit.",
+      "RBI Payment Aggregator + Digital Lending directions + Master Direction on IT Outsourcing cloud-control overlay — RBI-specific cloud expertise not generic OWASP-cloud audit.",
       "Yotta NM1 tenant shared-responsibility-model evidence pack — operator-tenant boundary reconciliation accepted by RBI inspector first read.",
       "Parent's cloud-control-catalogue-aligned foreign-bank GCC engagement — closes against parent's catalogue rather than generic OWASP controls.",
       "Customer-managed encryption keys with documented rotation policy and break-glass procedure — RBI-grade key custody, not default KMS hygiene.",
       "Noida-resident lead consultant for sustained multi-quarter programmes; Mumbai BKC senior bench at 2-hour flight + 45-90 minute drive.",
     ],
     seoDescription:
-      "Cloud security in Noida for fintechs, RBI PA-PG licensees, Sector 132 foreign-bank GCC parent-cloud and Yotta NM1 tenants. RBI + DPDP §16 evidence.",
+      "Cloud security in Noida for fintechs, RBI Payment Aggregator licensees, Sector 132 foreign-bank GCC parent-cloud and Yotta NM1 tenants. RBI + DPDP §16 evidence.",
     keywords: [
       "cloud security Noida",
       "AWS security Noida",
       "Azure security Noida",
-      "RBI PA-PG cloud audit",
+      "RBI Payment Aggregator cloud audit",
       "Yotta NM1 cloud security",
       "fintech cloud security Noida",
       "CSPM Noida",
@@ -6688,7 +6688,7 @@ export const COMBOS: CityServiceCombo[] = [
         activities: [
           "Joint kickoff with CTO + head of SRE + head of compliance (fintech) or Indian CISO + parent's regional CISO (GCC)",
           "Cloud topology inventory — accounts, projects, subscriptions, regions, service catalogue",
-          "RBI cloud-control overlay confirmed for fintech / PA-PG scope; parent's cloud-control catalogue confirmed for GCC scope",
+          "RBI cloud-control overlay confirmed for fintech / RBI PA scope; parent's cloud-control catalogue confirmed for GCC scope",
           "Yotta NM1 tenant shared-responsibility-model boundary confirmed where applicable",
         ],
       },
@@ -6731,8 +6731,8 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     industries: [
       {
-        name: "Payment aggregators (RBI PA-PG)",
-        blurb: "Sector 18 / 62 PA-PG licensees — settlement infrastructure cloud security with DPSS submission-format evidence.",
+        name: "Payment aggregators (RBI Payment Aggregator)",
+        blurb: "Sector 18 / 62 payment-aggregator licensees — settlement infrastructure cloud security with DPSS submission-format evidence.",
       },
       {
         name: "Lending fintech & BNPL",
@@ -6757,7 +6757,7 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     deliverables: [
       "Cloud-security assessment report mapped to AWS / Azure / GCP reference architectures",
-      "RBI PA-PG / Digital Lending Guidelines / Master Direction on IT Outsourcing cloud-control overlay evidence",
+      "RBI Payment Aggregator / Digital Lending directions / Master Direction on IT Outsourcing cloud-control overlay evidence",
       "Foreign-bank GCC parent's cloud-control catalogue evidence for TPRM drop-in",
       "Yotta NM1 tenant shared-responsibility-model evidence pack",
       "CSPM integration shipped — Wiz / Lacework / Prisma Cloud or native tooling configured",
@@ -6766,13 +6766,13 @@ export const COMBOS: CityServiceCombo[] = [
       "DPDP §16 cross-border-transfer evidence pack with contractual-safeguard reference",
     ],
     caseStudy: {
-      industry: "Noida-headquartered RBI PA-PG Licensee (multi-account AWS hub-and-spoke + Yotta NM1 tenant for legacy settlement workload + foreign-bank-partner integration on Azure)",
-      scope: "5-week cloud-security assessment + ongoing retainer — AWS estate (6 prod accounts, 3 staging), Yotta NM1 tenant workload for legacy settlement, Azure partner-bank-integration workload; RBI PA-PG + Digital Lending Guidelines + Master Direction on IT Outsourcing cloud-control overlay; Wiz CSPM integration; DPDP §16 cross-border-transfer evidence for partner-bank settlement flow",
+      industry: "Noida-headquartered RBI Payment Aggregator Licensee (multi-account AWS hub-and-spoke + Yotta NM1 tenant for legacy settlement workload + foreign-bank-partner integration on Azure)",
+      scope: "5-week cloud-security assessment + ongoing retainer — AWS estate (6 prod accounts, 3 staging), Yotta NM1 tenant workload for legacy settlement, Azure partner-bank-integration workload; RBI Payment Aggregator + Digital Lending directions + Master Direction on IT Outsourcing cloud-control overlay; Wiz CSPM integration; DPDP §16 cross-border-transfer evidence for partner-bank settlement flow",
       outcome: "Two IAM Pass Role escalation paths closed pre-disclosure; one KMS key-policy gap closed with documented rotation policy + break-glass procedure aligned to RBI custody expectations; one Yotta NM1 tenant management-plane isolation finding closed at the operator-tenant boundary with joint-review evidence; DPSS thematic review cleared with zero clarifications on cloud-control evidence; RBI inspection-defence brief accepted on first read.",
     },
     faqs: [
       {
-        q: "Will your cloud-security assessment close my RBI PA-PG / Digital Lending Guidelines / Master Direction on IT Outsourcing cloud-control obligations?",
+        q: "Will your cloud-security assessment close my RBI Payment Aggregator / Digital Lending directions / Master Direction on IT Outsourcing cloud-control obligations?",
         a: "Yes — every Noida fintech cloud engagement carries the RBI cloud-control overlay. Findings map onto the relevant RBI clauses with DPSS submission-format evidence. The deliverable inputs the next CSITE Cell or DPSS thematic review without rework.",
       },
       {
@@ -7332,7 +7332,7 @@ export const COMBOS: CityServiceCombo[] = [
     body: [
       "Gurugram web-application-security work is shaped by the same two buyer realities that anchor our Gurugram pentest practice — BFSI HQ density (private-bank HQs in DLF Phase 3, insurer HQs in Udyog Vihar and Sushant Lok, fintech in DLF Phase 5 and the Sohna belt) and the 600+ global-capability-centre cluster (Deloitte, Accenture, KPMG, EY, Genpact, plus smaller captives). AppSec scope at this buyer profile is application-layer-and-below depth on the customer-facing app surface — authentication, session, authorisation, transaction-flow, integration, third-party-trust-chain, regulator-and-parent-control-catalogue closure. Macksofy delivers from Mumbai BKC by senior consultants who fly Mumbai → IGI and drive to Gurugram in 45 minutes.",
       "BFSI HQ AppSec scoping is the headline lane. Private-bank HQ customer-facing applications (net-banking, mobile-banking, customer-portal, treasury customer portal) and insurer customer apps (policy issuance, claims-intake, renewal flows, broker / agent portals) face triple-regulator overlap — RBI Master Direction on IT Governance (November 2023) for the bank side, IRDAI Information and Cyber Security Guidelines (April 2023) for the insurer side, plus the parent-control-catalogue overlay for foreign-bank-headquartered captives. We default to OWASP ASVS Level 3 + API Top 10 (2023) + the BFSI-specific abuse-case catalogue (transaction-graph abuse, claims-fraud paths, broker-portal authorisation matrix).",
-      "Fintech AppSec scoping mirrors our Mumbai and Noida fintech practice but with Gurugram-specific buyer reality. DLF Phase 5 and Sohna belt fintech runs more diverse application surfaces than the Mumbai BFSI norm — RBI PA-PG payment-aggregator apps, lending fintech with Digital Lending Guidelines overlay, BNPL with merchant-side payment-intent surfaces, neo-banking with bank-license-affiliate complexity, and (for the Gurugram fintech unicorns) a complex partner-API trust-chain integration footprint. Test scope includes RBI PA-PG Master Direction clause closure, Digital Lending Guidelines (2022) clause closure, account aggregator (NSDL / Sahamati) integration, credit-bureau (CIBIL / Experian / Equifax) integration, KYC vendor trust chain and DigiLocker / Aadhaar AUA-KUA-aligned testing.",
+      "Fintech AppSec scoping mirrors our Mumbai and Noida fintech practice but with Gurugram-specific buyer reality. DLF Phase 5 and Sohna belt fintech runs more diverse application surfaces than the Mumbai BFSI norm — RBI Payment Aggregator payment-aggregator apps, lending fintech with Digital Lending Guidelines overlay, BNPL with merchant-side payment-intent surfaces, neo-banking with bank-license-affiliate complexity, and (for the Gurugram fintech unicorns) a complex partner-API trust-chain integration footprint. Test scope includes RBI Payment Aggregator Master Direction clause closure, Digital Lending Guidelines (2022) clause closure, account aggregator (NSDL / Sahamati) integration, credit-bureau (CIBIL / Experian / Equifax) integration, KYC vendor trust chain and DigiLocker / Aadhaar AUA-KUA-aligned testing.",
       "GCC customer-facing application AppSec is the third Gurugram lane. The 600+ GCCs operate customer-facing applications they build for US / UK / EU customers. The AppSec engagement closes the customer's third-party-AppSec standard — the US customer's preferred control catalogue (NIST CSF, CIS Controls, parent-specific), the UK customer's CREST CHECK-aligned methodology, the EU customer's TIBER-EU / GDPR overlay. The report drops into the customer's TPRM tool with no rework. For the GCC's own internal portal-and-tools estate, OWASP ASVS L3 + ISO 27001:2022 Annex A is the default catalogue.",
       "Identity is a cross-cutting concern. Gurugram BFSI HQ clients run hybrid identity (on-premises AD federated to Azure AD via AD Connect) with PAM (BeyondTrust, CyberArk, Delinea) layered for privileged-access management. Gurugram fintech clients run more cloud-native identity (Okta / Microsoft Entra ID predominant) with PAM increasingly cloud-native. Gurugram GCC clients inherit the parent's identity stack — Microsoft Entra ID is the parent stack of choice for ~70% of our 2025-2026 GCC engagements. The AppSec engagement tests federation trust paths end-to-end — SCIM, SAML, OIDC, OAuth 2.0, JWT, Conditional Access, MFA — and the PAM-vault path discovery (BeyondTrust / CyberArk / Delinea session-replay, JIT-bypass, break-glass abuse) where in scope.",
       "AI / LLM application security is a 2026 Gurugram differentiator. Most Gurugram BFSI HQs are deploying LLM-based customer-service assistants on their customer-portals, AI-powered KYC document-processing for fintech, AI fraud-detection / underwriting models for lending, and (for some early-adopting insurers) AI-driven claims-fraud detection. OWASP Top 10 for LLM Applications (2025) is the default catalogue for any AI surface — direct + indirect prompt-injection, tool-use-abuse on agent reasoning, training-data exfiltration, BFSI-specific customer-impersonation paths.",
@@ -7343,7 +7343,7 @@ export const COMBOS: CityServiceCombo[] = [
       "OWASP ASVS Level 3 + API Top 10 (2023) + LLM Top 10 (2025) as default methodology",
       "RBI Master Direction on IT Governance (Nov 2023) + IRDAI Cyber Guidelines (Apr 2023) triple-regulator overlap",
       "BFSI HQ customer-app transaction-graph abuse, claims-fraud paths, broker-portal authz matrix",
-      "RBI PA-PG + Digital Lending Guidelines (2022) clause closure for Gurugram fintech",
+      "RBI Payment Aggregator + Digital Lending directions (2022) clause closure for Gurugram fintech",
       "Account aggregator / DigiLocker / Aadhaar AUA-KUA integration trust-chain testing",
       "GCC customer's third-party-AppSec standard (NIST CSF / CIS / CREST / TIBER-EU)",
       "Hybrid identity + PAM (BeyondTrust / CyberArk / Delinea) testing for BFSI HQ scope",
@@ -7399,7 +7399,7 @@ export const COMBOS: CityServiceCombo[] = [
         phase: "03 · Manual Exploitation",
         activities: [
           "BFSI HQ — transaction-graph abuse, claims-fraud paths, broker-portal authz, mainframe-RACF integration",
-          "Fintech — RBI PA-PG / Digital Lending Guidelines paths, AA / credit-bureau / KYC integration, partner-API trust chain",
+          "Fintech — RBI Payment Aggregator / Digital Lending directions paths, AA / credit-bureau / KYC integration, partner-API trust chain",
           "GCC — parent's third-party-AppSec-standard-aligned objectives with parent-control-catalogue closure",
           "AI / LLM — prompt-injection, tool-use-abuse, fraud-model-evasion, customer-impersonation paths",
         ],
@@ -7408,7 +7408,7 @@ export const COMBOS: CityServiceCombo[] = [
         phase: "04 · Regulator + Parent Reporting",
         activities: [
           "BFSI HQ — RBI Master Direction on IT Governance + IRDAI 2023 + SEBI CSCRF Annexure-K crosswalk per finding",
-          "Fintech — RBI PA-PG + Digital Lending Guidelines submission-format with DPSS-readable executive summary",
+          "Fintech — RBI Payment Aggregator + Digital Lending directions submission-format with DPSS-readable executive summary",
           "GCC — parent's third-party-AppSec-standard report for TPRM tool drop-in (Archer / ServiceNow IRM / ProcessUnity)",
           "AI / LLM — OWASP Top 10 for LLM Applications (2025) findings in BFSI customer-context language",
         ],
@@ -7433,7 +7433,7 @@ export const COMBOS: CityServiceCombo[] = [
         blurb: "Udyog Vihar + Sushant Lok insurer HQs — customer-app + claims-intake + PAS-module AppSec with IRDAI 2023 closure.",
       },
       {
-        name: "Fintech (RBI PA-PG / NBFC / lending)",
+        name: "Fintech (RBI Payment Aggregator / NBFC / lending)",
         blurb: "DLF Phase 5 + Sohna fintech belt — RBI master-direction-aligned AppSec with AA / credit-bureau / KYC trust-chain depth.",
       },
       {
@@ -7453,7 +7453,7 @@ export const COMBOS: CityServiceCombo[] = [
       "OWASP ASVS L3 AppSec report with reproducible exploit code per High and Critical",
       "BFSI HQ RBI Master Direction + IRDAI 2023 + SEBI CSCRF Annexure-K triple-regulator crosswalk",
       "PAM (BeyondTrust / CyberArk / Delinea) compromise narrative where in scope",
-      "Fintech RBI PA-PG + Digital Lending Guidelines submission-format report",
+      "Fintech RBI Payment Aggregator + Digital Lending directions submission-format report",
       "GCC parent's third-party-AppSec-standard report for TPRM drop-in",
       "AI / LLM application surface OWASP Top 10 (2025) findings in BFSI customer-context language",
       "Account aggregator / DigiLocker / Aadhaar AUA-KUA integration trust-chain attestation",
@@ -7503,7 +7503,7 @@ export const COMBOS: CityServiceCombo[] = [
     body: [
       "Gurugram cloud-security demand is shaped by the same BFSI-HQ-plus-GCC density that defines the city's pentest and AppSec practices. Private-bank HQs in DLF Phase 3, insurer HQs in Udyog Vihar, fintech in DLF Phase 5 and the 600+ global-capability-centre estates each operate multi-cloud workloads at scale. The cloud-security buyer here is sophisticated — the CISO and head of cloud-architecture sit in the same procurement conversation, they run native CSPM plus a parent-mandated CSPM in parallel, and they expect cloud-security evidence in three formats simultaneously (RBI for Indian regulator, parent-cyber-policy for foreign-bank parent, customer-procurement-driven for foreign-bank customer audits). Macksofy delivers from Mumbai BKC with a Gurugram-resident lead consultant for sustained programmes.",
       "BFSI HQ cloud-security scope is the largest single sub-segment. Private banks and insurers headquartered in Gurugram are deep into multi-cloud migration — primary workloads on Azure (Microsoft Entra ID-driven hybrid identity), secondary on AWS (analytics, data-platform, AI / ML), with selective GCP (data warehouse, advanced analytics) and on-premises mainframe for core banking. Cloud-security scope covers the RBI 'Master Direction on IT Outsourcing' clause closure for cloud-hosted regulated-financial-data workloads, the IRDAI Information and Cyber Security Guidelines (April 2023) cloud-control overlay for insurer workloads, customer-managed encryption keys with documented rotation policy (RBI-grade custody expectations), India-only data-residency at the cloud-region level for sensitive workloads, and the shared-responsibility evidence the RBI Department of Banking Supervision reads at the next thematic review.",
-      "Fintech cloud-security scope follows the Mumbai and Noida fintech patterns at platform-level with the RBI PA-PG + Digital Lending Guidelines cloud-control overlay. Most Gurugram fintech runs cloud-native multi-tenant architectures on AWS hub-and-spoke topologies with secondary Azure deployments for analytics. Test surface covers cloud-native IAM, CI/CD pipeline trust, multi-tenant authz, customer-managed-key custody and the customer-data-egress controls the DPSS inspector reads. Account aggregator (NSDL / Sahamati), credit-bureau (CIBIL / Experian / Equifax) and DigiLocker integration trust chains run through cloud-resident integration tiers.",
+      "Fintech cloud-security scope follows the Mumbai and Noida fintech patterns at platform-level with the RBI Payment Aggregator + Digital Lending directions cloud-control overlay. Most Gurugram fintech runs cloud-native multi-tenant architectures on AWS hub-and-spoke topologies with secondary Azure deployments for analytics. Test surface covers cloud-native IAM, CI/CD pipeline trust, multi-tenant authz, customer-managed-key custody and the customer-data-egress controls the DPSS inspector reads. Account aggregator (NSDL / Sahamati), credit-bureau (CIBIL / Experian / Equifax) and DigiLocker integration trust chains run through cloud-resident integration tiers.",
       "GCC parent-cloud-security work is the second-largest sub-segment. 600+ Gurugram GCCs operate cloud workloads inherited from US / UK / EU parent estates. The parent-cloud overlay imposes parent-controlled IAM (typically Microsoft Entra ID federated with parent's tenant), parent-controlled encryption keys (parent-mandated KMS / Key Vault configuration), parent-mandated CSPM tooling (Wiz, Lacework, Prisma Cloud, Snyk, or parent-proprietary), and parent-customer-cyber expectations passed down through the parent's third-party-cyber function. We work to the parent's cloud-control catalogue rather than generic OWASP — the engagement closes against that catalogue and the report drops into the parent's TPRM tool.",
       "Multi-cloud cross-cutting controls are a Gurugram BFSI HQ specialty. Most Gurugram BFSI HQs run cross-cloud federation (Azure AD + AWS / GCP cross-cloud roles), cross-cloud monitoring (Splunk / Sentinel / Securonix unified across cloud platforms), and cross-cloud data flows (data egress from Azure analytics into AWS S3 for ML training, then back to Azure for production scoring). The cloud-security engagement covers cross-cloud authorisation hygiene, cross-cloud encryption key management (so a key rotation in one cloud does not break the integration in another), cross-cloud audit-log unification, and the cross-cloud data-flow mapping the RBI inspector and parent-cyber function both ask for.",
       "AI / ML cloud-security has become a 2026 BFSI HQ priority. Most Gurugram BFSI HQs deploy at least one AI / ML cloud workload — fraud-detection models on AWS SageMaker, customer-service LLMs on Azure OpenAI Service, AI underwriting on Azure ML, and (increasingly) AI claims-fraud detection for insurers. Cloud-security scope for AI / ML workloads covers model-API authentication, prompt-template security for LLM workloads, training-data residency and egress controls, GPU-instance security for self-hosted-or-fine-tuned models, and the OWASP Top 10 for LLM Applications (2025) catalogue for LLM surfaces.",
@@ -7515,7 +7515,7 @@ export const COMBOS: CityServiceCombo[] = [
       "IRDAI Information and Cyber Security Guidelines (Apr 2023) cloud-control overlay for insurers",
       "Customer-managed encryption keys with RBI-grade rotation policy + break-glass procedure",
       "India-only cloud-region data-residency for sensitive BFSI workloads",
-      "RBI PA-PG + Digital Lending Guidelines cloud-control overlay for fintech",
+      "RBI Payment Aggregator + Digital Lending directions cloud-control overlay for fintech",
       "Multi-cloud cross-cutting controls — federation, encryption key management, audit-log unification",
       "Parent-cloud-control catalogue for 600+ Gurugram GCC scope (NIST CSF + parent-specific)",
       "AI / ML cloud workload security — model-API auth, training-data residency, OWASP LLM Top 10 (2025)",
@@ -7553,7 +7553,7 @@ export const COMBOS: CityServiceCombo[] = [
         activities: [
           "Joint kickoff with CISO + head of cloud-architecture + head of risk (BFSI HQ) or CTO + head of SRE (fintech) or Indian CISO + parent's regional CISO (GCC)",
           "Cloud topology inventory — accounts, projects, subscriptions, regions, service catalogue across Azure + AWS + GCP",
-          "Triple-catalogue confirmation — RBI Master Direction on IT Outsourcing + IRDAI + parent-cloud-control + (for fintech) RBI PA-PG / Digital Lending Guidelines",
+          "Triple-catalogue confirmation — RBI Master Direction on IT Outsourcing + IRDAI + parent-cloud-control + (for fintech) RBI Payment Aggregator / Digital Lending directions",
           "Engagement letter — Haryana cyber-cell incident-coordination, parent-cyber-policy alignment, audit-committee deliverable cadence",
         ],
       },
@@ -7604,8 +7604,8 @@ export const COMBOS: CityServiceCombo[] = [
         blurb: "Udyog Vihar + Sushant Lok insurer HQs — IRDAI 2023 cloud-control overlay + DPDP §16 cross-border evidence.",
       },
       {
-        name: "Fintech (RBI PA-PG / NBFC)",
-        blurb: "DLF Phase 5 + Sohna fintech — cloud-native multi-tenant + RBI PA-PG / Digital Lending Guidelines + AA / credit-bureau integration.",
+        name: "Fintech (RBI Payment Aggregator / NBFC)",
+        blurb: "DLF Phase 5 + Sohna fintech — cloud-native multi-tenant + RBI Payment Aggregator / Digital Lending directions + AA / credit-bureau integration.",
       },
       {
         name: "Global capability centres",
@@ -7622,7 +7622,7 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     deliverables: [
       "Multi-cloud security assessment mapped to AWS + Azure + GCP reference architectures",
-      "RBI Master Direction on IT Outsourcing + IRDAI 2023 + RBI PA-PG / Digital Lending Guidelines triple-overlay evidence",
+      "RBI Master Direction on IT Outsourcing + IRDAI 2023 + RBI Payment Aggregator / Digital Lending directions triple-overlay evidence",
       "Parent-cloud-control-catalogue evidence for foreign-bank-parented BFSI HQ + GCC scope (TPRM drop-in)",
       "Cross-cloud federation, encryption key management and audit-log unification memo",
       "AI / ML cloud workload security — model-API auth, training-data residency, OWASP LLM Top 10 (2025)",
@@ -7676,7 +7676,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Central-government SOC content is the headline library. The detection-content library covers MeitY / CERT-In / NCSC office continuous-monitoring expectations for ministry citizen-portal estates — citizen-portal anomaly (Hindi + Bhashini regional-language frontend abuse, citizen-data egress, role-of-officer authorisation drift), Aadhaar AUA / KUA integration anomaly (biometric-replay, eKYC consent-flow integrity, virtual-ID handling per UIDAI Authentication Regulations 2016), DigiLocker integration anomaly (OAuth scope confusion per MeitY partner-onboarding checklist), and APIGW-of-India inter-ministry consent-and-purpose-binding layer monitoring. State-government and PSU adjacencies layer in TN-eGA, Delhi-Govt-IT, AP-state-IT and Telangana-state-IT-specific content where the engagement scope crosses state-government estates.",
       "PSU bank SOC content is the second pillar — calibrated to the heterogeneous PSU bank IT estate (Finacle + BaNCS coexisting, legacy mainframe-RACF, 4,000-15,000 branch nodes). Content covers RBI Master Direction on IT Governance (November 2023) continuous-monitoring expectations, the Department of Financial Services circular cadence, and the CAG audit overlay that drives milestone-aligned monitoring evidence packs. PSU bank SOC engagements are typically 12-24 month retainers with milestone payments tied to CAG audit cycles. Inspection-defence support is included as a base deliverable for DFS / RBI thematic-review cycles.",
       "Defence-adjacent SOC content adds Indian-soil-only delivery and Indian-passport-only senior consultant requirements. Macksofy maintains an Indian-soil-only delivery option (no foreign-soil data egress, no foreign-passport-holder access to engagement materials) for defence-adjacent ministry, public-sector-undertaking and adjacent department engagements. Attestation that satisfies the procuring department's information-security policy is signed by an authorised Macksofy signatory. Detection-content shipment uses Indian-soil tooling and the storage configuration is Indian-soil-only.",
-      "Delhi-NCR fintech SOC content is the third pillar — same library architecture as our Mumbai and Noida fintech SOC operations. RBI Master Direction + RBI PA-PG (for the Connaught Place / Karol Bagh / Saket fintech corridor's PA-PG licensees) + RBI Digital Lending Guidelines (for the corridor's lending fintech) detection content. Aadhaar AUA / KUA / DigiLocker / account aggregator / credit-bureau integration anomaly content is shipped per the Noida combo's coverage.",
+      "Delhi-NCR fintech SOC content is the third pillar — same library architecture as our Mumbai and Noida fintech SOC operations. RBI Master Direction + RBI Payment Aggregator (for the Connaught Place / Karol Bagh / Saket fintech corridor's payment-aggregator licensees) + RBI Digital Lending Guidelines (for the corridor's lending fintech) detection content. Aadhaar AUA / KUA / DigiLocker / account aggregator / credit-bureau integration anomaly content is shipped per the Noida combo's coverage.",
       "DPDP Act §16 cross-border-transfer monitoring is a base deliverable. Central-government and PSU engagements rarely have cross-border-data flows but ministry-adjacent fintech, Delhi-NCR foreign-bank GCCs (where the engagement scope is mixed) and Delhi-headquartered IT-services majors have substantial cross-border-data flows. DPDP §16 monitoring covers contractual-safeguard reference, technical-safeguard verification (encryption-in-transit + at-rest with customer-managed keys), and operational evidence (egress monitoring, consent-flow integrity, withdrawal-propagation).",
       "Tier structure is calibrated to central-government scope. Tier-1 (24×7 SIEM triage) operates from Mumbai BKC and (for Indian-soil-only delivery scopes) from a dedicated Indian-soil-only delivery floor. Tier-2 (8×5 senior analyst) operates from Mumbai BKC with a Delhi-resident embedded senior for sustained ministry / PSU bank programmes. Tier-3 (on-call DFIR specialist) mobilises from Mumbai BKC and flies BOM → DEL (2 hours) plus Aerocity → ministry / PSU bank head-office drive (30-90 minutes depending on location). Onsite SLA inside 6 hours from escalation.",
       "Procurement reality matters. Central-government SOC engagements close through GeM reverse auction or BoQ-based bidding with the empanelment certificate + GeM seller-ID + comparable-engagement-experience as the three levers that decide L1 outcome. PSU bank SOC closes through the GM-IT + CISO + board-IT-committee secretary with CAG-aligned milestone payments. Delhi-NCR fintech SOC closes through the CTO + AppSec lead + head of compliance in faster CTO-and-AppSec-lead signoff cycles. Engagement length is typically 12-36 months for central-government / PSU programs, 12 months for Delhi-NCR fintech.",
@@ -7688,7 +7688,7 @@ export const COMBOS: CityServiceCombo[] = [
       "MeitY / CERT-In / NCSC office continuous-monitoring submission-format evidence",
       "Citizen-portal anomaly with Hindi + Bhashini regional-language frontend abuse detection",
       "Indian-passport-only senior consultant deployment for defence-adjacent engagements",
-      "RBI PA-PG + Digital Lending Guidelines content for Delhi-NCR fintech corridor",
+      "RBI Payment Aggregator + Digital Lending directions content for Delhi-NCR fintech corridor",
       "DPDP §16 cross-border-transfer monitoring with DPO memo",
       "Milestone payments aligned to CAG audit cycles for PSU bank scope",
     ],
@@ -7733,7 +7733,7 @@ export const COMBOS: CityServiceCombo[] = [
         activities: [
           "MeitY / CERT-In / NCSC office content + state-government adjacency content for central-government scope",
           "RBI Master Direction + DFS circular + CAG audit overlay content for PSU bank scope",
-          "RBI PA-PG + Digital Lending Guidelines content for Delhi-NCR fintech scope",
+          "RBI Payment Aggregator + Digital Lending directions content for Delhi-NCR fintech scope",
           "Aadhaar AUA / KUA / DigiLocker / APIGW-of-India integration anomaly content shipped on Day 8-21",
         ],
       },
@@ -7784,7 +7784,7 @@ export const COMBOS: CityServiceCombo[] = [
       },
       {
         name: "Delhi-NCR fintech & lending",
-        blurb: "Connaught Place / Karol Bagh / Saket fintech corridor — RBI PA-PG + Digital Lending Guidelines monitoring.",
+        blurb: "Connaught Place / Karol Bagh / Saket fintech corridor — RBI Payment Aggregator + Digital Lending directions monitoring.",
       },
       {
         name: "State PSUs (Delhi Govt)",
@@ -7847,7 +7847,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Central-government citizen-portal AppSec is the headline lane. The scope traverses authentication and identity (often Aadhaar-enabled), authorisation matrix (citizen / officer / supervisor / departmental-admin roles), regional-language frontend testing (Hindi + Bhashini regional-language frontends carry their own abuse surface), Aadhaar AUA / KUA integration trust-chain (UIDAI Authentication Regulations 2016 evidence), DigiLocker integration (MeitY partner-onboarding checklist), and APIGW-of-India consumer-side authentication and consent-and-purpose-binding compliance. We test biometric-replay resistance, eKYC consent-flow integrity, virtual-ID handling, audit-log retention compliance, and the citizen-data-export-anomaly paths the inspector cares about.",
       "PSU bank customer-app AppSec mirrors our Chennai PSU bank AppSec practice. The scope traverses the customer-facing application surface — net-banking, mobile-banking, customer-portal, branch-portal — calibrated to PSU bank reality (heterogeneous platform mix with Finacle + BaNCS coexisting, 4,000-15,000 branch nodes, legacy mainframe-RACF on the back-end). Test surface covers transaction-graph abuse, authorisation-matrix exercise role-by-role, KYC-impersonation paths, Aadhaar-enabled digital onboarding evidence, and the GeM-procurement-format submission readiness for the bank's annual CSITE Cell evidence cycle.",
       "Ministry-adjacent SaaS and IT-services AppSec adds a third sub-playbook. Several private-sector SaaS and IT-services majors operate ministry-and-PSU-adjacent customer-facing platforms — e-governance vendors, e-procurement integrators, government-payments aggregators, citizen-services platforms operated under PPP arrangements. The AppSec scope covers the customer-facing application surface with both the ministry's expectations (CERT-In + DPDP + Aadhaar AUA / KUA) and the private-sector procurement standards (OWASP ASVS L3 + SOC 2 + ISO 27001:2022) crosswalked. Dual-format reporting from one engagement is standard.",
-      "Delhi-NCR fintech AppSec follows the Mumbai BFSI playbook adapted for Delhi-NCR buyer reality. The Connaught Place / Karol Bagh / Saket fintech corridor and Greater-Kailash / South-Extension lending fintech operate RBI master-direction-aligned applications. The scope covers RBI PA-PG (for payment-aggregator licensees), RBI Digital Lending Guidelines (for lending fintech), Aadhaar AUA / KUA / DigiLocker / account aggregator integration trust chains, KYC vendor trust chain, and the inspector-readable submission-format Delhi-NCR fintech needs at the next CSITE / DPSS thematic review.",
+      "Delhi-NCR fintech AppSec follows the Mumbai BFSI playbook adapted for Delhi-NCR buyer reality. The Connaught Place / Karol Bagh / Saket fintech corridor and Greater-Kailash / South-Extension lending fintech operate RBI master-direction-aligned applications. The scope covers RBI Payment Aggregator (for payment-aggregator licensees), RBI Digital Lending Guidelines (for lending fintech), Aadhaar AUA / KUA / DigiLocker / account aggregator integration trust chains, KYC vendor trust chain, and the inspector-readable submission-format Delhi-NCR fintech needs at the next CSITE / DPSS thematic review.",
       "Defence-adjacent AppSec scope adds Indian-soil-only delivery and Indian-passport-only senior consultant requirements (same model as our Delhi SOC defence-adjacent capability). Engagement runs from the Indian-soil-only delivery floor with attestation that satisfies the procuring department's information-security policy. No-cloud-data-transfer and India-soil-only-data-residency clauses are honoured in the engagement letter.",
       "AI / LLM application security has become standard for both ministry and fintech scope in 2026. Ministries are deploying citizen-facing LLM customer-service assistants (multi-lingual via Bhashini), AI document-processing for grievance-redressal, and AI-driven decision-support for officer roles. Fintechs are deploying customer-service LLMs, AI KYC document-processing, AI fraud-detection / underwriting. OWASP Top 10 for LLM Applications (2025) is the default catalogue. For ministry scope, the LLM application surface also faces specific Indian-context citizen-impersonation and regional-language prompt-injection abuse paths that generic LLM-AppSec vendors miss.",
       "Procurement reality matters. Central-government / ministry AppSec engagements close through GeM with the empanelment certificate + GeM seller-ID + comparable-engagement experience as the three levers. PSU bank AppSec closes through the GM-IT + CISO + board-IT-committee secretary. Delhi-NCR fintech AppSec closes through the CTO + AppSec lead in faster CTO-and-AppSec-lead signoff cycles. Engagement length is typically 4-5 weeks for ministry citizen-portal AppSec, 5-7 weeks for PSU bank customer-app AppSec, 3-4 weeks for Delhi-NCR fintech, 4-6 weeks for ministry-adjacent SaaS dual-format.",
@@ -7860,7 +7860,7 @@ export const COMBOS: CityServiceCombo[] = [
       "APIGW-of-India consumer-side authentication + consent-and-purpose-binding compliance",
       "Hindi + Bhashini regional-language frontend abuse testing",
       "PSU bank customer-app RBI Master Direction Annex-1 + DFS submission-format",
-      "RBI PA-PG + Digital Lending Guidelines clause closure for Delhi-NCR fintech corridor",
+      "RBI Payment Aggregator + Digital Lending directions clause closure for Delhi-NCR fintech corridor",
       "Indian-passport-only senior consultants for defence-adjacent ministry scope",
       "Dual-format reporting (ministry + private-sector procurement) for ministry-adjacent SaaS",
     ],
@@ -7905,7 +7905,7 @@ export const COMBOS: CityServiceCombo[] = [
         activities: [
           "Citizen-portal + regional-language frontend + Aadhaar AUA / KUA + DigiLocker + APIGW component inventory",
           "PSU bank net-banking / mobile-banking / customer-portal / branch-portal inventory",
-          "Delhi-NCR fintech RBI PA-PG / Digital Lending Guidelines licensee scope inventory",
+          "Delhi-NCR fintech RBI Payment Aggregator / Digital Lending directions licensee scope inventory",
           "AI surface inventory — ministry LLM customer-service assistant, fintech LLM customer-service assistant",
         ],
       },
@@ -7923,7 +7923,7 @@ export const COMBOS: CityServiceCombo[] = [
         activities: [
           "Ministry — MeitY / NCSC office submission-format AppSec report",
           "PSU bank — RBI Master Direction Annex-1 + DFS submission-format",
-          "Delhi-NCR fintech — RBI PA-PG + Digital Lending Guidelines submission-format",
+          "Delhi-NCR fintech — RBI Payment Aggregator + Digital Lending directions submission-format",
           "Dual-format — ministry + private-sector procurement evidence packs for ministry-adjacent SaaS",
         ],
       },
@@ -7970,7 +7970,7 @@ export const COMBOS: CityServiceCombo[] = [
       "DigiLocker — MeitY partner-onboarding checklist coverage",
       "APIGW-of-India consumer-side authentication + consent-and-purpose-binding evidence",
       "PSU bank — RBI Master Direction Annex-1 + DFS submission-format AppSec",
-      "Delhi-NCR fintech — RBI PA-PG + Digital Lending Guidelines submission-format AppSec",
+      "Delhi-NCR fintech — RBI Payment Aggregator + Digital Lending directions submission-format AppSec",
       "Indian-soil-only delivery attestation signed by Macksofy authorised signatory",
     ],
     caseStudy: {
@@ -8281,7 +8281,7 @@ export const COMBOS: CityServiceCombo[] = [
     industries: [
       { name: "Mumbai private banks", blurb: "BKC / Fort / Lower Parel HQ banks — tier-0 isolation, treasury PAM, three-shift MFA rollout, RBI-inspection evidence." },
       { name: "Stock brokers & AMCs", blurb: "BKC / Worli broker terminals + OMS service-account hygiene + SEBI CSCRF Annexure-K identity evidence." },
-      { name: "Payment aggregators", blurb: "BKC / Lower Parel PA-PG licensees — settlement-reconciliation service-account isolation + RBI PA-PG controls." },
+      { name: "Payment aggregators", blurb: "BKC / Lower Parel payment-aggregator licensees — settlement-reconciliation service-account isolation + RBI Payment Aggregator controls." },
       { name: "Life & general insurers", blurb: "IRDAI 2023 identity controls + PAS authorisation matrix + claims-team JIT/JEA." },
       { name: "Listed corporates", blurb: "Mumbai-listed manufacturing, IT-services and retail — Zero Trust roadmap for SOX-equivalent + audit-committee asks." },
       { name: "MMR mid-market", blurb: "Thane / Navi Mumbai / Andheri MIDC mid-market — phased Zero Trust over 12 months without a NOC swap." },
@@ -8371,7 +8371,7 @@ export const COMBOS: CityServiceCombo[] = [
     industries: [
       { name: "Mumbai private banks", blurb: "BKC / Fort / Lower Parel — treasury, branch and corporate-banking populations; Marathi coaching for branch network." },
       { name: "Stock brokers & AMCs", blurb: "BKC / Worli — broker terminals + back-office; NSE / BSE inspection-notice pretexts; SEBI awareness-control evidence." },
-      { name: "Payment aggregators", blurb: "BKC / Lower Parel PA-PG licensees — merchant-ops + finance populations; vendor-payment-redirect BEC families." },
+      { name: "Payment aggregators", blurb: "BKC / Lower Parel payment-aggregator licensees — merchant-ops + finance populations; vendor-payment-redirect BEC families." },
       { name: "Life & general insurers", blurb: "IRDAI 2023 awareness-control evidence; claims + underwriting populations; PAS-portal lures." },
       { name: "Listed corporates (MMR)", blurb: "Powai / Andheri MIDC / Thane manufacturing HQs — exec + finance populations; CFO-impersonation + payroll-redirect lures." },
       { name: "Fintech & SaaS", blurb: "Mumbai fintech + SaaS — engineering + customer-success populations; OAuth-app-grant lures; SOC 2 CC1.4 awareness evidence." },
@@ -8411,7 +8411,7 @@ export const COMBOS: CityServiceCombo[] = [
       "Mumbai BFSI segmentation evidence is an explicit RBI MD-ITGRC ask. The November 2023 Master Direction expects bank IT estates to demonstrate trust-zone isolation between corporate-network, core-banking, treasury, ATM-switch, payment-gateway, BCP-site, vendor-network and BYOD populations. The same evidence underpins SEBI CSCRF Annexure-K for broker / AMC subsidiaries and IRDAI 2023 for insurer subsidiaries. Macksofy's deliverable is the segmentation-evidence binder that closes all three regulator asks from a single engagement.",
       "Firewall rule-base cleanup is risk-managed, not bulk. On a Mumbai private bank engagement, we typically classify rules into dead (zero hits in 90 days), shadowed (a more-specific rule matches first), overly-permissive (ANY service or ANY destination on a sensitive zone), and unjustified (no business owner). Each rule gets a rollback window and an explicit business-owner sign-off before removal. The bank's network engineering team executes the changes during scheduled maintenance windows with Macksofy senior on standby; a single Critical-1 rollback in the engagement's history would force re-scoping, so the workflow is conservative by design.",
       "IT-OT segmentation for MMR manufacturing is the second large engagement class. Powai, Andheri MIDC, Thane Belapur, Vasai-Virar and Navi Mumbai (Airoli, Vashi, Mahape) host pharma, auto OEMs, chemical and process manufacturing with legacy PLC estates that almost universally share a flat network with engineering laptops. Macksofy's IEC 62443-3-2 zones-and-conduits redesign is calibrated to the Indian operational reality — vendor-mandated flat networks, the engineering-laptop hygiene gap, the BCP-secondary-site connectivity that often bypasses the segmentation gateway, and the maintenance-vendor remote-access path that USFDA / DCGI / EMA inspections specifically test.",
-      "CDE scoping for Mumbai payment aggregators follows PCI-DSS v4.0 §1.x with the BKC / Lower Parel PA-PG operational reality layered in. The typical scoping engagement finds the CDE reachable from the sandbox environment via a leftover IPsec tunnel, the merchant-onboarding portal sitting in the wrong zone, and the settlement-reconciliation database reachable from the corporate-network because of a shared SQL listener. We redraw the CDE boundary, document the cardholder-data flow end-to-end, and produce the QSA-ready evidence pack that the next assessment cycle expects.",
+      "CDE scoping for Mumbai payment aggregators follows PCI-DSS v4.0 §1.x with the BKC / Lower Parel RBI PA operational reality layered in. The typical scoping engagement finds the CDE reachable from the sandbox environment via a leftover IPsec tunnel, the merchant-onboarding portal sitting in the wrong zone, and the settlement-reconciliation database reachable from the corporate-network because of a shared SQL listener. We redraw the CDE boundary, document the cardholder-data flow end-to-end, and produce the QSA-ready evidence pack that the next assessment cycle expects.",
       "SASE / ZTNA vendor selection is part of the engagement on roadmap-scale projects. Macksofy is vendor-neutral — we do not resell Zscaler, Netskope, Cisco, Palo Alto Prisma or Cloudflare. The short-list is driven by the bank's existing investment profile, the connectivity vendor's edge-presence in Mumbai / Pune / Bengaluru, the regulatory posture on cloud-mediated traffic, and the rollout cadence the CAB calendar can absorb. We've shipped this short-list to four Mumbai BFSI clients in the last eighteen months and the engagement scales from architecture-only to full rollout supervision.",
       "Microsegmentation pilots — VMware NSX, Illumio, Akamai Guardicore or native cloud security groups — typically run on a 250-host scope before expanding. The pilot validates the agent footprint, the policy-modelling effort, the integration with the existing SIEM (Splunk, Sentinel, Wazuh) and the change-failure rate. A Mumbai listed bank's microsegmentation rollout that survives the CAB calendar is a 12-month programme; we plan it as such, not as a six-week sprint.",
       "Deliverables include the regulator-mapped segmentation-evidence binder, the current-state and target-state network architecture diagrams, the phased rollout plan with CAB-aware change windows, the change-management playbook with rollback-tested templates, and an optional 90-day quarterly drift audit. The senior consultant on the engagement is physically reachable across the MMR including Thane and Navi Mumbai inside four hours including a monsoon-traffic buffer.",
@@ -8463,7 +8463,7 @@ export const COMBOS: CityServiceCombo[] = [
     industries: [
       { name: "Mumbai private banks", blurb: "BKC / Fort / Lower Parel — net-banking, treasury, ATM-switch, payment-gateway zone isolation; RBI MD-ITGRC binder." },
       { name: "Stock brokers & AMCs", blurb: "BKC / Worli — OMS-to-exchange-gateway zone, broker-terminal segregation; SEBI CSCRF Annexure-K segmentation evidence." },
-      { name: "Payment aggregators", blurb: "BKC / Lower Parel PA-PG licensees — PCI-DSS CDE scoping + microsegmentation; QSA-ready evidence pack." },
+      { name: "Payment aggregators", blurb: "BKC / Lower Parel payment-aggregator licensees — PCI-DSS CDE scoping + microsegmentation; QSA-ready evidence pack." },
       { name: "Pharma & auto manufacturing", blurb: "Powai / Andheri MIDC / Thane Belapur — IT-OT zones-and-conduits per IEC 62443-3-2; USFDA / IATF 16949 operational reality." },
       { name: "Listed corporates (MMR)", blurb: "Powai / Andheri MIDC / Goregaon SEEPZ — SOX-equivalent network controls + vendor-network isolation." },
       { name: "Data-centre tenants", blurb: "Powai / Mahape / Vashi DC tenants — tenant-side network policy + shared-responsibility-line memo." },
@@ -8486,7 +8486,7 @@ export const COMBOS: CityServiceCombo[] = [
       { q: "How is this different from a network-pentest?", a: "Pentest is offensive — we attack your existing network and report findings. This service is defensive — we design segmentation, clean up the rule-base, roadmap microsegmentation. Many Mumbai banks buy both; the pentest validates the architecture work in the next cycle." },
       { q: "Do you handle our specific firewall vendor mix?", a: "Yes — Macksofy is vendor-neutral. Mumbai BFSI typically runs Palo Alto + Check Point + Fortinet + Cisco ASA / FTD in some mix. We hold delivery experience across all of these plus Juniper SRX and the native cloud security groups (AWS, Azure, GCP)." },
       { q: "What's the rollback discipline on rule-base cleanup?", a: "Every removed rule has a documented rollback window (typically 14 days) and an explicit business-owner sign-off before removal. Changes happen during scheduled maintenance windows with Macksofy senior on standby. We have shipped 12,000+ rule cleanups across Mumbai banks without a Critical-1 rollback." },
-      { q: "Can you scope our PCI-DSS CDE?", a: "Yes — for Mumbai payment aggregators with PA-PG licensees the CDE-scoping engagement walks the cardholder-data flow end-to-end, finds the leaks (sandbox-to-CDE tunnels, merchant-onboarding-portal misplacement, settlement-reconciliation reachability), and produces the QSA-ready evidence pack." },
+      { q: "Can you scope our PCI-DSS CDE?", a: "Yes — for Mumbai payment aggregators with payment-aggregator licensees the CDE-scoping engagement walks the cardholder-data flow end-to-end, finds the leaks (sandbox-to-CDE tunnels, merchant-onboarding-portal misplacement, settlement-reconciliation reachability), and produces the QSA-ready evidence pack." },
       { q: "Do you stay through the rollout, or hand off after design?", a: "Optional. We can hand-over to your network engineering team, or stay as architecture advisor during the 12-month phased rollout. We do not resell firewall, SASE or microsegmentation licences — neutrality matters when we're also recommending the vendor." },
     ],
   },
@@ -8505,7 +8505,7 @@ export const COMBOS: CityServiceCombo[] = [
     body: [
       "Mumbai's money moves over APIs now, not screens. The net-banking front-end is a thin client over a REST/GraphQL back-end; UPI, IMPS and NEFT are NPCI API rails; lending runs on partner and co-lending APIs; and the Account Aggregator ecosystem has turned consent and financial-information flows into a fabric of FIU/FIP/AA endpoints. Macksofy's API security practice tests that fabric the way an attacker with a valid token and a Burp licence actually attacks it — from our BKC office, with senior consultants who have shipped API assessments into RBI- and SEBI-regulated environments and do not subcontract.",
       "The dominant failure class in BFSI APIs is authorization, not authentication. We anchor every Mumbai engagement on the OWASP API Security Top 10 (2023), and the findings that move audit committees are almost always BOLA (API1 — object-level authorization, where customer A reads customer B's statement by incrementing an account reference) and BFLA (API5 — function-level authorization, where a retail token reaches an admin or maker-checker endpoint). We test these manually with two authenticated personas per role, because scanners cannot reason about which object belongs to whom. Broken object-property-level authorization (API3) — mass assignment of a 'kyc_verified' or 'limit' field, or excessive data exposure leaking PAN and Aadhaar fragments — is the next richest seam.",
-      "For payment aggregators and PA-PG licensees the scope follows the cardholder-data and settlement flow: payout, refund, settlement-reconciliation and merchant-onboarding APIs, with explicit tests for unrestricted access to sensitive business flows (API6 — refund-abuse, settlement-race and cashback-farming logic) and unrestricted resource consumption (API4 — the rate-limit and velocity-control bypass that turns an OTP or balance-enquiry endpoint into a money or enumeration oracle). For brokers and AMCs we test the algo and market-data APIs, the OMS-to-exchange gateway, and the order-throttle bypass that SEBI's technical-glitch framework cares about.",
+      "For payment aggregators and payment-aggregator licensees the scope follows the cardholder-data and settlement flow: payout, refund, settlement-reconciliation and merchant-onboarding APIs, with explicit tests for unrestricted access to sensitive business flows (API6 — refund-abuse, settlement-race and cashback-farming logic) and unrestricted resource consumption (API4 — the rate-limit and velocity-control bypass that turns an OTP or balance-enquiry endpoint into a money or enumeration oracle). For brokers and AMCs we test the algo and market-data APIs, the OMS-to-exchange gateway, and the order-throttle bypass that SEBI's technical-glitch framework cares about.",
       "Account Aggregator is now a first-class Mumbai scope. We test the FIU consent-artifact handling, the FIP data-delivery endpoints and the AA routing layer for consent-scope violation, replay of signed consent artifacts, and over-fetch beyond the consented FI types and date range — the exact abuse paths that turn a compliant AA integration into a data-leak. SSRF (API7) gets focused attention wherever an API fetches a remote resource — webhook registration, document-pull from a partner URL, or an image-proxy — because in a cloud-hosted bank that is the path from API to metadata service to credentials.",
       "The deliverable is regulator-grade, not a scanner export. Every High and Critical carries a manually-validated proof-of-exploit, a CVSS v3.1 score, a Macksofy business-impact score tied to transaction value-at-risk, and a remediation that an engineering lead can action without translation — the specific authorization check, the schema allow-list, the rate-limit policy. The executive summary maps findings to the RBI Master Direction on IT Governance, Risk, Controls and Assurance Practices and, for brokers, SEBI CSCRF — so the same binder closes the API slice of the annual VAPT obligation. Improper inventory management (API9 — the forgotten /v1 endpoint still live after /v2 shipped) is reported as a programme finding, because shadow and zombie APIs are where Mumbai breaches actually start.",
       "Re-testing is in the SoW, not a change-order: every Critical and High is re-validated post-fix inside a 30-day window at no extra cost, and for tier-1 clients we pair each exploitable finding with a detection rule the SOC can deploy the same week. Procurement closes through the CTO and CRO with the audit-committee secretary copied; we attach the Macksofy ISMS pack and the empanelled-auditor letter to every Mumbai proposal so infosec and legal don't hold the PO. Onsite kickoff and exit are same-day across BKC and Lower Parel and inside four hours across the wider MMR.",
@@ -8579,7 +8579,7 @@ export const COMBOS: CityServiceCombo[] = [
     ],
     industries: [
       { name: "Private & co-operative banks", blurb: "Net-banking, mobile and partner-API BOLA/BFLA testing with RBI MD-ITGRC closure for the annual VAPT binder." },
-      { name: "Payment aggregators (PA-PG)", blurb: "Payout, refund, settlement-reconciliation and merchant-onboarding API abuse with RBI PA submission-format evidence." },
+      { name: "Payment aggregators (PA)", blurb: "Payout, refund, settlement-reconciliation and merchant-onboarding API abuse with RBI PA submission-format evidence." },
       { name: "Lending & co-lending / NBFC", blurb: "Loan-origination, BRE and co-lending partner APIs; Account Aggregator FIU consent-flow and over-fetch testing." },
       { name: "Stock brokers & AMCs", blurb: "Algo, market-data and OMS-to-exchange APIs; order-throttle bypass aligned to SEBI CSCRF and the technical-glitch framework." },
       { name: "Fintech & neobanks", blurb: "BaaS, card-issuing and open-banking APIs — multi-tenant isolation, webhook SSRF and rate-limit abuse." },
@@ -8925,7 +8925,7 @@ export const COMBOS: CityServiceCombo[] = [
       { name: "Private & co-operative banks", blurb: "Ransomware, AD-forest and net-banking-fraud forensics with RBI incident-note and six-hour CERT-In reporting." },
       { name: "NBFCs & housing finance", blurb: "Loan-app and collections breach response; Scale-Based-Regulation incident evidence and DPDP notification." },
       { name: "Stock brokers & AMCs", blurb: "Trading-platform and OMS incident forensics; SEBI supervisory incident note and technical-glitch reporting." },
-      { name: "Payment aggregators (PA-PG)", blurb: "Payout/settlement fraud and account-takeover forensics with RBI PA incident-reporting evidence." },
+      { name: "Payment aggregators (PA)", blurb: "Payout/settlement fraud and account-takeover forensics with RBI PA incident-reporting evidence." },
       { name: "Insurers (Mumbai-HQ)", blurb: "Claims-fraud, PAS and PII-exposure incident response; IRDAI and DPDP breach-notification support." },
       { name: "Listed enterprises (MMR)", blurb: "BEC, ransomware and data-theft response for Powai/Andheri corporate HQs with board-pack reporting." },
     ],
@@ -9269,7 +9269,7 @@ export const COMBOS: CityServiceCombo[] = [
       { name: "Fintech & neobanks (Series A+)", blurb: "From-scratch security program, partner-bank due-diligence answers and the story for the next funding round." },
       { name: "NBFCs & housing finance", blurb: "Program maturation against RBI Scale-Based Regulation and MD-ITGRC with board-level governance." },
       { name: "Stock brokers & AMCs", blurb: "SEBI CSCRF readiness, System Audit Report support and the cyber-resilience program the framework expects." },
-      { name: "Payment aggregators (PA-PG)", blurb: "RBI PA/PG security-leadership, PCI-DSS program ownership and partner-security management." },
+      { name: "Payment aggregators (PA)", blurb: "RBI PA/PG security-leadership, PCI-DSS program ownership and partner-security management." },
       { name: "Insurers & insurtech", blurb: "IRDAI cyber-program leadership, claims-and-PII risk governance and DPDP readiness." },
       { name: "BFSI-adjacent SaaS", blurb: "Vendors selling into Mumbai banks — SOC 2 / ISO 27001 leadership and the bank-vendor-security questionnaire engine." },
     ],

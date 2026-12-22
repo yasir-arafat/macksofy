@@ -3330,7 +3330,7 @@ export const SERVICES: Service[] = [
     ],
     industriesServed: [
       "BFSI (RBI / SEBI / IRDAI authentication evidence)",
-      "Fintech, payment aggregators (RBI PA-PG)",
+      "Fintech, payment aggregators (RBI Master Directions)",
       "SaaS / product (SOC 2 CC6 controls)",
       "Healthcare (ADHICS / HIPAA access control)",
       "Manufacturing / OT (IEC 62443 SR 1.1–1.13 identification & authentication)",
@@ -3656,7 +3656,7 @@ export const SERVICES: Service[] = [
     ],
     industriesServed: [
       "BFSI (RBI / SEBI / IRDAI awareness controls)",
-      "Fintech & payment aggregators (RBI PA-PG)",
+      "Fintech & payment aggregators (RBI Master Directions)",
       "SaaS / product (SOC 2 CC1.4 + ISO A.6.3)",
       "Manufacturing (ransomware initial-access reduction)",
       "Healthcare (ADHICS / HIPAA workforce-training requirement)",

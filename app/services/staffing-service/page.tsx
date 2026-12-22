@@ -24,6 +24,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   serviceSchema,
+  serviceWebPageSchema,
   methodologyItemListSchema,
 } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -112,6 +113,7 @@ export default function StaffingPage() {
       <JsonLd
         data={[
           serviceSchema(service),
+          serviceWebPageSchema(service),
           breadcrumbSchema([
             { name: "Services", url: "/services" },
             { name: service.title, url: `/services/${service.slug}` },

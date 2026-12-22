@@ -650,7 +650,7 @@ export const CITIES: City[] = [
     ],
     regulators: [
       "MeitY · CERT-In",
-      "RBI (NBFC, payment-aggregator and PA-PG licensees)",
+      "RBI (NBFC, payment-aggregator and payment-aggregator licensees)",
       "SEBI (Noida-headquartered AMCs and brokers)",
       "UIDAI (Aadhaar AUA/KUA in Noida BPOs)",
       "DPDP Board",
@@ -682,9 +682,9 @@ export const CITIES: City[] = [
     caseStudy: {
       industry: "Noida-headquartered Payment Aggregator (RBI licensee)",
       scope:
-        "RBI PA-PG audit + CERT-In VAPT (50 internet-facing apps) + DPDP RoPA + PCI-DSS SAQ-D readiness",
+        "RBI Payment Aggregator audit + CERT-In VAPT (50 internet-facing apps) + DPDP RoPA + PCI-DSS SAQ-D readiness",
       outcome:
-        "RBI PA-PG submission accepted first read; 14 highs + 26 mediums closed in 6 weeks; DPDP RoPA covering 11 systems; PCI v4.0 SAQ-D readiness pack delivered.",
+        "RBI Payment Aggregator submission accepted first read; 14 highs + 26 mediums closed in 6 weeks; DPDP RoPA covering 11 systems; PCI v4.0 SAQ-D readiness pack delivered.",
     },
     stats: [
       { value: "40+", label: "Noida engagements" },
@@ -709,13 +709,13 @@ export const CITIES: City[] = [
       },
     ],
     seoDescription:
-      "CERT-In empanelled cybersecurity in Noida and Greater Noida — VAPT, ISO 27001, SOC 2, RBI PA-PG, DPDP and PCI-DSS audits for fintechs and IT services.",
+      "CERT-In empanelled cybersecurity in Noida and Greater Noida — VAPT, ISO 27001, SOC 2, RBI Payment Aggregator, DPDP and PCI-DSS audits for fintechs and IT services.",
     extraKeywords: [
       "cybersecurity Noida",
       "VAPT Noida Sector 62",
       "CERT-In auditor Noida",
       "ISO 27001 consultant Noida",
-      "RBI PA-PG audit Noida",
+      "RBI Payment Aggregator audit Noida",
       "Greater Noida penetration testing",
       "Yotta tenant security audit",
       "cybersecurity Sector 18 Noida",

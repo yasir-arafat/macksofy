@@ -66,24 +66,85 @@ function postWordCount(blocks: BlogBlock[]): number {
  * fits most cybersecurity-blog readers. Server-side, no allocation
  * per-render at scale — runs once per post during SSG.
  */
-function pickRelatedServices(tags: string[], keywords: string[]) {
-  const haystack = [...tags, ...keywords].map((s) => s.toLowerCase());
+/**
+ * Explicit topic/synonym matcher mapping each of the 24 services to the
+ * technical terms that actually appear in blog titles, slugs, categories,
+ * tags, and keywords.
+ *
+ * The previous matcher compared only `shortTitle` substrings and silently
+ * fell back to `vapt` / `penetration-testing` / `managed-soc` on most posts,
+ * starving the other 21 service pages of internal links and reader referrals.
+ */
+const SERVICE_KEYWORDS: Record<string, string[]> = {
+  "ai-pentesting": ["ai security", "ai-security", "llm", "rag", "prompt injection", "agentic", "mcp", "multimodal", "hallucination", "ai fairness", "ai model", "ai assistant", "ai chatbot", "ai infrastructure", "osai", "ai-300", "cert-in ai"],
+  "api-security": ["api", "rest", "graphql", "grpc", "bola", "jwt", "oauth", "burp suite", "output validation"],
+  "web-application-security": ["web app", "web application", "owasp", "burp", "oswe", "oswa", "wasa", "abdm", "xss", "sqli", "web security"],
+  "mobile-application-security": ["mobile", "android", "ios", "masvs", "apk", "ipa"],
+  "cloud-security": ["cloud", "aws", "azure", "gcp", "kubernetes", "k8s", "cspm", "cnapp", "cwpp", "ciem", "multi-cloud", "misconfiguration"],
+  "source-code-review": ["source code", "code review", "sast", "sca", "secure coding", "oswe", "supply chain"],
+  "red-teaming": ["red team", "red-team", "adversary", "crto", "crtp", "crte", "osep", "c2", "edr bypass", "assumed breach", "active directory"],
+  "purple-teaming": ["purple team", "detection engineering", "att&ck", "mitre", "blue team", "regression test", "release gate"],
+  "network-pentesting": ["network", "internal network", "active directory", "windows ad", "lateral movement", "nmap", "segmentation", "infrastructure"],
+  "wireless-pentesting": ["wifi", "wi-fi", "wireless", "wpa", "802.1x", "rogue ap", "oswp"],
+  "iot-ot-security": ["ot/ics", "ot ", "ics", "scada", "iec 62443", "cea", "power sector", "manufacturing", "critical infrastructure", "purdue"],
+  "digital-forensics-incident-response": ["dfir", "incident response", "forensic", "ransomware", "breach", "evidence preservation", "ir playbook", "ecih", "gcih", "chfi", "compromise"],
+  "malware-analysis": ["malware", "reverse engineering", "yara", "sandbox", "triage", "ransomware", "ioc", "artifact"],
+  "threat-intelligence": ["threat intel", "threat-intel", "ctia", "misp", "opencti", "attack surface", "ioc", "exploitation"],
+  "managed-soc": ["managed soc", "soc ", "siem", "osda", "wazuh", "splunk", "sentinel", "monitoring", "detection"],
+  "managed-security-services": ["mssp", "mdr", "managed security", "24x7", "outsourced", "retainer", "managed detection"],
+  "identity-security-zero-trust": ["zero trust", "zero-trust", "iam", "pam", "identity", "mfa", "tenant isolation", "privacy boundaries", "authorization", "rbac"],
+  "network-security-architecture": ["segmentation", "architecture", "firewall", "ztna", "sase", "trust zone", "exposure review", "data residency"],
+  "phishing-simulation": ["phishing", "awareness", "social engineering", "human risk", "lure"],
+  "vciso": ["vciso", "ciso", "governance", "board", "rbi it", "dpdp", "gdpr", "iso 27001", "sebi", "compliance", "rfp", "vendor"],
+  "staffing-service": ["staff augmentation", "staffing", "hiring", "careers", "jobs", "salary", "laptop", "role design", "contractor", "augmentation"],
+  "annual-security-program": ["annual", "continuous", "roadmap", "rfp", "pricing", "cost", "programme", "program", "budget", "maturity", "release gate"],
+  "penetration-testing": ["penetration testing", "pentest", "oscp", "cpts", "ceh", "pen-200", "learn one", "offsec", "offensive security"],
+  "vapt": ["vapt", "vulnerability assessment", "cert-in", "rbi", "sebi", "wasa", "abdm", "telecom", "pdpl", "nesa", "uae"],
+};
+
+function pickRelatedServices(post: {
+  slug: string;
+  title: string;
+  category: string;
+  tags: string[];
+  keywords: string[];
+}) {
+  const haystack = [
+    post.slug.replace(/-/g, " "),
+    post.title,
+    post.category,
+    ...post.tags,
+    ...post.keywords,
+  ]
+    .join(" | ")
+    .toLowerCase();
+
   const scored = SERVICES.map((s) => {
-    const needle = s.shortTitle.toLowerCase();
-    const matches = haystack.filter(
-      (h) => h.includes(needle) || needle.includes(h.split(" ")[0])
-    ).length;
-    return { service: s, matches };
+    const terms = SERVICE_KEYWORDS[s.slug] ?? [s.shortTitle.toLowerCase()];
+    let score = 0;
+    for (const term of terms) {
+      if (haystack.includes(term)) {
+        // Weight slug/title matches higher than incidental keyword hits.
+        score += post.title.toLowerCase().includes(term) || post.slug.replace(/-/g, " ").includes(term) ? 3 : 1;
+      }
+    }
+    return { service: s, score };
   })
-    .filter((r) => r.matches > 0)
-    .sort((a, b) => b.matches - a.matches)
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score || a.service.slug.localeCompare(b.service.slug))
     .slice(0, 3)
     .map((r) => r.service);
-  if (scored.length >= 2) return scored;
+
+  if (scored.length >= 3) return scored;
   const defaults = ["vapt", "penetration-testing", "managed-soc"];
-  return defaults
-    .map((slug) => SERVICES.find((s) => s.slug === slug))
-    .filter((s): s is (typeof SERVICES)[number] => Boolean(s));
+  const have = new Set(scored.map((s) => s.slug));
+  for (const slug of defaults) {
+    if (scored.length >= 3) break;
+    if (have.has(slug)) continue;
+    const found = SERVICES.find((s) => s.slug === slug);
+    if (found) scored.push(found);
+  }
+  return scored;
 }
 
 const RELATED_POSTS = buildRelatedPosts(POSTS);
@@ -129,7 +190,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const related = RELATED_POSTS.get(p.slug) ?? [];
   const url = `${SITE.url}/blog/${p.slug}`;
   const author = getAuthor(p.author);
-  const relatedServices = pickRelatedServices(p.tags, p.keywords);
+  const relatedServices = pickRelatedServices(p);
   const wordCount = postWordCount(p.blocks);
   const shortAnswer = getShortAnswer(`blog:${p.slug}`);
   const topicHub = topicHubForPost(p.slug);
@@ -193,6 +254,18 @@ export default async function BlogPostPage({ params }: PageProps) {
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             isPartOf: { "@id": `${SITE.url}#website` },
             about: p.tags.map((t) => ({ "@type": "Thing", name: t })),
+            mentions: relatedServices.map((s) => ({
+              "@type": "Service",
+              "@id": `${SITE.url}/services/${s.slug}#service`,
+              name: s.title,
+              url: `${SITE.url}/services/${s.slug}`,
+            })),
+            ...(shortAnswer && {
+              speakable: {
+                "@type": "SpeakableSpecification",
+                cssSelector: ["h1", "[data-answer-box]"],
+              },
+            }),
           },
           ...(p.faqs
             ? [faqSchema(p.faqs)]

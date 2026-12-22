@@ -129,93 +129,133 @@ export function CookieConsent() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 120, opacity: 0 }}
           transition={{ type: "spring", stiffness: 240, damping: 28 }}
-          className="fixed inset-x-2 bottom-2 sm:inset-x-6 sm:bottom-6 z-[60] mx-auto max-w-3xl"
+          className="fixed inset-x-2 bottom-2 sm:inset-x-auto sm:left-6 sm:bottom-6 z-[60] sm:w-full sm:max-w-md"
         >
-          {/* Compact on phones: the first-visit banner covered ~37% of a 390x844
-              viewport (icon + 6-line copy + wrapped buttons). It now stays under
-              ~20%, and the Customise view scrolls instead of outgrowing the screen. */}
-          <div className="relative max-h-[calc(100dvh-1rem)] overflow-x-hidden overflow-y-auto rounded-2xl glass-strong ring-1 ring-line shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+          {/* Ultra-compact bar on phones (~9-10% of 390x844) so the primary
+              hero CTA stays visible and tappable; anchored bottom-left on
+              desktop so it never overlaps the hero ops card or WhatsApp/chat. */}
+          <div className="relative max-h-[calc(100dvh-1rem)] overflow-x-hidden overflow-y-auto rounded-xl sm:rounded-2xl glass-strong ring-1 ring-line shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] backdrop-blur-xl">
             {/* Decorative glow strip */}
             <div
               aria-hidden
               className="absolute -top-20 -right-20 size-60 rounded-full bg-neon-cyan/15 blur-3xl pointer-events-none"
             />
 
-            <div className="relative p-3.5 sm:p-6">
-              <div className="flex items-start gap-3 sm:gap-4">
-                <div className="hidden sm:grid size-10 place-items-center rounded-xl bg-neon-cyan/15 ring-1 ring-neon-cyan/40 text-neon-cyan shrink-0">
-                  <Cookie className="size-5" />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <h2
-                    id="cookie-consent-title"
-                    className="sr-only sm:not-sr-only font-display text-base font-bold text-fg"
-                  >
-                    Cookies — your choice.
-                  </h2>
-                  <p
-                    id="cookie-consent-desc"
-                    className="sm:mt-1 text-[13px] sm:text-sm text-fg-muted leading-snug sm:leading-relaxed"
-                  >
-                    We use cookies to keep the site working and remember your
-                    preferences, and — only with your consent — to measure how
-                    it is used. See our{" "}
-                    <Link
-                      href="/privacy"
-                      className="text-neon-cyan font-semibold hover:underline"
-                    >
-                      privacy &amp; cookie policy
-                    </Link>
-                    .
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => save(REJECT_NON_ESSENTIAL)}
-                  aria-label="Reject non-essential cookies and close"
-                  className="grid size-8 shrink-0 place-items-center rounded-lg text-fg-faint hover:text-fg hover:bg-white/5 transition-colors"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-
+            <div className="relative px-3 py-2 sm:p-5">
               {!expanded ? (
-                <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setExpanded(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg-2/60 px-3.5 sm:px-4 h-9 text-xs font-semibold text-fg-muted hover:text-fg hover:border-line-strong transition-colors"
-                  >
-                    <Settings2 className="size-3.5" /> Customise
-                  </button>
-                  <div className="ml-auto flex items-center gap-2">
+                <div className="flex flex-col gap-2 sm:gap-3.5">
+                  <div className="flex items-start gap-2.5 sm:gap-3">
+                    <div className="hidden sm:grid size-9 place-items-center rounded-xl bg-neon-cyan/15 ring-1 ring-neon-cyan/40 text-neon-cyan shrink-0">
+                      <Cookie className="size-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h2
+                        id="cookie-consent-title"
+                        className="sr-only sm:not-sr-only font-display text-sm font-bold text-fg"
+                      >
+                        Cookies — your choice.
+                      </h2>
+                      <p
+                        id="cookie-consent-desc"
+                        className="sm:mt-0.5 text-[11px] sm:text-xs text-fg-muted leading-tight sm:leading-relaxed"
+                      >
+                        <span className="sm:hidden">
+                          Essential cookies only; analytics with consent.{" "}
+                        </span>
+                        <span className="hidden sm:inline">
+                          We use essential cookies and — only with your consent
+                          — analytics to improve this site.{" "}
+                        </span>
+                        <Link
+                          href="/privacy"
+                          className="text-neon-cyan font-semibold hover:underline"
+                        >
+                          Privacy policy
+                        </Link>
+                      </p>
+                    </div>
                     <button
                       type="button"
                       onClick={() => save(REJECT_NON_ESSENTIAL)}
-                      aria-label="Reject non-essential cookies"
-                      className={CHOICE_BUTTON}
+                      aria-label="Reject non-essential cookies and close"
+                      className="grid size-6 sm:size-7 shrink-0 place-items-center rounded-lg text-fg-faint hover:text-fg hover:bg-white/5 transition-colors"
                     >
-                      <span className="sm:hidden">Reject</span>
-                      <span className="hidden sm:inline">Reject non-essential</span>
+                      <X className="size-3.5" />
                     </button>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
-                      onClick={() => save(ACCEPT_ALL)}
-                      className={CHOICE_BUTTON}
+                      onClick={() => setExpanded(true)}
+                      aria-label="Customise cookie preferences"
+                      className="inline-flex items-center gap-1 rounded-full border border-line bg-bg-2/60 px-2.5 sm:px-3.5 h-8 sm:h-9 text-[11px] sm:text-xs font-semibold text-fg-muted hover:text-fg hover:border-line-strong transition-colors"
                     >
-                      Accept all
+                      <Settings2 className="size-3" /> Customise
                     </button>
+                    <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+                      <button
+                        type="button"
+                        onClick={() => save(REJECT_NON_ESSENTIAL)}
+                        aria-label="Reject non-essential cookies"
+                        className={`${CHOICE_BUTTON} !h-8 sm:!h-9 !px-3 sm:!px-4 !text-[11px] sm:!text-xs`}
+                      >
+                        Reject
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => save(ACCEPT_ALL)}
+                        className={`${CHOICE_BUTTON} !h-8 sm:!h-9 !px-3 sm:!px-4 !text-[11px] sm:!text-xs`}
+                      >
+                        Accept all
+                      </button>
+                    </div>
                   </div>
                 </div>
               ) : (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <>
+                  <div className="flex items-start gap-3">
+                    <div className="hidden sm:grid size-9 place-items-center rounded-xl bg-neon-cyan/15 ring-1 ring-neon-cyan/40 text-neon-cyan shrink-0">
+                      <Cookie className="size-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h2
+                        id="cookie-consent-title"
+                        className="font-display text-sm sm:text-base font-bold text-fg"
+                      >
+                        Cookie preferences
+                      </h2>
+                      <p
+                        id="cookie-consent-desc"
+                        className="mt-0.5 text-xs text-fg-muted"
+                      >
+                        Choose which optional cookies we can use. See our{" "}
+                        <Link
+                          href="/privacy"
+                          className="text-neon-cyan font-semibold hover:underline"
+                        >
+                          privacy &amp; cookie policy
+                        </Link>
+                        .
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => save(REJECT_NON_ESSENTIAL)}
+                      aria-label="Reject non-essential cookies and close"
+                      className="grid size-8 shrink-0 place-items-center rounded-lg text-fg-faint hover:text-fg hover:bg-white/5 transition-colors"
+                    >
+                      <X className="size-4" />
+                    </button>
+                  </div>
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     <Category
                       icon={ShieldCheck}
                       title="Strictly necessary"
@@ -284,6 +324,7 @@ export function CookieConsent() {
                     </button>
                   </div>
                 </motion.div>
+                </>
               )}
             </div>
           </div>

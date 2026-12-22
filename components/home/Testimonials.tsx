@@ -8,10 +8,7 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import { TESTIMONIALS } from "@/content/testimonials";
 import { ParticleBackground } from "@/components/visuals/ParticleBackground";
 
-// Real, named quotes lead the carousel, so the first slide (the only one in
-// the server HTML, and the one phone visitors see without tapping) is a
-// quote someone agreed to put their name to. The array order still drives
-// TrustStrip on service pages, which is unaffected.
+// Real, named quotes lead the carousel.
 const ORDERED = [
   ...TESTIMONIALS.filter((t) => t.name),
   ...TESTIMONIALS.filter((t) => !t.name),
@@ -19,7 +16,9 @@ const ORDERED = [
 
 export function Testimonials() {
   const [idx, setIdx] = useState(0);
+  if (ORDERED.length === 0) return null;
   const t = ORDERED[idx];
+  const hasMultiple = ORDERED.length > 1;
   const next = () => setIdx((i) => (i + 1) % ORDERED.length);
   const prev = () => setIdx((i) => (i - 1 + ORDERED.length) % ORDERED.length);
 
@@ -28,22 +27,34 @@ export function Testimonials() {
       <ParticleBackground density={60} link={false} />
       <Container className="relative">
         <SectionTitle
-          eyebrow="Testimonials"
+          eyebrow="Verified Feedback"
           eyebrowColor="purple"
           title={
-            <>
-              From CISOs, security managers,
-              <br />
-              <span className="gradient-text">and the alumni who&rsquo;ve built careers with us.</span>
-            </>
+            hasMultiple ? (
+              <>
+                From CISOs, security managers,
+                <br />
+                <span className="gradient-text">and the partners who work with us.</span>
+              </>
+            ) : (
+              <>
+                Verified feedback
+                <br />
+                <span className="gradient-text">from our sessions and partners.</span>
+              </>
+            )
           }
           align="center"
         />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-8">
-            {/* initial={false} keeps the FIRST testimonial visible in server HTML;
-                subsequent slides still animate. */}
+        <div
+          className={
+            hasMultiple
+              ? "mt-14 grid gap-10 lg:grid-cols-12 items-start"
+              : "mt-14 max-w-3xl mx-auto"
+          }
+        >
+          <div className={hasMultiple ? "lg:col-span-8" : ""}>
             <AnimatePresence mode="wait" initial={false}>
               <motion.blockquote
                 key={idx}
@@ -58,7 +69,7 @@ export function Testimonials() {
                   &ldquo;{t.quote}&rdquo;
                 </p>
                 <div className="mt-8 flex items-center gap-4">
-                  <div className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple text-bg font-display font-bold">
+                  <div className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-neon-cyan to-neon-purple text-bg font-display font-bold">
                     {(t.name ?? t.company)
                       .split(/\s+/)
                       .slice(0, 2)
@@ -73,54 +84,60 @@ export function Testimonials() {
                       {t.city && ` · ${t.city}`}
                     </div>
                   </div>
-                  <div className="ml-auto flex gap-0.5">
-                    {Array.from({ length: t.rating ?? 0 }).map((_, i) => (
-                      <Star key={i} className="size-4 fill-neon-cyan text-neon-cyan" />
-                    ))}
-                  </div>
+                  {t.rating ? (
+                    <div className="ml-auto flex gap-0.5">
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <Star key={i} className="size-4 fill-neon-cyan text-neon-cyan" />
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </motion.blockquote>
             </AnimatePresence>
 
-            <div className="mt-6 flex items-center gap-3">
-              <button
-                onClick={prev}
-                aria-label="Previous testimonial"
-                className="grid size-10 place-items-center rounded-full glass ring-1 ring-transparent transition-[color,box-shadow] hover:ring-neon-cyan/40 hover:text-neon-cyan"
-              >
-                <ChevronLeft className="size-4" />
-              </button>
-              <button
-                onClick={next}
-                aria-label="Next testimonial"
-                className="grid size-10 place-items-center rounded-full glass ring-1 ring-transparent transition-[color,box-shadow] hover:ring-neon-cyan/40 hover:text-neon-cyan"
-              >
-                <ChevronRight className="size-4" />
-              </button>
-              <span className="text-sm text-fg-faint font-mono">
-                {String(idx + 1).padStart(2, "0")} / {String(ORDERED.length).padStart(2, "0")}
-              </span>
-            </div>
+            {hasMultiple && (
+              <div className="mt-6 flex items-center gap-3">
+                <button
+                  onClick={prev}
+                  aria-label="Previous testimonial"
+                  className="grid size-10 place-items-center rounded-full glass ring-1 ring-transparent transition-[color,box-shadow] hover:ring-neon-cyan/40 hover:text-neon-cyan"
+                >
+                  <ChevronLeft className="size-4" />
+                </button>
+                <button
+                  onClick={next}
+                  aria-label="Next testimonial"
+                  className="grid size-10 place-items-center rounded-full glass ring-1 ring-transparent transition-[color,box-shadow] hover:ring-neon-cyan/40 hover:text-neon-cyan"
+                >
+                  <ChevronRight className="size-4" />
+                </button>
+                <span className="text-sm text-fg-faint font-mono">
+                  {String(idx + 1).padStart(2, "0")} / {String(ORDERED.length).padStart(2, "0")}
+                </span>
+              </div>
+            )}
           </div>
 
-          <div className="lg:col-span-4 space-y-3">
-            {ORDERED.map((tt, i) => (
-              <button
-                key={i}
-                onClick={() => setIdx(i)}
-                className={`block w-full text-left rounded-xl p-4 transition-all ${
-                  i === idx
-                    ? "glass-strong border-neon-cyan/40 glow-cyan"
-                    : "glass ring-1 ring-transparent transition-shadow hover:ring-line-strong"
-                }`}
-              >
-                <div className="text-sm font-semibold text-fg">{tt.name ?? tt.role}</div>
-                <div className="text-xs text-fg-muted line-clamp-1">
-                  {tt.company}
-                </div>
-              </button>
-            ))}
-          </div>
+          {hasMultiple && (
+            <div className="lg:col-span-4 space-y-3">
+              {ORDERED.map((tt, i) => (
+                <button
+                  key={i}
+                  onClick={() => setIdx(i)}
+                  className={`block w-full text-left rounded-xl p-4 transition-all ${
+                    i === idx
+                      ? "glass-strong border-neon-cyan/40 glow-cyan"
+                      : "glass ring-1 ring-transparent transition-shadow hover:ring-line-strong"
+                  }`}
+                >
+                  <div className="text-sm font-semibold text-fg">{tt.name ?? tt.role}</div>
+                  <div className="text-xs text-fg-muted line-clamp-1">
+                    {tt.company}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </Container>
     </section>

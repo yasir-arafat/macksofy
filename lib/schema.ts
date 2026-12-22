@@ -462,7 +462,14 @@ export function courseSchema(course: Course) {
   };
 }
 
+const SERVICE_STARTING_OFFERS: Record<string, { price: number; unit?: string }> = {
+  vapt: { price: 40000 },
+  "red-teaming": { price: 200000 },
+  vciso: { price: 400000, unit: "month" },
+};
+
 export function serviceSchema(service: Service) {
+  const offer = SERVICE_STARTING_OFFERS[service.slug];
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -473,6 +480,55 @@ export function serviceSchema(service: Service) {
     serviceType: service.category,
     areaServed: AREA_SERVED,
     url: `${BASE}/services/${service.slug}`,
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${BASE}/contact`,
+      servicePhone: {
+        "@type": "ContactPoint",
+        telephone: SITE.phone,
+        contactType: "sales",
+        areaServed: ["IN", "AE"],
+      },
+    },
+    ...(offer && {
+      offers: {
+        "@type": "Offer",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: offer.price,
+          priceCurrency: "INR",
+          ...(offer.unit && { unitText: offer.unit }),
+        },
+        url: `${BASE}/services/${service.slug}`,
+        availability: "https://schema.org/InStock",
+      },
+    }),
+    ...(service.updated && { dateModified: service.updated }),
+  };
+}
+
+/**
+ * Companion WebPage node for /services/* pages with SpeakableSpecification
+ * targeting the visible H1 and AnswerBox passage (`[data-answer-box]`), plus
+ * `mainEntity` referencing the Service @id and `dateModified` when available.
+ */
+export function serviceWebPageSchema(service: Service) {
+  const url = `${BASE}/services/${service.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: service.seoTitle,
+    description: service.seoDescription,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${BASE}#website` },
+    mainEntity: { "@id": `${url}#service` },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "[data-answer-box]"],
+    },
+    ...(service.updated && { dateModified: service.updated }),
   };
 }
 

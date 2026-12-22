@@ -38,28 +38,36 @@ const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
-  // Anthropic — Claude training + Claude web fetch
+  // Anthropic — Claude training + search + web fetch
   "ClaudeBot",
+  "Claude-SearchBot",
   "Claude-Web",
   "anthropic-ai",
-  // Google — Gemini training (separate from Googlebot which is search)
+  // Google — Gemini training + Search
+  "Googlebot",
   "Google-Extended",
-  // Apple — Apple Intelligence training
+  // Apple — Applebot + Apple Intelligence training
+  "Applebot",
   "Applebot-Extended",
   // Perplexity — search-time + training
   "PerplexityBot",
   "Perplexity-User",
   // Microsoft / Bing Copilot uses Bingbot (already implicit) but listed for clarity
   "Bingbot",
+  // xAI / Grok & DeepSeek
+  "Grok",
+  "xAI-Bot",
+  "DeepSeekBot",
   // ByteDance — TikTok / Doubao
   "Bytespider",
   // Common Crawl — used by many open LLMs as a training source
   "CCBot",
   // Amazon — Alexa, Amazon Q
   "Amazonbot",
-  // Meta — Llama training
+  // Meta — Llama training + user-initiated fetch
   "FacebookBot",
   "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
   // DuckDuckGo — DuckAssist
   "DuckAssistBot",
   // Cohere — Command models

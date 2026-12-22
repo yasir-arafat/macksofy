@@ -7,52 +7,65 @@ import { POSTS } from "@/content/blog";
 import { INDUSTRIES } from "@/content/industries";
 import { CASE_STUDIES } from "@/content/caseStudies";
 import { RESOURCES } from "@/content/resources";
+import { getShortAnswer } from "@/content/shortAnswers";
 
 export const dynamic = "force-static";
 
 /**
- * /llms-full.txt — Supplemental content summaries.
+ * /llms-full.txt — Rich plain-text reference summary for AI assistants,
+ * answer engines, and LLM retrieval systems.
  *
- * llms.txt lists URLs. This file provides summaries and selected facts from
- * those pages; the HTML pages remain the source for complete content.
- *
- * Convention: Markdown, plain text, no JS, no client-side rendering.
- * Headers + bullet points + short prose paragraphs. Length is fine —
- * AI parsers are designed to handle 100KB+ context.
+ * Includes confirmed multi-office NAP details, starting pricing facts,
+ * direct-answer summaries (`shortAnswers`), key FAQs per service, case study
+ * outcomes, free resources, audits, industries, locations, courses, and all
+ * published blog guides.
  */
 export async function GET() {
   const lines: string[] = [];
   const push = (s = "") => lines.push(s);
 
-  push(`# ${SITE.name} — Supplemental Reference Summary`);
+  push(`# ${SITE.name} — Complete AI Reference Summary`);
   push();
   push(`> ${SITE.description}`);
   push();
-  push(`Source: ${SITE.url}/llms-full.txt — supplemental summaries.`);
-  push(`Index: ${SITE.url}/llms.txt — flat URL outline.`);
+  push(`Source: ${SITE.url}/llms-full.txt`);
+  push(`Index: ${SITE.url}/llms.txt`);
   push();
 
-  // ── About / positioning ──────────────────────────────────────────
-  push("## About Macksofy");
+  // ── About / positioning / confirmed offices ──────────────────────
+  push("## About Macksofy Technologies");
   push();
+  push(`- **Legal Name**: ${SITE.legalName}`);
   push(`- **Founded**: ${SITE.founded}`);
-  push(`- **Headquarters**: ${SITE.hq.street}, ${SITE.hq.locality}, ${SITE.hq.city} ${SITE.hq.postalCode}, ${SITE.hq.country}`);
-  push(`- **Markets**: India (national delivery) + UAE / GCC`);
-  push(`- **Empanelment**: Indian Computer Emergency Response Team (CERT-In) — MeitY, Government of India`);
-  push(`- **Phone**: ${SITE.phoneDisplay}`);
+  push(`- **Empanelment**: Empanelled by CERT-In for providing Information Security Auditing Services (MeitY, Government of India)`);
+  push(`- **HQ (Mumbai)**: ${SITE.hq.street}, ${SITE.hq.locality}, ${SITE.hq.city} ${SITE.hq.postalCode}, ${SITE.hq.country} · ${SITE.phoneDisplay}`);
+  push(`- **Office (Hyderabad)**: ${SITE.hyderabad.street}, ${SITE.hyderabad.locality}, ${SITE.hyderabad.city} ${SITE.hyderabad.postalCode}, ${SITE.hyderabad.country} · ${SITE.hyderabad.phoneDisplay}`);
+  push(`- **Office (Dubai)**: ${SITE.uae.street}, ${SITE.uae.locality}, ${SITE.uae.city}, ${SITE.uae.country} · ${SITE.uae.phoneDisplay}`);
+  push(`- **Markets**: India (pan-India delivery) + UAE / GCC`);
   push(`- **Email**: ${SITE.email}`);
+  push(`- **Pricing facts (India)**: Web application VAPT starts at ₹40,000 (typical market range ₹60,000–₹1,50,000); Red Teaming starts at ₹2,00,000; free retest included within 30 days. UAE/GCC engagements are quoted on scope.`);
+  push(`- **Client base**: 100+ clients across BFSI, fintech, SaaS, healthcare, manufacturing, energy, and government/PSU.`);
   push();
-  push("Macksofy is a cybersecurity consulting firm with three integrated practices: offensive security (penetration testing, red teaming), defensive security (managed SOC, DFIR, identity), and compliance audits (CERT-In, RBI, SEBI, ISO 27001, SOC 2, PCI-DSS, NESA, DESC, ADHICS, DPDP). The training division runs EC-Council ATC, Offensive Security exam-prep bootcamps and CompTIA certification training.");
+  push("Macksofy is a cybersecurity consulting firm with three integrated practices: offensive security (penetration testing, VAPT, API/mobile/cloud/AI security, red teaming), defensive security (managed SOC, DFIR, malware analysis, threat intelligence, identity/Zero Trust), and compliance audits (CERT-In, RBI, SEBI, IRDAI, NCIIPC, ISO 27001, SOC 2, PCI-DSS, NESA, DESC, ADHICS, DPDP). The training practice delivers EC-Council ATC, Offensive Security exam-prep bootcamps, CompTIA tracks, and customized corporate cybersecurity training.");
   push();
 
-  // ── Services ─────────────────────────────────────────────────────
+  // ── Services (with short answers + top FAQs) ─────────────────────
   push("## Cybersecurity Services");
   push();
   for (const s of SERVICES) {
     push(`### ${s.title}`);
     push(`URL: ${SITE.url}/services/${s.slug}`);
-    push(`Category: ${s.category}`);
+    push(`Category: ${s.category}${s.updated ? ` · Updated: ${s.updated}` : ""}`);
     push();
+    const sa = getShortAnswer(`service:${s.slug}`);
+    if (sa) {
+      push(`**${sa.q}** ${sa.a}`);
+      push();
+      if (sa.detail) {
+        push(sa.detail);
+        push();
+      }
+    }
     push(s.hero.description);
     push();
     if (s.businessImpact?.length) {
@@ -68,6 +81,15 @@ export async function GET() {
       push("**Tools:** " + s.toolStack.slice(0, 8).join(", "));
       push();
     }
+    if (s.faqs?.length) {
+      push("**Key Q&A:**");
+      for (const faq of s.faqs.slice(0, 3)) {
+        const cleanA = faq.a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+        push(`- Q: ${faq.q}`);
+        push(`  A: ${cleanA}`);
+      }
+      push();
+    }
   }
 
   // ── Audits ───────────────────────────────────────────────────────
@@ -76,8 +98,13 @@ export async function GET() {
   for (const a of AUDITS) {
     push(`### ${a.title}`);
     push(`URL: ${SITE.url}/audit/${a.slug}`);
-    push(`Category: ${a.category}`);
+    push(`Category: ${a.category}${a.updated ? ` · Updated: ${a.updated}` : ""}`);
     push();
+    const sa = getShortAnswer(`audit:${a.slug}`);
+    if (sa) {
+      push(`**${sa.q}** ${sa.a}`);
+      push();
+    }
     push(a.hero.description);
     push();
     if (a.whyItMatters) {
@@ -102,7 +129,7 @@ export async function GET() {
     push(`### ${c.title}`);
     push(`URL: ${SITE.url}/training/${c.slug}`);
     push(`Code: ${c.code} · Level: ${c.level} · Vendor: ${c.vendor}`);
-    if (c.priceINR) push(`Price (INR): ${c.priceINR.toLocaleString("en-IN")}`);
+    if (c.priceINR) push(`Price (INR): ₹${c.priceINR.toLocaleString("en-IN")}`);
     push();
     push(c.hero.description);
     push();
@@ -172,22 +199,25 @@ export async function GET() {
     push();
   }
 
-  // ── Recent blog posts ────────────────────────────────────────────
-  push("## Recent Articles");
+  // ── All blog posts ───────────────────────────────────────────────
+  push("## All Published Guides & Articles");
   push();
-  const recentPosts = [...POSTS]
-    .sort(
-      (a, b) =>
-        new Date(b.updated ?? b.date).getTime() -
-        new Date(a.updated ?? a.date).getTime(),
-    )
-    .slice(0, 40);
-  for (const p of recentPosts) {
+  const allPosts = [...POSTS].sort(
+    (a, b) =>
+      new Date(b.updated ?? b.date).getTime() -
+      new Date(a.updated ?? a.date).getTime(),
+  );
+  for (const p of allPosts) {
     push(`### ${p.title}`);
     push(`URL: ${SITE.url}/blog/${p.slug}`);
     push(`Published: ${p.date}${p.updated ? " · Updated: " + p.updated : ""} · Category: ${p.category}`);
+    const sa = getShortAnswer(`blog:${p.slug}`);
     push();
-    push(p.description);
+    if (sa) {
+      push(`**Short answer:** ${sa.a}`);
+    } else {
+      push(p.description);
+    }
     push();
   }
 
@@ -198,8 +228,12 @@ export async function GET() {
   push(`- LLMs index: ${SITE.url}/llms.txt`);
   push(`- LLMs full (this file): ${SITE.url}/llms-full.txt`);
   push(`- RSS: ${SITE.url}/feed.xml`);
+  push(`- Security disclosure: ${SITE.url}/.well-known/security.txt`);
   push(`- Contact: ${SITE.url}/contact`);
   push(`- About: ${SITE.url}/about`);
+  push(`- Glossary: ${SITE.url}/glossary`);
+  push(`- Sample Pentest Report: ${SITE.url}/sample-reports/pentest`);
+  push(`- Sample CERT-In Audit Report: ${SITE.url}/sample-reports/cert-in-audit`);
   push(`- Press & Media: ${SITE.url}/press`);
   push();
   push("---");

@@ -593,7 +593,7 @@ export const INDUSTRIES: Industry[] = [
       },
       {
         q: "Are you familiar with the CEA Cyber Security in Power Sector Guidelines?",
-        a: "Yes. The CEA's 2021 guidelines are a mandatory framework for power generation, transmission, distribution and load-despatch — an ISMS, periodic audits, a designated CISO, IT/OT network segregation and incident reporting. We gap-assess your estate against them, prioritise the IT/OT-segregation finding (the most common gap), and map the same control set to NCIIPC and ISO 27001 so you maintain one programme, not three.",
+        a: "Yes. The Central Electricity Authority notified the CEA (Cyber Security in Power Sector) Regulations, 2026 on 31 July 2026 — binding from 1 April 2027 and replacing the 2021 guidelines for generation, captive plants and storage (50 MW+), transmission, distribution, load-despatch, power exchanges and vendors. They require OT isolation, a full-time CISO, yearly audits and 6-hour incident reporting. We gap-assess your estate against them, prioritise IT/OT segregation, and map the same control set to NCIIPC and ISO 27001 so you maintain one programme, not three.",
       },
       {
         q: "What is NCIIPC and does it apply to us?",

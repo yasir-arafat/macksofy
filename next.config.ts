@@ -84,6 +84,7 @@ const nextConfig: NextConfig = {
       "https://connect.facebook.net",
       "https://www.googleadservices.com",
       "https://googleads.g.doubleclick.net",
+      "https://pagead2.googlesyndication.com",
     ];
     const analyticsConnectSrc = [
       "https://www.googletagmanager.com",
@@ -95,6 +96,7 @@ const nextConfig: NextConfig = {
       "https://www.googleadservices.com",
       "https://googleads.g.doubleclick.net",
       "https://*.g.doubleclick.net",
+      "https://pagead2.googlesyndication.com",
     ];
     const csp = [
       "default-src 'self'",

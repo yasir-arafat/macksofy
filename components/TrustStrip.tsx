@@ -98,54 +98,66 @@ export function TrustStrip({ count = 3, eyebrow }: Props) {
           })}
         </div>
 
-        {/* Testimonials */}
-        <div className="grid gap-4 lg:grid-cols-3">
-          {picks.map((t, i) => (
-            <Reveal as="figure" y={16} delay={0.05 + i * 0.08} duration={0.45} margin="-10%"
-              key={`${t.role}-${t.company}-${i}`}
-              className="rounded-2xl glass p-6 relative overflow-hidden flex flex-col"
-            >
-              <div
-                aria-hidden
-                className="absolute -top-8 -right-8 size-32 rounded-full bg-neon-cyan/5 blur-2xl pointer-events-none"
-              />
-              <div className="relative">
-                <Quote className="size-5 text-neon-cyan/70" />
-                <div className="mt-3 flex gap-0.5">
-                  {Array.from({ length: t.rating ?? 0 }).map((_, j) => (
-                    <Star
-                      key={j}
-                      className="size-3.5 text-amber-400"
-                      fill="currentColor"
-                    />
-                  ))}
+        {/* Testimonials — only consented quotes from content/testimonials.ts */}
+        {picks.length > 0 && (
+          <div
+            className={
+              picks.length === 1
+                ? "max-w-3xl mx-auto"
+                : picks.length === 2
+                ? "grid gap-4 lg:grid-cols-2"
+                : "grid gap-4 lg:grid-cols-3"
+            }
+          >
+            {picks.map((t, i) => (
+              <Reveal as="figure" y={16} delay={0.05 + i * 0.08} duration={0.45} margin="-10%"
+                key={`${t.role}-${t.company}-${i}`}
+                className="rounded-2xl glass p-6 relative overflow-hidden flex flex-col"
+              >
+                <div
+                  aria-hidden
+                  className="absolute -top-8 -right-8 size-32 rounded-full bg-neon-cyan/5 blur-2xl pointer-events-none"
+                />
+                <div className="relative">
+                  <Quote className="size-5 text-neon-cyan/70" />
+                  {t.rating ? (
+                    <div className="mt-3 flex gap-0.5">
+                      {Array.from({ length: t.rating }).map((_, j) => (
+                        <Star
+                          key={j}
+                          className="size-3.5 text-amber-400"
+                          fill="currentColor"
+                        />
+                      ))}
+                    </div>
+                  ) : null}
+                  <blockquote className="mt-4 text-sm text-fg leading-relaxed italic font-display flex-1">
+                    &ldquo;{t.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-5 pt-4 border-t border-line/60 flex items-center gap-3">
+                    <div className="grid size-9 place-items-center rounded-full bg-bg-2 ring-1 ring-line text-neon-cyan font-display font-bold text-sm">
+                      {(t.name ?? t.company)
+                        .split(/\s+/)
+                        .slice(0, 2)
+                        .map((w) => w[0])
+                        .join("")
+                        .toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-display text-xs font-bold text-fg truncate">
+                        {t.name ?? t.role}
+                      </div>
+                      <div className="font-mono text-[10px] text-fg-faint truncate">
+                        {t.name ? `${t.role}, ${t.company}` : t.company}
+                        {t.city ? ` · ${t.city}` : ""}
+                      </div>
+                    </div>
+                  </figcaption>
                 </div>
-                <blockquote className="mt-4 text-sm text-fg leading-relaxed italic font-display flex-1">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-5 pt-4 border-t border-line/60 flex items-center gap-3">
-                  <div className="grid size-9 place-items-center rounded-full bg-bg-2 ring-1 ring-line text-neon-cyan font-display font-bold text-sm">
-                    {(t.name ?? t.company)
-                      .split(/\s+/)
-                      .slice(0, 2)
-                      .map((w) => w[0])
-                      .join("")
-                      .toUpperCase()}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-display text-xs font-bold text-fg truncate">
-                      {t.name ?? t.role}
-                    </div>
-                    <div className="font-mono text-[10px] text-fg-faint truncate">
-                      {t.name ? `${t.role}, ${t.company}` : t.company}
-                      {t.city ? ` · ${t.city}` : ""}
-                    </div>
-                  </div>
-                </figcaption>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
 
         <div className="mt-8 text-center">
           <Link
