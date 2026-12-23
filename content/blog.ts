@@ -373,6 +373,7 @@ export const POSTS: BlogPost[] = [
         text: "VAPT pricing in India does not vary significantly by city — most engagements are delivered remotely with an on-site kickoff and exit briefing. Whether you are in [Mumbai](/locations/mumbai), [Bengaluru](/locations/bengaluru), [Delhi NCR](/locations/delhi), [Hyderabad](/locations/hyderabad) or [Pune](/locations/pune), the pricing ranges above apply. On-site testing (for network VAPT or air-gapped environments) may carry travel costs for engagements outside Mumbai.",
       },
       { type: "para", text: "If your compliance mandate also requires continuous monitoring, compare the [managed SOC pricing and tier breakdown](/blog/managed-soc-pricing-india-2026) — many organisations bundle annual VAPT with a managed SOC engagement for a combined price. For cloud-hosted estates, the assessment includes a [cloud security posture review](/services/cloud-security) mapped to CIS benchmarks." },
+      { type: "para", text: "For city-specific scope expectations, see [VAPT in Bengaluru](/locations/bengaluru/vapt) (SaaS, SOC 2 and GraphQL), [VAPT in Noida](/locations/noida/vapt) (payment aggregators and RBI compliance), [VAPT in Pune](/locations/pune/vapt) (auto OEM, TISAX and plant OT), and [VAPT in Dubai](/locations/dubai/vapt) (DFSA, DESC ISR and UAE PDPL). Before comparing quotes, review the [sample CERT-In audit report](/sample-reports/cert-in-audit) to see what a finished deliverable contains." },
       {
         type: "cta",
         title: "Get a scoped VAPT quote",
@@ -524,7 +525,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         type: "para",
-        text: "For a broader vendor comparison methodology, see our [top VAPT companies in India](/blog/top-vapt-companies-india-2026) buyer guide and the [cybersecurity company buyer checklist](/blog/cyber-security-companies-in-mumbai-india-2026).",
+        text: "For a broader vendor comparison methodology, see our [top VAPT companies in India](/blog/top-vapt-companies-india-2026) buyer guide and the [cybersecurity company buyer checklist](/blog/cyber-security-companies-in-mumbai-india-2026). Attach the [sample CERT-In audit report](/sample-reports/cert-in-audit) as a deliverable benchmark inside your RFP, and check regional scope examples for [Noida](/locations/noida/vapt) and [Bengaluru](/locations/bengaluru/vapt) when drafting compliance clauses.",
       },
       {
         type: "cta",
@@ -8732,7 +8733,7 @@ def fetch_logs(service: str) -> str:
       ] },
       { type: "heading", level: 2, id: "how-macksofy-helps", text: "How Macksofy helps" },
       { type: "para", text: "Our DFIR practice delivers ransomware IR retainers, ransomware-readiness assessments, and post-incident reviews for Indian banks, NBFCs and insurers. CERT-In empanelled; RBI CSF and IRDAI Information & Cyber Security alignment as standard output. See [digital forensics and incident response](/services/digital-forensics-incident-response) for the retainer scope, [ransomware incident response runbook](/resources/ransomware-ir-runbook-india) for the operational runbook we publish openly, and [phishing simulation](/services/phishing-simulation) for the prevention-pillar service." },
-      { type: "para", text: "Choosing that responder is its own decision, and it is much easier made calmly: [how to choose a DFIR provider in India](/blog/dfir-services-how-to-choose-india-2026) sets out the due-diligence checklist, the retainer-versus-ad-hoc trade-off, and the evidence-handling questions most buyers never think to ask." },
+      { type: "para", text: "Choosing that responder is its own decision, and it is much easier made calmly: [how to choose a DFIR provider in India](/blog/dfir-services-how-to-choose-india-2026) sets out the due-diligence checklist, the retainer-versus-ad-hoc trade-off, and the evidence-handling questions most buyers never think to ask. Where ransomware risk extends beyond corporate IT into plants or utilities, pair this with our [OT / ICS security playbook for India](/blog/ot-ics-security-playbook-india-2026)." },
     ],
     faqs: [
       { q: "Does RBI mandate specific ransomware controls?", a: "Yes. The RBI Cyber Security Framework for scheduled commercial banks and the equivalent for NBFCs/UCBs require documented IR plans, segregated backups, network segmentation, EDR, SOC monitoring, IR drills, and reporting workflows. Ransomware-specific controls are inspected against these control families. The IT Governance Framework adds board-level oversight expectations." },
@@ -9119,7 +9120,7 @@ def fetch_logs(service: str) -> str:
         "Confusing DIFC and ADGM: they are different regimes with different regulators — a group operating in both needs both mapped, not one assumed to cover the other.",
       ] },
       { type: "heading", level: 2, id: "how-macksofy-helps", text: "How Macksofy helps" },
-      { type: "para", text: "Macksofy runs UAE compliance as one programme across all four layers. We map your footprint to the stack, gap-assess against [NESA / UAE IA Standards](/audit/nesa-uae-ias) and [Federal PDPL](/audit/uae-pdpl), handle the emirate and free-zone regimes — including [ADHICS](/audit/adhics) for Abu Dhabi healthcare — and prove the technical safeguards with [VAPT](/services/vapt), [cloud security](/services/cloud-security) for residency and landing-zone assurance, and a [managed SOC](/services/managed-soc) for continuous monitoring. We deliver across the UAE from our Mumbai BKC base, on the ground in [Dubai](/locations/dubai) and [Abu Dhabi](/locations/abu-dhabi) for kickoff, key reviews and exit briefings, with [ISO 27001](/audit/iso-27001) run jointly so one management system satisfies both the international and the UAE-format assurance need." },
+      { type: "para", text: "Macksofy runs UAE compliance as one programme across all four layers. We map your footprint to the stack, gap-assess against [NESA / UAE IA Standards](/audit/nesa-uae-ias) and [Federal PDPL](/audit/uae-pdpl), handle the emirate and free-zone regimes — including [ADHICS](/audit/adhics) for Abu Dhabi healthcare — and prove the technical safeguards with [VAPT](/services/vapt) (including dedicated [Dubai VAPT scoping](/locations/dubai/vapt) for DFSA and DESC ISR entities), [cloud security](/services/cloud-security) for residency and landing-zone assurance, and a [managed SOC](/services/managed-soc) for continuous monitoring. We deliver across the UAE from our Mumbai BKC base, on the ground in [Dubai](/locations/dubai) and [Abu Dhabi](/locations/abu-dhabi) for kickoff, key reviews and exit briefings, with [ISO 27001](/audit/iso-27001) run jointly so one management system satisfies both the international and the UAE-format assurance need." },
     ],
     faqs: [
       { q: "What is the difference between PDPL and NESA in the UAE?", a: "They govern different things. The Federal PDPL 2021 is the personal-data-protection law — lawful processing, data-subject rights, breach handling and cross-border transfer, overseen by the UAE Data Office. NESA / UAE Information Assurance Standards (under the TDRA) govern how you secure information systems — a control catalogue and management-system expectation, mandatory for government and critical-sector entities and widely adopted beyond. Most enterprises need both: PDPL for the data, NESA for the systems that hold it." },
@@ -10455,6 +10456,10 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
         ],
       },
       {
+        type: "para",
+        text: "If you are shortlisting locally, see our scope guides for [Bengaluru](/locations/bengaluru/vapt), [Noida](/locations/noida/vapt), [Pune](/locations/pune/vapt) and [Dubai](/locations/dubai/vapt) — or, for industrial plants and utilities, the [OT / ICS security playbook for India](/blog/ot-ics-security-playbook-india-2026).",
+      },
+      {
         type: "cta",
         title: "Need a comparable VAPT proposal?",
         text: "Share the asset inventory, user roles, environments and compliance driver. You will receive a written scope, delivery method, evidence list and retest terms that can be compared line by line with another provider.",
@@ -10646,6 +10651,10 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
           "Assuming remediation advice, retesting and closure documentation are included without written terms.",
           "Contracting the brand presented in the pitch without confirming the legal entity and team that will perform and sign the work.",
         ],
+      },
+      {
+        type: "para",
+        text: "Before issuing an RFP, inspect our [sample CERT-In audit report](/sample-reports/cert-in-audit) to benchmark how executive risk, reproducible evidence, severity rationale and closure status should appear in the final submission.",
       },
       {
         type: "cta",

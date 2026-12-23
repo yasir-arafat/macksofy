@@ -378,6 +378,41 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "Web + REST + GraphQL + iOS + Android + EKS multi-tenant + Auth0 federation; 4-week engagement against AWS Mumbai staging mirror",
       outcome: "23 Critical and High closed in 38 days; SOC 2 Type II issued in same audit cycle; one cross-tenant BOLA path on the GraphQL aggregator that would have exposed every customer's invoice data, closed pre-production rollout; enterprise sales pipeline tripled in the following two quarters.",
     },
+    sections: [
+      {
+        heading: "What a Bengaluru VAPT covers by company type",
+        paras: [
+          "A Series-A SaaS product selling to US enterprises, a Bengaluru GCC running parent-standard controls, and a Koramangala fintech under RBI supervision need different evidence from the same engineering estate. We pick the right overlay at kickoff so one test clears every buyer and regulator question.",
+        ],
+        table: {
+          caption: "Bengaluru VAPT scope and evidence crosswalk by buyer type",
+          headers: ["Company type", "Primary attack surface", "Evidence & framework output", "Typical reviewer"],
+          rows: [
+            ["B2B SaaS (US / EU buyers)", "Multi-tenant web app, REST/GraphQL APIs, SSO/SCIM, AWS or GCP IAM", "SOC 2 Type II CC6/CC7, ISO 27001, SIG Lite / CAIQ Lite pack", "External auditor & enterprise CISO"],
+            ["Bengaluru fintech / AA / PA", "Checkout, payout, KYC/onboarding APIs, mobile apps, partner webhooks", "CERT-In format report, RBI Payment Aggregator / AA crosswalk, PCI-DSS", "Compliance head & DPSS / bank partner"],
+            ["AI / GenAI product startup", "LLM APIs, RAG retrieval isolation, agent tool calls, prompt pipelines", "OWASP LLM Top 10 evidence + reproducible authz/data-leak PoCs", "CTO & enterprise AI review board"],
+            ["GCC / captive engineering centre", "Internal cloud landing zones, CI/CD, Kubernetes, Okta/Entra federation", "Parent TPRM format (Archer / ServiceNow IRM) + NIST/CIS mapping", "India security lead & global CISO"],
+            ["Healthtech & consumer platforms", "Patient/user APIs, Android/iOS apps, S3/storage policies, support portals", "OWASP MASVS, HIPAA/DPDP mapping, developer Jira remediation export", "VP Engineering & privacy counsel"],
+          ],
+        },
+        note: "Need a narrower, attacker-led test instead of full coverage? Compare [API security](/locations/bengaluru/api-security) or [attack-path penetration testing in Bengaluru](/locations/bengaluru/penetration-testing).",
+      },
+      {
+        heading: "Release-train testing vs annual audit pass",
+        paras: [
+          "Most Bengaluru engineering teams ship every week or fortnight, which makes a single annual snapshot stale before the next quarter. Choose the cadence that matches how fast your product changes and who asks for the report.",
+        ],
+        table: {
+          caption: "Testing cadences for Bengaluru product teams",
+          headers: ["Cadence", "Best fit", "What runs", "Output timing"],
+          rows: [
+            ["Annual audit pass", "ISO 27001 renewal, yearly RBI/CERT-In cycle, Series-A fundraise", "Full baseline web, API, mobile and cloud assessment + 30-day retest", "2–4 weeks end-to-end"],
+            ["Pre-launch gate", "Major v2 release, new payment rail, enterprise bank onboarding", "Targeted diff test across new endpoints, roles, IAM and migrations", "5–10 working days"],
+            ["Continuous delta retainer", "Fortnightly releases, high-velocity US enterprise sales pipeline", "Quarterly full test + monthly PR/diff delta tests directly in Jira", "Rolling monthly cycle"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Can your VAPT close both SOC 2 Type II and an enterprise customer's CAIQ in one cycle?",
@@ -2778,6 +2813,42 @@ export const COMBOS: CityServiceCombo[] = [
       outcome:
         "29 findings closed in 5 weeks · 4 critical remittance-corridor authz paths remediated before next DFSA risk-based-supervision review · DFSA evidence pack accepted first read · DIFC DP-Law DPIA covering 11 processing activities + 3 cross-border transfer mechanisms · CERT-In letter filed with India parent without rework.",
     },
+    sections: [
+      {
+        heading: "Dubai VAPT requirements by regulator and free zone",
+        paras: [
+          "Dubai entities rarely face a single regulator. A DIFC payment firm answers to the DFSA and DIFC Data Protection Commissioner, a government-adjacent vendor follows DESC ISR v2.0, and an Indian subsidiary often owes its Mumbai parent a CERT-In format letter as well. We collect evidence once and export it into each required format.",
+        ],
+        table: {
+          caption: "Dubai VAPT frameworks and deliverables by jurisdiction",
+          headers: ["Jurisdiction / regime", "Typical entities", "Key testing focus", "Deliverable format"],
+          rows: [
+            ["DIFC / DFSA (GEN 6)", "Banks, payment institutions, asset managers, Innovation Hub fintechs", "External/internal apps, settlement & FX APIs, IAM, mobile banking", "DFSA risk-based supervision evidence + GEN 6 clause crosswalk"],
+            ["DESC ISR v2.0", "Dubai government & semi-government entities, critical suppliers", "Web/API/infra VAPT, cloud controls, segmentation, incident readiness", "DESC ISR v2 audit pack (via registered-auditor route)"],
+            ["UAE IAS / NESA (Tier 3)", "Federal-linked operators, telecoms, utilities, transport", "Perimeter, internal AD, OT boundary (where applicable), cloud posture", "NESA / UAE IAS control-profile closure matrix"],
+            ["UAE Federal PDPL (Art. 22)", "Mainland LLMs, hospitality, retail, SaaS handling UAE PII", "Data-exposure paths, access control, backup/storage egress, API authz", "PDPL technical safeguards note + DPIA inputs"],
+            ["India parent (RBI / SEBI)", "Dubai branches & subsidiaries of Indian banks and IT groups", "Shared core apps, cross-border APIs, cloud landing zone, identity", "CERT-In empanelled auditor letter for India-side filing"],
+          ],
+        },
+        note: "Need continuous monitoring alongside VAPT? See [managed SOC in Dubai](/locations/dubai/managed-soc) or our [UAE PDPL and NESA compliance guide](/blog/uae-cybersecurity-compliance-pdpl-nesa-2026).",
+      },
+      {
+        heading: "Evidence residency and legal handling in Dubai",
+        paras: [
+          "Before testing starts, legal and compliance teams typically need written certainty on where findings, packet captures and credentials live during and after the engagement. These are the defaults built into our Dubai engagement letters.",
+        ],
+        table: {
+          caption: "Standard data-handling terms for Dubai VAPT engagements",
+          headers: ["Control", "Default Dubai term", "Notes"],
+          rows: [
+            ["Governing law & courts", "UAE law · DIFC Courts (or ADGM for ADGM entities)", "Written into the SOW and mutual NDA pre-kickoff"],
+            ["Working artefacts & evidence", "Encrypted onshore inside UAE jurisdiction", "No unapproved export to personal cloud or third-party tools"],
+            ["Retention window", "Aligned to DFSA (7 yr) / DESC ISR (5 yr) policy", "Client-confirmed deletion certificate issued on close-out"],
+            ["Onsite delivery option", "UAE-resident lead + Mumbai BKC → DXB (3 hr)", "Kickoff, sensitive internal testing and exit review onsite"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you understand DFSA Technology Risk GEN 5 / GEN 6 specifically?",
