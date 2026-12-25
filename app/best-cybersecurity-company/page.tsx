@@ -9,7 +9,6 @@ import {
   BadgeCheck,
   Landmark,
   Target,
-  Lock,
   Search,
   Crosshair,
   Activity,
@@ -39,23 +38,25 @@ import { buildMetadata, HQ_GEO } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 const PAGE_PATH = "/best-cybersecurity-company";
-const LAST_REVIEWED = "2026-09-30";
+const LAST_REVIEWED = "2026-12-25";
 const PAGE_DESCRIPTION =
-  "Evaluate a CERT-In empanelled cybersecurity partner for VAPT, red teaming, managed SOC and regulatory audits using documented methods and engagement evidence.";
+  "CERT-In empanelled cybersecurity testing, audit and AI-based application security partner — VAPT, LLM/RAG/agent testing, ISO 42001 and CERT-In AI audits.";
 
 export const metadata = buildMetadata({
-  title: "Why Choose Us for Cybersecurity Services",
+  title: "Cybersecurity, AI Testing & Audit Partner",
   description: PAGE_DESCRIPTION,
   path: PAGE_PATH,
   geo: HQ_GEO,
-  ogEyebrow: "EVIDENCE-LED SECURITY",
-  ogTitle: "Why Choose Our Cybersecurity Team",
+  ogEyebrow: "AI TESTING & SECURITY AUDITS",
+  ogTitle: "Cybersecurity Testing, Audits & AI Security",
   ogKind: "macksofy",
   keywords: [
     "why choose a cybersecurity partner",
+    "best AI security testing company India",
+    "AI based application testing company",
+    "AI security audit firm India",
     "CERT-In empanelled security partner",
     "cybersecurity consulting partner India",
-    "security assessment team Mumbai",
     "enterprise VAPT partner India",
     "regulatory cybersecurity audit partner",
   ],
@@ -104,9 +105,21 @@ const PILLARS = [
 // ── Capabilities ─────────────────────────────────────────────────────────
 const CAPABILITIES = [
   {
+    icon: Search,
+    title: "AI Testing & AI App Pentesting",
+    body: "Hands-on security testing for chatbots, multi-tenant RAG, autonomous agents, MCP tools, multimodal inputs and model APIs.",
+    href: "/services/ai-pentesting",
+  },
+  {
+    icon: FileCheck2,
+    title: "AI Audits & ISO/IEC 42001",
+    body: "AI governance readiness and technical audit evidence aligned to CERT-In AI Guidelines, NIST AI RMF, ISO/IEC 42001 and DPDP.",
+    href: "/audit/iso-42001",
+  },
+  {
     icon: Crosshair,
     title: "VAPT & Penetration Testing",
-    body: "Network, web, mobile, API and cloud testing mapped to OWASP, PTES and NIST.",
+    body: "Network, web, mobile, API and cloud testing mapped to OWASP, PTES and NIST — manual validation with 30-day free retest.",
     href: "/services/vapt",
   },
   {
@@ -127,17 +140,33 @@ const CAPABILITIES = [
     body: "CERT-In, RBI CSF, SEBI CSCRF, IRDAI, ISO 27001, PCI DSS, DPDP Act and SOC 2.",
     href: "/audit/cert-in-empanelled-audit",
   },
+] as const;
+
+const AI_COMPARISON_ROWS = [
   {
-    icon: Search,
-    title: "DFIR & Threat Intel",
-    body: "Incident response, digital forensics, malware analysis and threat intelligence.",
-    href: "/services/digital-forensics-incident-response",
+    area: "Application scope",
+    conventional: "Automated web/network scan plus spot checks on classic OWASP flaws",
+    macksofy: "Manual VAPT plus full AI system testing across prompts, RAG, tools, APIs, memory and multimodal uploads",
   },
   {
-    icon: Lock,
-    title: "Cloud & App Security",
-    body: "Cloud security reviews, IAM hardening and secure-SDLC for AWS, Azure and GCP.",
-    href: "/services/cloud-security",
+    area: "RAG & multi-tenant privacy",
+    conventional: "Not tested; treats vector stores like generic backend databases",
+    macksofy: "Cross-tenant retrieval tests, indirect prompt injection via poisoned docs, and citation/grounding checks",
+  },
+  {
+    area: "Agents & MCP tool execution",
+    conventional: "No coverage for autonomous tool calls or delegated permissions",
+    macksofy: "Confused-deputy tests, function-call schema fuzzing, MCP server authz review and server-side output validation",
+  },
+  {
+    area: "AI governance & audit mapping",
+    conventional: "Generic checklist or policy template disconnected from technical testing",
+    macksofy: "Findings mapped to CERT-In AI Security Auditing Guidelines, OWASP LLM Top 10, NIST AI RMF, ISO/IEC 42001 and DPDP",
+  },
+  {
+    area: "Release assurance",
+    conventional: "One-off PDF report delivered annually with no regression check",
+    macksofy: "Reproducible PoCs, 30-day free retest and repeatable AI security regression checks built for release gates",
   },
 ] as const;
 
@@ -155,6 +184,10 @@ const FRAMEWORKS = [
   "UIDAI",
   "NPCI",
   "ISO 27001",
+  "ISO/IEC 42001",
+  "CERT-In AI Guidelines",
+  "OWASP LLM Top 10",
+  "NIST AI RMF",
   "PCI DSS",
   "DPDP Act",
   "SOC 2",
@@ -175,8 +208,12 @@ const FAQS = [
     a: `Macksofy is headquartered at ${SITE.hq.street}, ${SITE.hq.locality}, ${SITE.hq.city} ${SITE.hq.postalCode}, with service delivery across all major Indian metros — ${SERVED_METROS_LIST.join(", ")} — and the UAE/GCC region.`,
   },
   {
+    q: "What makes Macksofy's AI-based testing and AI audits different from standard VAPT?",
+    a: "Standard scanners stop at classic web and network flaws. Our AI testing practice examines the full system around a model — prompt injection, multi-tenant RAG isolation, agent and MCP tool authorization, multimodal file/image/audio inputs, API abuse/cost exhaustion, grounding, and downstream output validation — and maps technical evidence to CERT-In AI Security Auditing Guidelines, OWASP LLM Top 10, NIST AI RMF, ISO/IEC 42001 and DPDP.",
+  },
+  {
     q: "What cybersecurity services does Macksofy provide?",
-    a: "The services covered here include VAPT and penetration testing for network, web, mobile, API and cloud assets; red teaming; managed SOC and detection engineering; DFIR and threat intelligence; cloud and application security; and regulatory or standards-aligned security audits.",
+    a: "Services include AI / LLM application security testing and AI audits (ISO/IEC 42001), VAPT and penetration testing for network, web, mobile, API and cloud assets, red teaming, managed SOC and detection engineering, DFIR and threat intelligence, and regulatory or standards-aligned security audits.",
   },
   {
     q: "Which industries does Macksofy work with?",
@@ -239,19 +276,20 @@ export default function BestCybersecurityCompanyPage() {
                 <span className="gradient-text">cybersecurity team</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg text-fg-muted text-pretty">
-                Evaluate a <strong className="text-fg">CERT-In empanelled</strong> security
-                partner using evidence you can inspect: official status, defined methodology,
-                clear deliverables, relevant service depth and documented engagement outcomes.
+                <strong className="text-fg">Empanelled by CERT-In</strong> for information
+                security auditing — combining classic VAPT, red teaming and compliance audits
+                with dedicated <strong className="text-fg">AI-based application testing and AI audits</strong>{" "}
+                for chatbots, RAG, agents, MCP servers and model APIs.
               </p>
               <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-fg-faint">
-                <time dateTime={LAST_REVIEWED}>Last reviewed 30 September 2026</time>
+                <time dateTime={LAST_REVIEWED}>Last reviewed 25 December 2026</time>
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <LinkButton href="/contact" size="lg" withArrow>
-                  Talk to a security expert
+                <LinkButton href="/services/ai-pentesting" size="lg" withArrow>
+                  Explore AI testing
                 </LinkButton>
-                <LinkButton href="/audit/cert-in-empanelled-audit" variant="secondary" size="lg">
-                  Review audit scope
+                <LinkButton href="/audit/iso-42001" variant="secondary" size="lg">
+                  Explore AI audits
                 </LinkButton>
               </div>
               <dl className="mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
@@ -376,6 +414,60 @@ export default function BestCybersecurityCompanyPage() {
               </p>
               <ComplianceMatrix />
             </FadeIn>
+          </div>
+        </Container>
+      </section>
+
+      <section className="relative py-20 sm:py-28 bg-bg-1 border-y border-line">
+        <Container className="relative">
+          <SectionTitle
+            eyebrow="AI testing & AI audits"
+            title={
+              <>
+                Where AI-based testing sets us{" "}
+                <span className="gradient-text">apart from standard vendors</span>
+              </>
+            }
+            description="Most security vendors run the same automated web scan they ran five years ago. Our practice pairs manual penetration testing with dedicated adversarial AI testing and audit-ready evidence for modern LLM, RAG and agentic systems."
+          />
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-bg">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <caption className="sr-only">
+                Comparison of conventional scanner-only testing versus Macksofy AI-based application testing and AI audits
+              </caption>
+              <thead className="border-b border-line bg-bg-2/70 text-xs font-mono uppercase tracking-wider text-fg-muted">
+                <tr>
+                  <th scope="col" className="px-5 py-4">Capability</th>
+                  <th scope="col" className="px-5 py-4">Conventional vendor approach</th>
+                  <th scope="col" className="px-5 py-4 text-neon-cyan">Macksofy AI testing &amp; audit</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line/70">
+                {AI_COMPARISON_ROWS.map((row) => (
+                  <tr key={row.area} className="align-top">
+                    <th scope="row" className="px-5 py-4 font-display font-bold text-fg whitespace-nowrap">
+                      {row.area}
+                    </th>
+                    <td className="px-5 py-4 text-fg-muted">{row.conventional}</td>
+                    <td className="px-5 py-4 text-fg">{row.macksofy}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <LinkButton href="/services/ai-pentesting" withArrow>
+              AI Application Security Testing
+            </LinkButton>
+            <LinkButton href="/audit/iso-42001" variant="secondary" withArrow>
+              AI Audits &amp; ISO/IEC 42001
+            </LinkButton>
+            <LinkButton href="/blog/category/ai-security" variant="secondary" withArrow>
+              Browse 12+ AI testing guides
+            </LinkButton>
+            <LinkButton href="/sample-reports/cert-in-audit" variant="secondary" withArrow>
+              Sample CERT-In audit report
+            </LinkButton>
           </div>
         </Container>
       </section>

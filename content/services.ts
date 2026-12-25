@@ -2920,7 +2920,7 @@ export const SERVICES: Service[] = [
 
   // 18 — AI Pentesting -----------------------------------------------
   {
-    updated: "2026-12-09",
+    updated: "2026-12-25",
     slug: "ai-pentesting",
     title: "AI / LLM Security Testing",
     shortTitle: "AI Pentest",
@@ -3080,9 +3080,9 @@ export const SERVICES: Service[] = [
         a: "Yes. We scope AI application assessments across India. Remote testing covers the application and its integrations; any on-site planning, access or readout is agreed during scoping rather than assumed from a city page.",
       },
     ],
-    seoTitle: "AI Application Security Testing India | LLM, RAG & Agents",
+    seoTitle: "AI Testing, LLM Pentest & AI Audits India & UAE | Macksofy",
     seoDescription:
-      "AI application security testing across India for chatbots, RAG, agents, model APIs and multimodal systems. Reproducible findings, practical fixes and retesting.",
+      "AI-based application testing & AI audits across India & UAE — chatbots, RAG, agents, MCP, model APIs, OWASP LLM Top 10, CERT-In AI guidelines & ISO 42001.",
     keywords: [
       "AI application security testing India",
       "AI penetration testing India",

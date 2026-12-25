@@ -2822,9 +2822,10 @@ export const AUDITS: Audit[] = [
         a: "ISO 42001 is the closest standard alignment. We map every 42001 control to the relevant EU AI Act article and DPDP automated-decision provisions.",
       },
     ],
-    seoTitle: "ISO 42001 AI Management Certification | Macksofy",
+    updated: "2026-12-25",
+    seoTitle: "AI Security Audit & ISO/IEC 42001 India & UAE | Macksofy",
     seoDescription:
-      "ISO/IEC 42001 AI Management System implementation. EU AI Act + DPDP mapped. India + UAE. Macksofy.",
+      "AI audits & ISO/IEC 42001 readiness for India & UAE — aligned to CERT-In AI Security Auditing Guidelines, NIST AI RMF, EU AI Act & DPDP Act. Request a scope.",
     keywords: [
       "ISO 42001 India",
       "AI governance certification",

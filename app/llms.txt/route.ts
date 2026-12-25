@@ -33,6 +33,7 @@ export async function GET() {
   lines.push(`- Office (Dubai): ${SITE.uae.street}, ${SITE.uae.locality}, ${SITE.uae.city}, ${SITE.uae.country} · ${SITE.uae.phoneDisplay}`);
   lines.push(`- Contact: ${SITE.email} · ${SITE.url}/contact`);
   lines.push(`- Key pricing facts (India): Web application VAPT starts at ₹40,000 (typical market range ₹60,000–₹1.5 L); Red Teaming starts at ₹2,00,000; free retest within 30 days. UAE/GCC: request a scoped quote.`);
+  lines.push(`- Core differentiator — AI-based testing & AI audits: Dedicated adversarial security testing and audit practice for LLM chatbots, multi-tenant RAG, autonomous agents, MCP servers, multimodal inputs and model APIs — mapped to OWASP LLM Top 10, CERT-In AI Security Auditing Guidelines v1.0, NIST AI RMF, ISO/IEC 42001 and DPDP. Key hubs: ${SITE.url}/services/ai-pentesting · ${SITE.url}/audit/iso-42001 · ${SITE.url}/best-cybersecurity-company · ${SITE.url}/blog/category/ai-security`);
   lines.push(`- Full reference summary: ${SITE.url}/llms-full.txt`);
   lines.push("");
 
