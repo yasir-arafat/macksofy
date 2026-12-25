@@ -80,7 +80,9 @@ export function Testimonials() {
                   <div>
                     <div className="font-bold text-fg">{t.name ?? t.role}</div>
                     <div className="text-sm text-fg-muted">
-                      {t.name ? `${t.role}, ${t.company}` : t.company}
+                      {t.name
+                        ? [t.role, t.company].filter(Boolean).join(", ")
+                        : t.company}
                       {t.city && ` · ${t.city}`}
                     </div>
                   </div>

@@ -148,7 +148,9 @@ export function TrustStrip({ count = 3, eyebrow }: Props) {
                         {t.name ?? t.role}
                       </div>
                       <div className="font-mono text-[10px] text-fg-faint truncate">
-                        {t.name ? `${t.role}, ${t.company}` : t.company}
+                        {t.name
+                          ? [t.role, t.company].filter(Boolean).join(", ")
+                          : t.company}
                         {t.city ? ` · ${t.city}` : ""}
                       </div>
                     </div>
