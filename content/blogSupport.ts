@@ -276,7 +276,7 @@ export const SUPPORT_POSTS: BlogPost[] = [
       },
       {
         title: "Test the conventional application layer too",
-        paragraphs: ["A generated value can trigger an old-fashioned application bug in a renderer or query builder. [Web application testing](/services/web-application-security) checks those sinks, [API security testing](/services/api-security) verifies authorization, and [AI testing](/services/ai-pentesting) checks how untrusted content influences the generated value."],
+        paragraphs: ["A generated value can trigger an old-fashioned application bug in a renderer or query builder. [Web application testing](/services/web-application-security) checks those sinks, [API security testing](/services/api-security) verifies authorization, and [AI testing](/services/ai-pentesting) checks how untrusted content influences the generated value. For agent tool-server boundaries, see [MCP server security and how tool servers are exploited](/blog/mcp-server-security-how-hacked-2026)."],
       },
     ],
     action: { title: "Test generated output at the action boundary", text: "Verify that a model suggestion cannot bypass server-side validation or user authorization.", href: "/services/ai-pentesting", label: "Review AI testing" },
@@ -328,7 +328,7 @@ export const SUPPORT_POSTS: BlogPost[] = [
       },
       {
         title: "Connect evaluation to release decisions",
-        paragraphs: ["Define the minimum acceptable score for the application and require human review where an incorrect answer could cause material harm. [AI application testing](/services/ai-pentesting) can examine the security consequences of unsupported or manipulated answers; the [RAG isolation guide](/blog/rag-tenant-isolation-security-testing) covers the separate question of whether the assistant retrieved an unauthorized source."],
+        paragraphs: ["Define the minimum acceptable score for the application and require human review where an incorrect answer could cause material harm. [AI application testing](/services/ai-pentesting) can examine the security consequences of unsupported or manipulated answers; the [RAG isolation guide](/blog/rag-tenant-isolation-security-testing) covers whether the assistant retrieved an unauthorized source, and the [AI chatbot reliability, latency and fallback testing guide](/blog/ai-chatbot-reliability-latency-fallback-testing) covers degraded-mode safety."],
       },
     ],
     action: { title: "Evaluate answers against source evidence", text: "Build a versioned question set with known answers, missing answers, and citation checks.", href: "/services/ai-pentesting", label: "Review AI testing" },

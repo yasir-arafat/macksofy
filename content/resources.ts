@@ -95,6 +95,7 @@ export const RESOURCES: Resource[] = [
 
   {
     slug: "sebi-cscrf-playbook-2026",
+    updated: "2026-12-31",
     type: "Whitepaper",
     title: "SEBI CSCRF Playbook · 2026",
     subtitle:
@@ -241,6 +242,28 @@ export const RESOURCES: Resource[] = [
         type: "para",
         text: "Macksofy is a CERT-In empanelled cybersecurity auditor. Our CSCRF engagements range from full-scope tier-1 audits down to focused pentest + retest packages for self-certified entities. Reports are accepted by the major audit and Big-4 firms without rework.",
       },
+      {
+        type: "heading",
+        text: "6. SEBI CSCRF quick-reference FAQ (2026)",
+      },
+      {
+        type: "table",
+        head: ["Question", "Direct answer for SEBI-regulated entities"],
+        rows: [
+          [
+            "Who must comply with SEBI CSCRF?",
+            "All SEBI-regulated entities including MIIs, Qualified REs, Mid-size REs, Small-size REs and Self-certified REs (stockbrokers, AMCs, depositories, RTAs, KRAs).",
+          ],
+          [
+            "How is CSCRF VAPT different from ISO 27001?",
+            "ISO 27001 certifies the ISMS; SEBI CSCRF mandates hands-on VAPT across web, API, cloud and internal networks, a Cyber Capability Index (CCI) score, SOC monitoring and 6-hour CERT-In incident reporting.",
+          ],
+          [
+            "What retest evidence do auditors require?",
+            "Live retest sign-off by a CERT-In empanelled auditor confirming closure of Critical/High findings within SLA, not just an internal ticket status.",
+          ],
+        ],
+      },
     ],
     seoTitle: "SEBI CSCRF Playbook 2026 — Scope, Controls, 90-day Plan | Macksofy",
     seoDescription:
@@ -257,6 +280,7 @@ export const RESOURCES: Resource[] = [
 
   {
     slug: "ot-it-segmentation-india-manufacturers",
+    updated: "2026-12-31",
     type: "Whitepaper",
     title: "OT / IT Segmentation for Indian Manufacturers",
     subtitle:

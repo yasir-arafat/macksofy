@@ -232,6 +232,7 @@ export const CASE_STUDIES: CaseStudyHero[] = [
      ───────────────────────────────────────────────────────────── */
   {
     slug: "gcc-telecom-mobile-app-takeover",
+    updated: "2026-12-31",
     clientType: "GCC Telecom Operator",
     sector: "Telecom",
     region: "GCC",
@@ -530,6 +531,7 @@ export const CASE_STUDIES: CaseStudyHero[] = [
      ───────────────────────────────────────────────────────────── */
   {
     slug: "maharashtra-manufacturer-lockbit-dfir",
+    updated: "2026-12-31",
     clientType: "Mid-size Manufacturer (Maharashtra)",
     sector: "Manufacturing",
     region: "India",
@@ -676,6 +678,7 @@ export const CASE_STUDIES: CaseStudyHero[] = [
      ───────────────────────────────────────────────────────────── */
   {
     slug: "bangalore-saas-aws-iam-cloud-audit",
+    updated: "2026-12-31",
     clientType: "B2B SaaS Startup (Bangalore)",
     sector: "SaaS",
     region: "India",

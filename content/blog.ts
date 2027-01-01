@@ -657,7 +657,7 @@ export const POSTS: BlogPost[] = [
       },
       {
         type: "para",
-        text: "For a deeper evaluation of managed SOC vendors, see our [top managed SOC providers in India](/blog/top-managed-soc-providers-india-2026) buyer scorecard. For detection engineering and SOC operations content, browse our [managed SOC and detection guides](/blog/category/managed-soc). For how we run it, see our [managed SOC service](/services/managed-soc). Budgeting for the compliance testing that typically accompanies a SOC engagement? See the [VAPT cost and pricing guide](/blog/vapt-cost-india-2026) for scope-based ranges, and our [cloud security assessment](/services/cloud-security) for cloud-native estates.",
+        text: "For a deeper evaluation of managed SOC vendors, see our [top managed SOC providers in India](/blog/top-managed-soc-providers-india-2026) buyer scorecard. For detection engineering and SOC operations content, browse our [managed SOC and detection guides](/blog/category/managed-soc). For how we run it, see our [managed SOC service](/services/managed-soc) or regional scoping for [Hyderabad](/locations/hyderabad/managed-soc), [Noida](/locations/noida/managed-soc) and [Dubai](/locations/dubai/managed-soc). Budgeting for the compliance testing that typically accompanies a SOC engagement? See the [VAPT cost and pricing guide](/blog/vapt-cost-india-2026) for scope-based ranges, and our [cloud security assessment](/services/cloud-security) for cloud-native estates.",
       },
       {
         type: "cta",
@@ -1791,6 +1791,7 @@ export const POSTS: BlogPost[] = [
           "No remediation follow-through — a report that gathers dust changes nothing.",
         ],
       },
+      { type: "para", text: "For city-specific web application scope, see [web application security in Bengaluru](/locations/bengaluru/web-application-security), [Pune](/locations/pune/web-application-security) and [Noida](/locations/noida/web-application-security). Practitioners building manual testing workflows can pair this with our [Burp Suite guide for beginners](/blog/burp-suite-for-beginners-2026), and buyers can inspect a [sample penetration testing report](/sample-reports/pentest) before scoping." },
       { type: "cta", title: "Not sure whether you need VAPT or a full penetration test?", text: "If you need broad coverage for a compliance deadline, start with VAPT. If you need to prove how far a determined attacker could get, scope a targeted penetration test. Macksofy will help you pick the right depth for your risk and your regulator.", href: "/services/penetration-testing", cta: "Explore penetration testing" },
     ],
     faqs: [
@@ -2085,6 +2086,7 @@ export const POSTS: BlogPost[] = [
         "[Insurance](/industries/insurance) — IRDAI-aligned assurance and breach readiness.",
         "[Healthcare](/industries/healthcare) — patient-data protection and DPDP-grade safeguards.",
       ] },
+      { type: "para", text: "For advisory leadership or embedded engineers alongside your audit cycle, see our [vCISO services in Mumbai](/locations/mumbai/vciso) and [security staff augmentation role design guide](/blog/security-staff-augmentation-role-design). If you are deciding between empanelled statutory testing and management-system certification, compare [CERT-In empanelled audits vs ISO 27001](/blog/cert-in-empanelled-vs-iso-27001-2026)." },
       { type: "cta", title: "Talk to a CERT-In empanelled team in Mumbai", text: "Whether you need a one-off VAPT, a CERT-In empanelled audit or a continuous security programme, the team will scope the work against your assets, applicable requirements and evidence needs before proposing deliverables.", href: "/contact", cta: "Request a scoping call" },
     ],
     faqs: [
@@ -5273,6 +5275,7 @@ nmap --randomize-hosts -iL targets.txt`,
           "Will you walk my admins through every finding personally?",
         ],
       },
+      { type: "para", text: "Pair this Active Directory methodology with our [internal network pentest segmentation test plan](/blog/internal-network-pentest-segmentation-test-plan), [Windows AD attack cheatsheet](/blog/windows-ad-attack-cheatsheet-2026) and [Nmap enumeration cheatsheet](/blog/nmap-cheatsheet-2026)." },
       MACKSOFY_CTA("ad-pentest", "Our Active Directory engagement"),
     ],
     faqs: [
@@ -9120,7 +9123,7 @@ def fetch_logs(service: str) -> str:
         "Confusing DIFC and ADGM: they are different regimes with different regulators — a group operating in both needs both mapped, not one assumed to cover the other.",
       ] },
       { type: "heading", level: 2, id: "how-macksofy-helps", text: "How Macksofy helps" },
-      { type: "para", text: "Macksofy runs UAE compliance as one programme across all four layers. We map your footprint to the stack, gap-assess against [NESA / UAE IA Standards](/audit/nesa-uae-ias) and [Federal PDPL](/audit/uae-pdpl), handle the emirate and free-zone regimes — including [ADHICS](/audit/adhics) for Abu Dhabi healthcare — and prove the technical safeguards with [VAPT](/services/vapt) (including dedicated [Dubai VAPT scoping](/locations/dubai/vapt) for DFSA and DESC ISR entities), [cloud security](/services/cloud-security) for residency and landing-zone assurance, and a [managed SOC](/services/managed-soc) for continuous monitoring. We deliver across the UAE from our Mumbai BKC base, on the ground in [Dubai](/locations/dubai) and [Abu Dhabi](/locations/abu-dhabi) for kickoff, key reviews and exit briefings, with [ISO 27001](/audit/iso-27001) run jointly so one management system satisfies both the international and the UAE-format assurance need." },
+      { type: "para", text: "Macksofy runs UAE compliance as one programme across all four layers. We map your footprint to the stack, gap-assess against [NESA / UAE IA Standards](/audit/nesa-uae-ias) and [Federal PDPL](/audit/uae-pdpl), handle the emirate and free-zone regimes — including [ADHICS](/audit/adhics) for Abu Dhabi healthcare — and prove the technical safeguards with [VAPT](/services/vapt) (including dedicated [Dubai VAPT scoping](/locations/dubai/vapt) for DFSA and DESC ISR entities), [cloud security in the UAE](/locations/uae/cloud-security) for residency and landing-zone assurance, [Abu Dhabi DFIR retainers](/locations/abu-dhabi/digital-forensics-incident-response) for rapid containment, and a [Dubai managed SOC](/locations/dubai/managed-soc) for continuous monitoring. We deliver across the UAE from our Mumbai BKC base, on the ground in [Dubai](/locations/dubai) and [Abu Dhabi](/locations/abu-dhabi) for kickoff, key reviews and exit briefings, with [ISO 27001](/audit/iso-27001) run jointly so one management system satisfies both the international and the UAE-format assurance need." },
     ],
     faqs: [
       { q: "What is the difference between PDPL and NESA in the UAE?", a: "They govern different things. The Federal PDPL 2021 is the personal-data-protection law — lawful processing, data-subject rights, breach handling and cross-border transfer, overseen by the UAE Data Office. NESA / UAE Information Assurance Standards (under the TDRA) govern how you secure information systems — a control catalogue and management-system expectation, mandatory for government and critical-sector entities and widely adopted beyond. Most enterprises need both: PDPL for the data, NESA for the systems that hold it." },
@@ -9393,7 +9396,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
         "Pre-wire the dual SEBI + CERT-In incident-reporting runbook and dry-run it, so both clocks are met from muscle memory rather than improvisation.",
       ] },
       { type: "heading", level: 2, id: "how-macksofy-helps", text: "How Macksofy helps" },
-      { type: "para", text: "As a CERT-In empanelled auditor working across Indian capital-market and BFSI entities, Macksofy runs CSCRF readiness end to end: category confirmation and a control-by-control gap assessment, Cyber Capability Index support, exposure-tiered VAPT with documented re-tests, SOC design or managed monitoring, and the audit evidence a SEBI inspection expects. See our [SEBI CSCRF audit](/audit/sebi-cscrf) for the dedicated engagement and the [SEBI MII framework](/audit/sebi-mii) for market-infrastructure scope, [continuous VAPT](/services/vapt) for the vulnerability-management cadence, [managed SOC](/services/managed-soc) for monitoring and the CISO-as-a-service option, [ISO 27001 consulting](/audit/iso-27001) for the ISMS the framework leans on, the [CERT-In empanelled audit](/audit/cert-in-empanelled-audit) for the empanelled-audit scope, and our [BFSI practice](/industries/bfsi) for how we tailor all of this to regulated finance. CSCRF and the [RBI Cyber Security Framework](/audit/rbi-csf) map to one evidence base — we run them as a single programme rather than parallel tracks." },
+      { type: "para", text: "As a CERT-In empanelled auditor working across Indian capital-market and BFSI entities, Macksofy runs CSCRF readiness end to end: category confirmation and a control-by-control gap assessment, Cyber Capability Index support, exposure-tiered VAPT with documented re-tests, SOC design or managed monitoring, and the audit evidence a SEBI inspection expects. See our [SEBI CSCRF audit](/audit/sebi-cscrf) for the dedicated engagement, the [SEBI CSCRF 2026 implementation playbook](/resources/sebi-cscrf-playbook-2026) for step-by-step control mapping, and the [SEBI MII framework](/audit/sebi-mii) for market-infrastructure scope, [continuous VAPT](/services/vapt) for the vulnerability-management cadence, [managed SOC](/services/managed-soc) for monitoring and the CISO-as-a-service option, [ISO 27001 consulting](/audit/iso-27001) for the ISMS the framework leans on, the [CERT-In empanelled audit](/audit/cert-in-empanelled-audit) for the empanelled-audit scope, and our [BFSI practice](/industries/bfsi) for how we tailor all of this to regulated finance. CSCRF and the [RBI Cyber Security Framework](/audit/rbi-csf) map to one evidence base — we run them as a single programme rather than parallel tracks." },
     ],
     faqs: [
       { q: "What is the SEBI CSCRF?", a: "The Cybersecurity and Cyber Resilience Framework (CSCRF) is SEBI's consolidated cyber framework, issued in August 2024, that replaces the earlier segment-specific cybersecurity circulars with a single, graded framework for SEBI Regulated Entities. It moves the bar from cybersecurity to cyber resilience — mapping controls to the NIST CSF functions and requiring entities to demonstrate they can anticipate, withstand, contain, recover from and evolve past cyber incidents — with obligations scaled to how systemically important each entity is." },
@@ -9592,7 +9595,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
       ] },
       { type: "callout", tone: "warning", title: "The tool is not the programme.", text: "A CNAPP with ten thousand unactioned findings is worse than no tool — it manufactures a false sense of coverage that fails the moment an auditor asks 'what did you do about finding #4,001?'. Buy the layer you can actually operationalise, and wire it into a monitored response capability." },
       { type: "heading", level: 2, id: "how-macksofy-helps", text: "How Macksofy helps" },
-      { type: "para", text: "Macksofy runs [cloud security](/services/cloud-security) for Indian and UAE enterprises across AWS, Azure and GCP — posture and IAM blast-radius assessment, cloud penetration testing, and landing-zone design — and we are tool-agnostic by design, so the recommendation fits your estate rather than our reseller margin. We tie findings to the obligations that bind you ([RBI CSF](/audit/rbi-csf), [SEBI CSCRF](/audit/sebi-cscrf), [DPDP](/audit/dpdp-act)) and feed the live estate into a [managed SOC](/services/managed-soc) so posture becomes continuous, not a quarterly snapshot. For the full picture, read our [cloud security guide for Indian enterprises](/resources/cloud-security-india-2026), and see how cloud testing fits the broader [VAPT programme](/services/vapt)." },
+      { type: "para", text: "Macksofy runs [cloud security](/services/cloud-security) for Indian and UAE enterprises across AWS, Azure and GCP — posture and IAM blast-radius assessment, cloud penetration testing, and landing-zone design — and we are tool-agnostic by design, so the recommendation fits your estate rather than our reseller margin. We tie findings to the obligations that bind you ([RBI CSF](/audit/rbi-csf), [SEBI CSCRF](/audit/sebi-cscrf), [DPDP](/audit/dpdp-act)) and feed the live estate into a [managed SOC](/services/managed-soc) so posture becomes continuous, not a quarterly snapshot. For regional scope see [cloud security in Bengaluru](/locations/bengaluru/cloud-security), [Pune](/locations/pune/cloud-security) and the [UAE](/locations/uae/cloud-security), review our [Bangalore SaaS AWS IAM cloud audit case study](/case-studies/bangalore-saas-aws-iam-cloud-audit), read our [cloud security guide for Indian enterprises](/resources/cloud-security-india-2026), and see how cloud testing fits the broader [VAPT programme](/services/vapt)." },
     ],
     faqs: [
       { q: "What is the difference between CSPM and CNAPP?", a: "CSPM (Cloud Security Posture Management) is one capability — it continuously checks your cloud configuration against benchmarks and finds misconfigurations like public buckets, open ports and IAM drift. CNAPP (Cloud-Native Application Protection Platform) is a platform that bundles CSPM together with workload protection (CWPP) and entitlement management (CIEM), and often IaC scanning, in a single console. In short: CSPM is a job; CNAPP is a platform that does that job plus several others with shared context." },
@@ -9921,7 +9924,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
       { type: "heading", level: 2, id: "macksofy", text: "Where Macksofy fits" },
       {
         type: "para",
-        text: "Macksofy is a CERT-In empanelled auditor and runs [digital forensics and incident response](/services/digital-forensics-incident-response) for Indian and UAE organisations, mostly in BFSI. We will tell you plainly when a retainer is not the right purchase yet — if the logging is not there, the honest sequence is detection first, response capability second.",
+        text: "Macksofy is a CERT-In empanelled auditor and runs [digital forensics and incident response](/services/digital-forensics-incident-response) for Indian and UAE organisations, mostly in BFSI and manufacturing. We will tell you plainly when a retainer is not the right purchase yet — if the logging is not there, the honest sequence is detection first, response capability second. See our [malware triage and evidence preservation playbook](/blog/malware-triage-evidence-preservation-playbook) and the [Maharashtra manufacturer LockBit DFIR case study](/case-studies/maharashtra-manufacturer-lockbit-dfir) for how live containment and forensic chain-of-custody work in practice.",
       },
       {
         type: "cta",
@@ -11057,6 +11060,10 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
         ],
       },
       {
+        type: "para",
+        text: "For regional adversary emulation engagements, see our [red teaming practice in Bengaluru](/locations/bengaluru/red-teaming) and [red teaming in Dubai](/locations/dubai/red-teaming).",
+      },
+      {
         type: "cta",
         title: "Define the objective before the techniques",
         text: "Review how a goal-based red team is scoped, governed, executed and converted into a detection-improvement backlog.",
@@ -11799,7 +11806,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
       { type: "heading", level: 2, id: "macksofy", text: "Where Macksofy fits" },
       {
         type: "para",
-        text: "Macksofy delivers [secure source code review](/services/source-code-review) across Java, .NET, Node.js, Python, Go, PHP, Ruby, Swift and Kotlin as a manual-led engagement on top of an automated SAST, SCA and secrets baseline, with every finding human-confirmed, a fix in the codebase's language, an SBOM, and an SDLC handover. Reviews run against a read-only repository grant or on-site for codebases that cannot leave the premises, and the compliance evidence is written for the auditor who will read it. The wider assessment options sit in the [VAPT and penetration testing hub](/blog/category/penetration-testing-vapt).",
+        text: "Macksofy delivers [secure source code review](/services/source-code-review) across Java, .NET, Node.js, Python, Go, PHP, Ruby, Swift and Kotlin as a manual-led engagement on top of an automated SAST, SCA and secrets baseline, with every finding human-confirmed, a fix in the codebase's language, an SBOM, and an SDLC handover. Reviews run against a read-only repository grant or on-site for codebases that cannot leave the premises, and the compliance evidence is written for the auditor who will read it. For AI-enabled backends, pair code review with [LLM output validation for downstream actions](/blog/llm-output-validation-downstream-actions), and see our [GCC telecom mobile app takeover case study](/case-studies/gcc-telecom-mobile-app-takeover) for how API and client-side flaws chain. The wider assessment options sit in the [VAPT and penetration testing hub](/blog/category/penetration-testing-vapt).",
       },
       {
         type: "cta",

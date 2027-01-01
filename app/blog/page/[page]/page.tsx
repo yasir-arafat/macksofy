@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: `Cybersecurity Blog · Page ${n} — Macksofy`,
     description: `More cybersecurity guides, certification comparisons and India career insights from Macksofy. Page ${n} of ${totalPages()}.`,
     path: `/blog/page/${n}`,
+    noIndex: "follow",
   });
 }
 

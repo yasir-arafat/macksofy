@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 import { COURSES } from "@/content/courses";
 import { SERVICES } from "@/content/services";
 import { AUDITS } from "@/content/audits";
-import { POSTS, POSTS_PER_PAGE } from "@/content/blog";
+import { POSTS } from "@/content/blog";
 import { CITIES } from "@/content/cities";
 import { CASE_STUDIES } from "@/content/caseStudies";
 import { RESOURCES } from "@/content/resources";
@@ -71,12 +71,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     stat("/about", new Date("2026-11-08")),
     stat("/best-cybersecurity-company", new Date("2026-09-30")),
     stat("/blog", freshenBlog(latestPostDate)),
-    // Pagination pages are self-canonical and indexable. Their contents shift
-    // when a new post is published, so use the latest post date for lastmod.
-    ...Array.from(
-      { length: Math.max(0, Math.ceil(POSTS.length / POSTS_PER_PAGE) - 1) },
-      (_, index) => stat(`/blog/page/${index + 2}`, freshenBlog(latestPostDate)),
-    ),
     ...TOPIC_HUBS.map((hub) =>
       stat(`/blog/category/${hub.slug}`, rev(hub.updated, FALLBACK.topicHubs))
     ),
@@ -123,7 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ])
     ),
     // /training/<slug>/brochure is deliberately absent: those pages are noindex.
-    stat("/sample-reports/pentest", new Date("2026-08-07")),
+    stat("/sample-reports/pentest", new Date("2026-12-31")),
     stat("/sample-reports/cert-in-audit", new Date("2026-08-07")),
     ...AUDITS.map((a) =>
       stat(`/audit/${a.slug}`, rev(a.updated, FALLBACK.audits))

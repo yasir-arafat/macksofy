@@ -1561,6 +1561,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "bengaluru",
     serviceSlug: "cloud-security",
+    updated: "2026-12-31",
     headline: "Cloud Security Audit in Bengaluru · SaaS",
     lead: "Deep cloud-security review for AWS / GCP / Azure SaaS estates in Bengaluru — IAM, Kubernetes, service mesh and data-plane controls, mapped to SOC 2 and CIS.",
     body: [
@@ -1698,6 +1699,24 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "Multi-account AWS landing zone (12 accounts) plus EKS with Istio service mesh; multi-tenant data-plane isolation review; GitHub Actions OIDC trust review; four-week engagement",
       outcome: "23 Critical and High findings closed in 38 days; one GitHub Actions OIDC trust with a wildcard subject claim that would have allowed any forked PR to assume the production-deploy role, closed pre-disclosure; cross-tenant KMS grant abuse path on the per-tenant CMK structure remediated; SOC 2 Type II issued in same audit cycle; enterprise sales pipeline tripled in the following two quarters because the tenant-isolation matrix shipped directly into customer security reviews.",
     },
+    sections: [
+      {
+        heading: "What cloud security testing in Bengaluru covers",
+        paras: [
+          "Bengaluru SaaS, AI and fintech teams run multi-account AWS, GCP and Azure estates with Kubernetes, Terraform and GitHub Actions OIDC. Our review tests the live IAM blast radius, tenant isolation and CI/CD trust boundaries rather than handing over raw CSPM alerts.",
+        ],
+        table: {
+          caption: "Bengaluru cloud security scope by architecture layer",
+          headers: ["Cloud layer", "What Macksofy tests", "Framework & buyer output"],
+          rows: [
+            ["IAM & federation", "Cross-account AssumeRole chains, PassRole, OIDC subject wildcards, Okta/Entra SSO", "SOC 2 CC6, ISO 27017, IAM least-privilege diff"],
+            ["Kubernetes & containers", "EKS/GKE RBAC, pod security, IRSA/Workload Identity, service-mesh mTLS", "CIS Kubernetes Benchmark & exploit PoCs"],
+            ["CI/CD & IaC", "GitHub Actions / GitLab runners, Terraform state, artifact signing, secret sprawl", "SLSA / supply-chain remediation PRs"],
+            ["Data & AI workloads", "KMS per-tenant key grants, S3/GCS exposure, vector DB & GPU cluster isolation", "DPDP / RBI / enterprise TPRM evidence pack"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you go deeper than a CIS Benchmark scorecard against our AWS accounts?",
@@ -2481,6 +2500,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "bengaluru",
     serviceSlug: "web-application-security",
+    updated: "2026-12-31",
     headline:
       "Web App Security Testing in Bengaluru · SaaS",
     lead:
@@ -2630,6 +2650,23 @@ export const COMBOS: CityServiceCombo[] = [
       outcome:
         "37 findings closed in 6 weeks · 4 critical multi-tenant isolation paths remediated before the next enterprise customer's vendor review · 11 GraphQL field-level authz fixes shipped as a single PR · SOC 2 Type II issued in same audit cycle · findings dropped 54% on the following year's engagement after the developer brief.",
     },
+    sections: [
+      {
+        heading: "What web application security testing in Bengaluru covers",
+        paras: [
+          "Modern Bengaluru SaaS and fintech applications rely on React/Next.js frontends, GraphQL/REST microservices and multi-tenant RBAC. We test business logic, cross-tenant BOLA/IDOR, OAuth/SSO flows and payment/webhook integrity manually.",
+        ],
+        table: {
+          caption: "Bengaluru web application security test matrix",
+          headers: ["AppSec surface", "Manual test focus", "Compliance & engineering output"],
+          rows: [
+            ["Multi-tenant authz", "BOLA/IDOR, GraphQL field authz, RBAC privilege escalation", "OWASP ASVS L2/L3 + reproducible cURL/Burp PoCs"],
+            ["Auth & SSO", "JWT, OAuth2/OIDC, SAML, SCIM provisioning, MFA bypass", "SOC 2 CC6 & CERT-In format evidence"],
+            ["Business logic & payments", "Race conditions, refund/payout tampering, webhook replay", "Developer-ready fix guidance & 30-day retest"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you test API Security Top 10 + GraphQL or just web?",
@@ -2887,6 +2924,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "dubai",
     serviceSlug: "red-teaming",
+    updated: "2026-12-31",
     headline:
       "Red Team Operations in Dubai · BFSI & Gov",
     lead:
@@ -3036,6 +3074,23 @@ export const COMBOS: CityServiceCombo[] = [
       outcome:
         "Initial access via spear-phish against MEA-corporate-banking lead during DSF event-window; lateral via Azure AD token theft + ADCS misconfiguration; MT103 issuance privilege reached at D+12 with 14 missed alerts mapped to SIEM rule gaps; 31 detection-engineering items handed to client SOC and parent-group global SOC; DESC ISR v2 evidence pack accepted first read; TIBER artefact filed with parent-group PRA reporting cycle.",
     },
+    sections: [
+      {
+        heading: "Red teaming in Dubai for DFSA, DESC ISR and UAE banks",
+        paras: [
+          "Dubai financial institutions, DIFC entities and critical-sector operators face strict resilience expectations under DFSA, DESC ISR v2 and UAE NESA. Our red team emulates realistic regional threat actors against your live people, process and technology controls.",
+        ],
+        table: {
+          caption: "Dubai red team frameworks and regulator alignment",
+          headers: ["Regime / Standard", "Red team requirement", "Macksofy deliverable"],
+          rows: [
+            ["DESC ISR v2", "Goal-led adversary simulation & detection validation", "14-domain mapped red team & purple-team pack"],
+            ["DFSA (DIFC)", "Cyber resilience testing of critical banking/payment flows", "Authorised Officer board summary + MITRE timeline"],
+            ["UAE NESA / IAS", "Threat-led penetration & incident response validation", "TIBER-aligned attack narrative & SOC tuning backlog"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you operate under DESC ISR v2 pre-notification discipline?",
@@ -3224,6 +3279,23 @@ export const COMBOS: CityServiceCombo[] = [
       outcome:
         "63 findings closed in 7 weeks · CIIP applicability determined with UAE Cybersecurity Council and codified · 12 sovereign-cloud shared-responsibility attestation gaps closed with G42 / Core42 operator counter-signature · UAE PASS attribute-release minimised across 8 service integrations · federal-emirate crosswalk filed with the federal-audit-board reconciling Dubai + Abu Dhabi tenants · bilingual English / Arabic report signed off in same engagement.",
     },
+    sections: [
+      {
+        heading: "Cloud security in the UAE for NESA, PDPL, G42 and hyperscalers",
+        paras: [
+          "UAE enterprises and government-linked entities operate across AWS UAE (me-central-1), Azure UAE North/Central and sovereign clouds (G42 / Core42). We align cloud penetration testing and posture reviews to UAE NESA/IAS, PDPL residency and emirate-level rules.",
+        ],
+        table: {
+          caption: "UAE cloud security compliance & architecture matrix",
+          headers: ["UAE requirement", "Cloud control tested", "Audit & governance output"],
+          rows: [
+            ["UAE NESA / IAS", "IAM least privilege, encryption, logging & segmentation", "TDRA / NESA control-mapped assessment"],
+            ["UAE Federal PDPL", "Cross-border transfer guardrails, KMS & residency policies", "Data residency & sub-processor attestation"],
+            ["Dubai & Abu Dhabi overlays", "DESC ISR, DFSA, ADGM FSRA & ADHICS cloud controls", "Unified federal + emirate crosswalk"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you audit G42 / Core42 sovereign cloud, or only AWS / Azure / OCI / GCP?",
@@ -3779,6 +3851,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "bengaluru",
     serviceSlug: "red-teaming",
+    updated: "2026-12-31",
     headline: "Red Teaming in Bengaluru · SaaS, Product & GCC",
     lead: "MITRE ATT&CK-aligned red-team engagements for Bengaluru SaaS, product and GCC clients — EDR evasion, purple-team integration.",
     body: [
@@ -3916,6 +3989,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "Six-week red-team — FIN-style threat-actor emulation; objective: silent reach of the customer-data warehouse without SOC detection by D+15; AWS hub-and-spoke topology, CrowdStrike Falcon endpoint, Datadog Cloud SIEM, GitHub Actions CI/CD; blind operations SOC, white-cell of CTO + CISO + customer-security head + GC",
       outcome: "Objective met at D+11 via GitHub Actions OIDC trust misconfiguration → IAM Pass Role escalation → Athena query against the customer warehouse; 12 missed Datadog Cloud SIEM use-cases reconciled; 11 paired detection rules adopted by the customer SOC inside two weeks; one CI/CD trust path closed pre-disclosure that would have allowed any forked PR to mint production AWS credentials; report shipped as the customer-security-questionnaire annex for the next 12 months of enterprise procurement.",
     },
+    sections: [
+      {
+        heading: "How goal-based red teaming works for Bengaluru SaaS & GCCs",
+        paras: [
+          "Unlike a compliance VAPT, a Bengaluru red team tests whether your SOC and cloud detections catch an adversary targeting source code, CI/CD runners, cloud data warehouses or production customer tenants.",
+        ],
+        table: {
+          caption: "Bengaluru red team objectives and detection outcomes",
+          headers: ["Objective", "Adversary path tested", "SOC & purple-team deliverable"],
+          rows: [
+            ["Production tenant data reach", "Developer workstation / Phish → SSO → AWS IAM → warehouse", "MITRE ATT&CK timeline + SIEM rule gaps"],
+            ["CI/CD & source-code compromise", "Repo/PR OIDC abuse → build runner → artifact registry", "Pipeline hardening + runner isolation rules"],
+            ["AI model / RAG exfiltration", "Internal app pivot → vector store / model weights", "Guardrail & telemetry verification pack"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "How does a red-team differ from your manual pentest?",
@@ -4088,6 +4178,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "24×7 managed SOC across Shameerpet R&D campus, two Bachupally formulation plants, three Patancheru API plants and the corporate IT estate at Madhapur; Splunk Enterprise Security platform; pharma detection-content library shipped; DPDP §16 monitoring for US sponsor data; QA-director-readable monthly executive summary",
       outcome: "Two LIMS-to-CDS time-sync drift events flagged and remediated pre-FDA Pre-Approval Inspection; one eTMF audit-trail tamper attempt traced to an offshore contractor with subsequent contract termination; three DPDP §16 cross-border-transfer policy violations remediated with the sponsor's US data-protection-officer; zero non-conformities on the subsequent USFDA inspection.",
     },
+    sections: [
+      {
+        heading: "24×7 managed SOC in Hyderabad for pharma, GCCs & SaaS",
+        paras: [
+          "Hyderabad's Genome Valley life-sciences campuses and HITEC City / Gachibowli GCCs require continuous monitoring that bridges corporate IT, R&D / LIMS audit trails and global cloud workloads.",
+        ],
+        table: {
+          caption: "Hyderabad managed SOC coverage by sector",
+          headers: ["Hyderabad sector", "Key telemetry & use cases", "Compliance & audit alignment"],
+          rows: [
+            ["Pharma & life sciences", "LIMS/CDS integrity, eTMF access anomalies, OT/IT DMZ", "21 CFR Part 11, USFDA PAI, CERT-In 6-hour SLA"],
+            ["HITEC City GCCs", "Entra ID/Okta, AWS/Azure, EDR, GitHub/CI telemetry", "Global SOC escalation + NIST/ISO 27001"],
+            ["SaaS & FinTech", "API abuse, cloud IAM drift, container runtime alerts", "SOC 2 CC7 continuous monitoring evidence"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you require us to migrate to a Macksofy-proprietary SIEM?",
@@ -4603,6 +4710,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "Manual-first AppSec — merchant portal (44 endpoints), payout API, settlement API, dispute-flow API, KYC-vendor integration trust chain, account aggregator integration, AI-customer-service-assistant LLM surface; OWASP ASVS L3 + RBI Payment Aggregator + DPDP §16 + Yotta NM1 shared-responsibility scope; 5-week engagement with two onsite legs",
       outcome: "Three High-severity payment-flow abuse paths closed pre-disclosure (refund-race, settlement-spoof, payout-amount tampering); one indirect-prompt-injection-via-RAG path on the LLM customer-service assistant that allowed cross-merchant FAQ leak, closed and the corpus-isolation control redesigned; RBI Payment Aggregator inspection at the next DPSS thematic review cleared with zero clarification requests; Yotta NM1 shared-responsibility evidence pack accepted by the RBI inspector first read.",
     },
+    sections: [
+      {
+        heading: "Web application security testing in Noida & Delhi NCR",
+        paras: [
+          "Noida payment aggregators, logistics platforms and B2C apps face intense scrutiny from RBI DPSS, partner banks and CERT-In. Our manual-first testing catches payment-flow race conditions, KYC bypasses and API authorization flaws.",
+        ],
+        table: {
+          caption: "Noida web application security test matrix",
+          headers: ["Application surface", "Manual test focus", "Audit & compliance output"],
+          rows: [
+            ["Checkout & payout APIs", "Amount tampering, refund race conditions, idempotency abuse", "CERT-In format report & RBI PA/PG mapping"],
+            ["KYC & AA integrations", "Document/OTP bypass, webhook spoofing, token replay", "OWASP ASVS L3 & bank partner sign-off"],
+            ["AI support assistants", "Prompt injection, cross-merchant RAG data leakage", "OWASP LLM Top 10 PoCs & 30-day retest"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Will your AppSec close my RBI Payment Aggregator or Digital Lending Guidelines audit obligation?",
@@ -6151,6 +6275,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "4-week OWASP ASVS L3 + DPDP minor-consent + LLM Top 10 (2025) AppSec — 9 services in the platform (student app, parent-portal, teacher-app, content-DRM platform, payment-flow service, AI-tutor RAG-backed inference service), AWS multi-account topology, Okta IDP federation, Indian-domestic-payment integration",
       outcome: "Two age-gating bypass paths on the student-signup flow closed pre-disclosure; one parent-to-student consent-propagation gap closed and the DPDP minor-consent evidence pack updated; one content-DRM bypass-via-screen-record path closed with the screen-record-resistance control redesigned; one indirect-prompt-injection-via-RAG path on the AI-tutor that allowed cross-student topic-history leak closed and corpus-isolation control redesigned; SOC 2 Type II audit cleared with zero AppSec findings carried forward.",
     },
+    sections: [
+      {
+        heading: "Web application security testing in Pune",
+        paras: [
+          "From Hinjewadi SaaS and EdTech platforms to Chakan manufacturing dealer portals, Pune web applications face DPDP consent rules, TISAX supplier questionnaires and enterprise buyer security gates.",
+        ],
+        table: {
+          caption: "Pune web application security scope & deliverables",
+          headers: ["Focus area", "What we test", "Audit & engineering output"],
+          rows: [
+            ["API & business logic", "BOLA/IDOR, workflow bypass, multi-tenant isolation", "OWASP ASVS L2/L3 + reproducible PoCs"],
+            ["DPDP & privacy flows", "Minor consent, PII leakage, token/session lifecycle", "DPDP-ready evidence & remediation diff"],
+            ["AI & RAG features", "Prompt injection, cross-tenant RAG leakage, tool abuse", "OWASP LLM Top 10 findings & free retest"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Do you cover DPDP minor-consent and FERPA / COPPA for our edtech?",
@@ -6185,6 +6326,7 @@ export const COMBOS: CityServiceCombo[] = [
   {
     citySlug: "pune",
     serviceSlug: "cloud-security",
+    updated: "2026-12-31",
     headline: "Cloud Security in Pune · Connected-Vehicle, IT Services & SaaS",
     seoTitle: "Cloud Security in Pune · Connected-Vehicle & IT Services",
     lead: "AWS / Azure / GCP cloud security for Pune connected-car back-ends, IT-services GCC parent-cloud, Magarpatta SaaS and Hinjewadi delivery centres.",
@@ -6323,6 +6465,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "6-week cloud-security assessment + ongoing retainer — TSP platform (45 microservices on AWS EKS), OTA-update infrastructure (CloudFront-based signed-update distribution with AWS KMS-backed signing keys), V2X PKI (AWS CloudHSM-backed root-of-trust with pseudonym certificate management), fleet-data analytics pipeline (Kinesis + Glue + Athena), customer-facing fleet-management portal (React / Lambda); ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS-aligned customer-procurement evidence pack; multi-account AWS topology with Wiz CSPM integration",
       outcome: "Three IAM Pass Role escalation paths closed pre-disclosure; one OTA-update signing-key rotation gap closed and key-custody control aligned to UN R156 SUMS; one V2X PKI pseudonym-certificate cross-tenant leak path closed and the certificate-management control redesigned; ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS customer-procurement evidence pack accepted by the German-automaker customer's vehicle-cybersecurity function; SOC 2 Type II audit cleared with zero cloud-security findings carried forward.",
     },
+    sections: [
+      {
+        heading: "Cloud security testing for Pune automotive, IT & SaaS teams",
+        paras: [
+          "Pune's Chakan, Pimpri-Chinchwad and Hinjewadi engineering centres run connected-vehicle backends, Tier-1 OEM portals and multi-cloud SaaS on AWS and Azure. We test IAM, OTA signing pipelines, Kubernetes and cross-region residency.",
+        ],
+        table: {
+          caption: "Pune cloud security scope by industry",
+          headers: ["Pune sector", "Critical cloud surface", "Standard & buyer evidence"],
+          rows: [
+            ["Auto OEM & Tier-1", "OTA update signing, V2X PKI, connected-vehicle APIs", "TISAX, ISO/SAE 21434, UN R155/R156"],
+            ["Hinjewadi IT / GCC", "Multi-account AWS/Azure landing zones, CI/CD, Entra ID", "ISO 27017, SOC 2 Type II, parent TPRM"],
+            ["Pune SaaS & FinTech", "EKS/AKS clusters, tenant isolation, KMS/S3 policies", "CERT-In format report & DPDP mapping"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Can you evidence connected-car back-end cloud security against ISO/SAE 21434 + UN R155 / R156 + WP.29 CSMS?",
@@ -6498,6 +6657,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "24×7 managed SOC across the merchant portal, payout API, settlement API, dispute-flow API, KYC-vendor integration, account aggregator integration, AI customer-service assistant and Yotta NM1 tenant workload; Microsoft Sentinel platform; RBI Payment Aggregator detection content + Aadhaar / DigiLocker / AA integration anomaly content + Yotta NM1 shared-responsibility-model monitoring shipped; quarterly DPSS-format evidence cycle",
       outcome: "Two settlement-flow reconciliation-drift events flagged and remediated within minutes of first detection; one Aadhaar AUA replay-attempt campaign blocked at the API boundary; three account aggregator consent-flow anomaly events flagged and reconciled with the customer's DPO; Yotta NM1 shared-responsibility evidence accepted by RBI inspector first read; RBI DPSS thematic review cleared with zero clarifications on the monitoring evidence.",
     },
+    sections: [
+      {
+        heading: "Managed SOC in Noida for payment aggregators, NCR enterprises & Yotta workloads",
+        paras: [
+          "Noida and Delhi-NCR payment aggregators, e-commerce platforms and healthcare providers need 24×7 detection mapped to RBI DPSS, CERT-In 6-hour reporting and India data-residency requirements.",
+        ],
+        table: {
+          caption: "Noida managed SOC telemetry & compliance mapping",
+          headers: ["Monitor layer", "NCR-specific use cases", "Regulator & audit evidence"],
+          rows: [
+            ["Payment & API telemetry", "Payout/settlement anomalies, AA & Aadhaar API abuse", "RBI PA/PG & DPSS thematic audit logs"],
+            ["India cloud & DC", "Yotta NM1 / AWS Mumbai IAM, WAF & host EDR", "CERT-In 180-day log retention & 6-hour IR"],
+            ["Identity & endpoint", "Entra ID impossible travel, phishing, ransomware triage", "ISO 27001 A.8.16 & monthly executive pack"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Will your SOC produce RBI Payment Aggregator / Digital Lending directions evidence for our next CSITE / DPSS thematic review?",
@@ -8051,6 +8227,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "24×7 managed SOC across the DIFC entity's IT estate — CrowdStrike Falcon endpoint, Splunk Enterprise Security, Okta IDP, portfolio-management system, treasury-and-back-office GL; DESC ISR v2 14-domain content + DFSA cyber-resilience-self-assessment-supporting content + DIFC DP Law monitoring shipped; regional threat-actor profile content with monthly regional threat-intel cycle",
       outcome: "Two MuddyWater-attributable spear-phish campaigns blocked at email-gateway boundary with paired detection-content tuning shipped to Splunk ES; one FIN8-style fraud-attempt blocked at the portfolio-management system authorisation boundary; three DIFC DP Law cross-border-transfer events traced to a misconfigured downstream service-provider and remediated via DPA tightening; DFSA cyber-resilience self-assessment pre-filled from 12 months of SOC evidence and submitted with Authorised Officer signature with no rework; DESC ISR v2 annual audit evidence pack accepted by DESC inspector first read.",
     },
+    sections: [
+      {
+        heading: "What a 24×7 managed SOC in Dubai delivers",
+        paras: [
+          "A Dubai managed SOC must satisfy regional residency, DESC ISR logging rules, DFSA cyber-resilience reporting and DIFC Data Protection Law monitoring without alert fatigue.",
+        ],
+        table: {
+          caption: "Dubai managed SOC coverage & compliance mapping",
+          headers: ["Capability", "Telemetry covered", "UAE regulatory alignment"],
+          rows: [
+            ["24×7 SIEM/SOAR triage", "Cloud, EDR, firewall, Entra ID / Okta, email gateway", "DESC ISR v2 logging & monitoring controls"],
+            ["Regional threat hunting", "GCC-targeted phishing, BEC, identity token theft", "DFSA cyber resilience & aeCERT coordination"],
+            ["Audit-ready reporting", "Monthly SLA, MTTD/MTTR, incident & residency logs", "UAE PDPL & DIFC DP Law evidence pack"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Will your SOC produce DESC ISR v2 continuous-monitoring evidence for our Dubai-government-adjacent entity?",
@@ -9188,6 +9381,23 @@ export const COMBOS: CityServiceCombo[] = [
       scope: "12-month vCISO — security program from baseline, partner-bank due-diligence, RBI-aligned controls, SOC 2 Type II readiness",
       outcome: "Stood up the full policy suite, risk register and steering committee in the first quarter; cleared three partner-bank security due-diligences that had been blocking disbursement growth; reached SOC 2 Type II readiness and a board dashboard the audit committee now reviews quarterly.",
     },
+    sections: [
+      {
+        heading: "What a vCISO in Mumbai delivers for BFSI, fintech & enterprise",
+        paras: [
+          "Mumbai fintechs, NBFCs and growth-stage SaaS firms need senior security leadership to pass partner-bank due diligence, run RBI/SEBI/CERT-In programmes and brief the board without waiting 6 months for a full-time hire.",
+        ],
+        table: {
+          caption: "Mumbai vCISO engagement tiers and deliverables",
+          headers: ["Engagement model", "Typical Mumbai buyer", "Core deliverables"],
+          rows: [
+            ["Fractional CISO / Office of CISO", "NBFCs, payment aggregators, SEBI REs", "RBI CSF / SEBI CSCRF roadmap, board pack, vendor TPRM"],
+            ["Audit & diligence readiness", "Series-A/B fintechs & B2B SaaS", "ISO 27001 / SOC 2 Type II programme & bank DD closure"],
+            ["Interim CISO bridge", "Enterprises between CISO hires", "Policy governance, VAPT/SOC oversight & incident readiness"],
+          ],
+        },
+      },
+    ],
     faqs: [
       { q: "Can a vCISO be our CISO of record for an RBI-regulated entity?", a: "It depends on your regulatory class. Where the RBI Master Direction on IT Governance, Risk, Controls and Assurance expects a designated in-house CISO, we operate as the office-of-the-CISO build and augmentation layer behind your appointed officer. For fintechs and startups not yet at that bar, the vCISO can be the security leader of record. We give you an explicit, honest view of where you sit and when to hire in-house." },
       { q: "How is this different from hiring a consultant?", a: "A consultant advises and leaves; a Macksofy vCISO owns the program and is backed by delivery benches. The same accountable leader sets strategy, chairs your steering committee, fronts the board and regulator, and can mobilise our VAPT, DFIR and audit teams when the annual cycle, an incident or a certification comes due — continuity a solo consultant can't offer." },
@@ -10217,6 +10427,23 @@ export const COMBOS: CityServiceCombo[] = [
       outcome:
         "Contained inside 11 hours with regulator notifications filed without undue delay; root cause traced to an ADCS ESC1 escalation from a VPN foothold, with the attacker stopped at the OT jump-host before crossing into the process zone (confirmed, plant safe); forest hardened and the IT/OT boundary re-segmented pre-rebuild; incident indicators shipped to the SOC as permanent detections; 9 highs + 22 mediums closed in the remediation window.",
     },
+    sections: [
+      {
+        heading: "DFIR & incident response in Abu Dhabi for energy, healthcare & ADGM",
+        paras: [
+          "Abu Dhabi critical infrastructure, healthcare operators and ADGM financial entities must coordinate containment with aeCERT, NESA/IAS, ADHICS or FSRA expectations. Our DFIR team runs rapid triage, forensic preservation and regulator-ready reporting.",
+        ],
+        table: {
+          caption: "Abu Dhabi DFIR response phases & regulatory alignment",
+          headers: ["IR phase", "Technical action", "Abu Dhabi / UAE reporting"],
+          rows: [
+            ["0–4h Triage & containment", "Isolate compromised hosts, revoke AD/Entra tokens, preserve memory", "aeCERT / TDRA initial incident coordination"],
+            ["4–48h Root cause & scope", "ADCS/lateral-movement forensics, OT boundary verification", "NESA / IAS & ADHICS / FSRA workstream pack"],
+            ["Recovery & hardening", "Clean rebuild, permanent SIEM/EDR detections, tabletop lessons", "UAE PDPL breach-assessment closure"],
+          ],
+        },
+      },
+    ],
     faqs: [
       { q: "Is there a six-hour reporting rule in the UAE like India’s CERT-In?", a: "No — the UAE does not have a single fixed-hour federal rule equivalent to CERT-In’s six hours. Instead obligations stack: aeCERT / TDRA expects prompt notification, NESA / UAE IAS sets the incident-handling controls a critical-infrastructure operator is measured against, the PDPL (Federal Decree-Law 45/2021) requires breach notification to the UAE Data Office and affected individuals without undue delay, and the sector regulator (FSRA, ADHICS or ADDA) adds its own. Our triage opens all the applicable workstreams in parallel so each is met from one coordinated incident." },
       { q: "Can you do OT-aware incident response for the ADNOC ecosystem?", a: "Yes — and the safety question comes first. For energy and utilities we capture the IT/OT boundary state before anything else, reconstruct the historian, engineering-workstation and jump-host timeline without disturbing a running process, and answer the operator’s real question: did the attacker cross into the process network, and is the plant safe. Analysis is mapped to ATT&CK for ICS, and we confirm no OT-side persistence remains before any rebuild." },
