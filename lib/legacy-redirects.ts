@@ -24,6 +24,8 @@ export const PHP_REDIRECTS: PhpRedirect[] = [
   // unreachable, pending a decision on merging its curriculum sections.
   { source: "/ceh-v13-training", destination: "/training/ceh" },
   { source: "/best-cyber-security-company", destination: "/best-cybersecurity-company" },
+  { source: "/blog/wasa-audit-checklist-owasp-asvs-2026", destination: "/blog/wasa-audit-checklist-owasp-asvs-2027" },
+  { source: "/blog/wasa-vs-vapt-cert-in-audit-india-2026", destination: "/blog/wasa-vs-vapt-cert-in-audit-india-2027" },
 
   // Merged 2026-11-02: same-city VAPT and penetration-testing combo pages
   // targeted the same buyers, and Google indexed only one of each pair (the

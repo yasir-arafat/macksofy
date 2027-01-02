@@ -44,11 +44,11 @@ export const RESOURCE_LINKS: Record<string, CrossLink> = {
     audits: ["rbi-csf", "rbi-it-governance", "rbi-it-outsourcing"],
   },
   "bola-prevention-checklist": {
-    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "llm-output-validation-downstream-actions", "wasa-audit-checklist-owasp-asvs-2026"],
+    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "llm-output-validation-downstream-actions", "wasa-audit-checklist-owasp-asvs-2027"],
     audits: ["wasa-audit"],
   },
   "jwt-pitfalls-cheat-sheet": {
-    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "oswe-vs-oscp", "wasa-audit-checklist-owasp-asvs-2026"],
+    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "oswe-vs-oscp", "wasa-audit-checklist-owasp-asvs-2027"],
     audits: ["wasa-audit"],
   },
   "psexec-detection-cheat-sheet": {

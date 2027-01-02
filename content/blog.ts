@@ -1791,7 +1791,7 @@ export const POSTS: BlogPost[] = [
           "No remediation follow-through — a report that gathers dust changes nothing.",
         ],
       },
-      { type: "para", text: "For city-specific web application scope, see [web application security in Bengaluru](/locations/bengaluru/web-application-security), [Pune](/locations/pune/web-application-security) and [Noida](/locations/noida/web-application-security). If you need a CERT-In empanelled safe-to-host or OWASP ASVS attestation (for ABDM M1/M2/M3 or enterprise RFPs), review our [WASA audit service](/audit/wasa-audit) and [WASA vs VAPT comparison](/blog/wasa-vs-vapt-cert-in-audit-india-2026). Practitioners building manual testing workflows can pair this with our [Burp Suite guide for beginners](/blog/burp-suite-for-beginners-2026), and buyers can inspect a [sample penetration testing report](/sample-reports/pentest) before scoping." },
+      { type: "para", text: "For city-specific web application scope, see [web application security in Bengaluru](/locations/bengaluru/web-application-security), [Pune](/locations/pune/web-application-security) and [Noida](/locations/noida/web-application-security). If you need a CERT-In empanelled safe-to-host or OWASP ASVS attestation (for ABDM M1/M2/M3 or enterprise RFPs), review our [WASA audit service](/audit/wasa-audit) and [WASA vs VAPT comparison](/blog/wasa-vs-vapt-cert-in-audit-india-2027). Practitioners building manual testing workflows can pair this with our [Burp Suite guide for beginners](/blog/burp-suite-for-beginners-2026), and buyers can inspect a [sample penetration testing report](/sample-reports/pentest) before scoping." },
       { type: "cta", title: "Not sure whether you need VAPT or a full penetration test?", text: "If you need broad coverage for a compliance deadline, start with VAPT. If you need to prove how far a determined attacker could get, scope a targeted penetration test. Macksofy will help you pick the right depth for your risk and your regulator.", href: "/services/penetration-testing", cta: "Explore penetration testing" },
     ],
     faqs: [
@@ -13151,12 +13151,12 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
     ],
   },
   {
-    slug: "wasa-audit-checklist-owasp-asvs-2026",
-    seoTitle: "WASA Audit Checklist 2026: OWASP ASVS & Safe-to-Host",
+    slug: "wasa-audit-checklist-owasp-asvs-2027",
+    seoTitle: "WASA Audit Checklist 2027: OWASP ASVS & Safe-to-Host",
     seoDescription:
       "Pre-audit WASA checklist covering OWASP ASVS 4.0, API authorization, session security, ABDM M1/M2/M3 readiness and safe-to-host certificate evidence.",
     updated: "2027-01-02",
-    title: "WASA Audit Checklist (2026): OWASP ASVS, API & Safe-to-Host Readiness",
+    title: "WASA Audit Checklist (2027): OWASP ASVS, API & Safe-to-Host Readiness",
     description:
       "A practical pre-audit checklist for engineering and compliance teams preparing for a Web Application Security Assessment (WASA) — covering authentication, session security, API authorization, cloud perimeter, ABDM M1/M2/M3 flows, and safe-to-host certificate evidence.",
     date: "2027-01-02",
@@ -13166,7 +13166,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
     category: "Compliance",
     tags: ["WASA", "OWASP ASVS", "ABDM", "CERT-In", "AppSec", "Checklist", "India"],
     heroKind: "web",
-    heroEyebrow: "India · 2026 · WASA Readiness",
+    heroEyebrow: "India · 2027 · WASA Readiness",
     keywords: [
       "WASA audit checklist",
       "WASA audit India",
@@ -13253,12 +13253,12 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
     ],
   },
   {
-    slug: "wasa-vs-vapt-cert-in-audit-india-2026",
-    seoTitle: "WASA vs VAPT vs CERT-In Audit: Which Do You Need? (2026)",
+    slug: "wasa-vs-vapt-cert-in-audit-india-2027",
+    seoTitle: "WASA vs VAPT vs CERT-In Audit: Which Do You Need? (2027)",
     seoDescription:
       "Compare WASA audit, VAPT, and CERT-In empanelled security audits in India — scope, deliverables, safe-to-host certificates, and when each is required.",
     updated: "2027-01-02",
-    title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need in 2026?",
+    title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need in 2027?",
     description:
       "Confused between a WASA audit, regular VAPT, and a CERT-In empanelled audit? Here is how scope, deliverables, safe-to-host certificates, and regulator acceptance compare across ABDM, RBI, SEBI, and enterprise SaaS.",
     date: "2027-01-02",
@@ -13268,7 +13268,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
     category: "Compliance",
     tags: ["WASA", "VAPT", "CERT-In", "ABDM", "Penetration Testing", "India"],
     heroKind: "web",
-    heroEyebrow: "India · 2026 · Buyer Guide",
+    heroEyebrow: "India · 2027 · Buyer Guide",
     keywords: [
       "WASA vs VAPT",
       "WASA vs pentest",
@@ -13326,7 +13326,7 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
       },
       {
         type: "para",
-        text: "Because Macksofy is a CERT-In empanelled auditor, a single [WASA audit engagement](/audit/wasa-audit) gives your team both hands-on manual penetration testing and the statutory Safe-to-Host / CERT-In format sign-off accepted by NHA, RBI, SEBI, and enterprise CISOs. Whether your engineering team sits in Mumbai, Bengaluru, Delhi NCR (Noida / Gurugram), Hyderabad, Pune, or Chennai, we deliver end-to-end with a 30-day free retest. Pair this with our [WASA audit checklist](/blog/wasa-audit-checklist-owasp-asvs-2026) and [ABDM M1 WASA guide](/blog/abdm-m1-wasa-audit-guide-2026) to get ready faster.",
+        text: "Because Macksofy is a CERT-In empanelled auditor, a single [WASA audit engagement](/audit/wasa-audit) gives your team both hands-on manual penetration testing and the statutory Safe-to-Host / CERT-In format sign-off accepted by NHA, RBI, SEBI, and enterprise CISOs. Whether your engineering team sits in Mumbai, Bengaluru, Delhi NCR (Noida / Gurugram), Hyderabad, Pune, or Chennai, we deliver end-to-end with a 30-day free retest. Pair this with our [WASA audit checklist](/blog/wasa-audit-checklist-owasp-asvs-2027) and [ABDM M1 WASA guide](/blog/abdm-m1-wasa-audit-guide-2026) to get ready faster.",
       },
       {
         type: "cta",

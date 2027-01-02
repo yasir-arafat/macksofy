@@ -373,8 +373,8 @@ export default function WebSecPage() {
         heading="Need a CERT-In WASA or Safe-to-Host Certificate?"
         items={[
           { href: "/audit/wasa-audit", kind: "Audit", title: "WASA Audit & Safe-to-Host Certificate (ABDM, OWASP ASVS, CERT-In)" },
-          { href: "/blog/wasa-audit-checklist-owasp-asvs-2026", kind: "Checklist", title: "WASA Audit Checklist (2026): OWASP ASVS & API Readiness" },
-          { href: "/blog/wasa-vs-vapt-cert-in-audit-india-2026", kind: "Guide", title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need?" },
+          { href: "/blog/wasa-audit-checklist-owasp-asvs-2027", kind: "Checklist", title: "WASA Audit Checklist (2027): OWASP ASVS & API Readiness" },
+          { href: "/blog/wasa-vs-vapt-cert-in-audit-india-2027", kind: "Guide", title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need?" },
         ]}
         tone="raised"
       />
