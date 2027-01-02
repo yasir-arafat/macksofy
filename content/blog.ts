@@ -13151,6 +13151,111 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
     ],
   },
   {
+    slug: "wasa-audit-checklist-owasp-asvs-2026",
+    seoTitle: "WASA Audit Checklist 2026: OWASP ASVS & Safe-to-Host",
+    seoDescription:
+      "2026 edition of the WASA pre-audit checklist covering OWASP ASVS 4.0, API authorization, session security, ABDM M1 readiness and safe-to-host evidence.",
+    updated: "2026-12-20",
+    title: "WASA Audit Checklist (2026 Edition): OWASP ASVS & Safe-to-Host",
+    description:
+      "2026 edition of Macksofy's pre-audit WASA checklist covering OWASP ASVS 4.0, API authorization, session handling and ABDM M1 safe-to-host readiness.",
+    date: "2026-12-20",
+    author: "Macksofy Audit Team",
+    authorRole: "Compliance & regulatory audit practice",
+    readingTime: "6 min read",
+    category: "Compliance",
+    tags: ["WASA", "OWASP ASVS", "ABDM", "CERT-In", "Checklist", "India"],
+    heroKind: "web",
+    heroEyebrow: "India · 2026 Archive · WASA Readiness",
+    keywords: [
+      "WASA audit checklist 2026",
+      "OWASP ASVS WASA 2026",
+      "ABDM WASA checklist 2026",
+    ],
+    blocks: [
+      {
+        type: "callout",
+        tone: "info",
+        title: "Looking for the 2027 edition?",
+        text: "This is the 2026 baseline checklist. For 2027 updates including AI/LLM RAG tenant isolation and pan-India delivery timelines, see the [WASA Audit Checklist (2027)](/blog/wasa-audit-checklist-owasp-asvs-2027) or book directly on the [WASA Audit service page](/audit/wasa-audit).",
+      },
+      {
+        type: "para",
+        text: "For teams across Mumbai, Bengaluru, Delhi NCR, Hyderabad, Pune, and Chennai preparing for a [Web Application Security Assessment (WASA)](/audit/wasa-audit), 2026 baseline checks focus on four areas: authentication & rate limiting, CSPRNG session/JWT handling, server-side API authorization (BOLA/IDOR), and staging-versus-production parity for the signed safe-to-host certificate.",
+      },
+      {
+        type: "list",
+        items: [
+          "Lock down password-reset tokens, MFA enforcement, and login rate limiting.",
+          "Verify server-side object ownership checks across all REST and GraphQL endpoints.",
+          "Disable directory listing, enforce TLS 1.2/1.3, and restrict cloud metadata (IMDSv2).",
+          "Document the exact URLs and environment assessed for CERT-In empanelled sign-off.",
+        ],
+      },
+      {
+        type: "cta",
+        title: "Need a CERT-In empanelled WASA audit?",
+        text: "Review the full 2027 checklist or scope your WASA engagement directly with Macksofy.",
+        href: "/audit/wasa-audit",
+        cta: "View WASA audit scope",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where is the latest WASA audit checklist?",
+        a: "The updated edition is available in our 2027 WASA Audit Checklist guide, covering OWASP ASVS 4.0, API authorization, AI/LLM surfaces, and ABDM M1/M2/M3 readiness.",
+      },
+    ],
+  },
+  {
+    slug: "wasa-vs-vapt-cert-in-audit-india-2026",
+    seoTitle: "WASA vs VAPT vs CERT-In Audit: 2026 Buyer Guide",
+    seoDescription:
+      "2026 comparison of WASA audit, general VAPT, and CERT-In empanelled audits in India for ABDM, RBI, SEBI, and enterprise SaaS.",
+    updated: "2026-12-20",
+    title: "WASA vs VAPT vs CERT-In Audit (2026 Buyer Guide)",
+    description:
+      "2026 buyer comparison explaining how WASA audits, regular VAPT, and CERT-In empanelled audits differ for Indian compliance and enterprise procurement.",
+    date: "2026-12-20",
+    author: "Macksofy Audit Team",
+    authorRole: "Compliance & regulatory audit practice",
+    readingTime: "6 min read",
+    category: "Compliance",
+    tags: ["WASA", "VAPT", "CERT-In", "ABDM", "India"],
+    heroKind: "web",
+    heroEyebrow: "India · 2026 Archive · Buyer Guide",
+    keywords: [
+      "WASA vs VAPT 2026",
+      "WASA vs pentest 2026",
+      "CERT-In WASA audit 2026",
+    ],
+    blocks: [
+      {
+        type: "callout",
+        tone: "info",
+        title: "Looking for the 2027 edition?",
+        text: "See the updated [WASA vs VAPT vs CERT-In Audit (2027)](/blog/wasa-vs-vapt-cert-in-audit-india-2027) guide or go straight to [Macksofy's WASA Audit page](/audit/wasa-audit).",
+      },
+      {
+        type: "para",
+        text: "In 2026, Indian buyers across BFSI, HealthTech, and SaaS often needed to distinguish between a [WASA audit](/audit/wasa-audit) (application-layer OWASP ASVS design & logic assurance + Safe-to-Host certificate), general [VAPT](/services/vapt) (broader network, cloud, and endpoint testing), and [CERT-In empanelment](/audit/cert-in-empanelled-audit) (the statutory authority required to sign regulatory reports).",
+      },
+      {
+        type: "cta",
+        title: "Compare WASA and VAPT for your 2027 audit",
+        text: "Get a fixed-fee WASA or combined VAPT proposal from a CERT-In empanelled auditor.",
+        href: "/audit/wasa-audit",
+        cta: "Explore WASA audit",
+      },
+    ],
+    faqs: [
+      {
+        q: "Where is the updated 2027 WASA vs VAPT comparison?",
+        a: "See our 2027 WASA vs VAPT vs CERT-In Audit guide for the full side-by-side comparison table and pan-India delivery options.",
+      },
+    ],
+  },
+  {
     slug: "wasa-audit-checklist-owasp-asvs-2027",
     seoTitle: "WASA Audit Checklist 2027: OWASP ASVS & Safe-to-Host",
     seoDescription:
