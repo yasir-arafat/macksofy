@@ -44,10 +44,12 @@ export const RESOURCE_LINKS: Record<string, CrossLink> = {
     audits: ["rbi-csf", "rbi-it-governance", "rbi-it-outsourcing"],
   },
   "bola-prevention-checklist": {
-    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "llm-output-validation-downstream-actions"],
+    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "llm-output-validation-downstream-actions", "wasa-audit-checklist-owasp-asvs-2026"],
+    audits: ["wasa-audit"],
   },
   "jwt-pitfalls-cheat-sheet": {
-    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "oswe-vs-oscp"],
+    posts: ["burp-suite-for-beginners-2026", "secure-source-code-review-services-india-2026", "oswe-vs-oscp", "wasa-audit-checklist-owasp-asvs-2026"],
+    audits: ["wasa-audit"],
   },
   "psexec-detection-cheat-sheet": {
     posts: ["windows-ad-attack-cheatsheet-2026", "osda-exam-tips-2026", "soc-analyst-training-india-2026"],
@@ -86,7 +88,7 @@ export const RESOURCE_LINKS: Record<string, CrossLink> = {
 export const CASE_STUDY_LINKS: Record<string, CrossLink> = {
   "listed-fintech-bola-jwt-pentest": {
     posts: ["penetration-testing-vapt-guide-india-2026", "burp-suite-for-beginners-2026", "sebi-cscrf-compliance-readiness-2026"],
-    audits: ["sebi-cscrf", "regulatory-vapt"],
+    audits: ["sebi-cscrf", "regulatory-vapt", "wasa-audit"],
     services: ["web-application-security", "api-security"],
     resources: ["bola-prevention-checklist", "jwt-pitfalls-cheat-sheet", "sebi-cscrf-playbook-2026"],
   },

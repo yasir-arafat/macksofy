@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Crosshair, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { Eyebrow } from "@/components/ui/SectionTitle";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -322,6 +323,16 @@ export default function PentestPage() {
       />
 
       <GuidesStrip href="/services/penetration-testing" />
+      <RelatedLinks
+        eyebrow="Compliance & WASA"
+        heading="Need a CERT-In WASA or Safe-to-Host Certificate?"
+        items={[
+          { href: "/audit/wasa-audit", kind: "Audit", title: "WASA Audit & Safe-to-Host Certificate (ABDM, OWASP ASVS, CERT-In)" },
+          { href: "/blog/wasa-vs-vapt-cert-in-audit-india-2026", kind: "Comparison", title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need?" },
+          { href: "/blog/abdm-m1-wasa-audit-guide-2026", kind: "Guide", title: "ABDM M1 WASA Audit & Safe-to-Host Certificate Guide (2026)" },
+        ]}
+        tone="raised"
+      />
 
       <References pageKey="service:penetration-testing" />
       <GlossaryLinks href="/services/penetration-testing" />

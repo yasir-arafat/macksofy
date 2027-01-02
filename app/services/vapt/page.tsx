@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ScanSearch, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { RelatedLinks } from "@/components/sections/RelatedLinks";
 import { Eyebrow } from "@/components/ui/SectionTitle";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { LinkButton } from "@/components/ui/Button";
@@ -366,6 +367,16 @@ export default function VaptServicePage() {
       />
 
       <GuidesStrip href="/services/vapt" />
+      <RelatedLinks
+        eyebrow="Compliance & WASA"
+        heading="Need a CERT-In WASA or Safe-to-Host Certificate?"
+        items={[
+          { href: "/audit/wasa-audit", kind: "Audit", title: "WASA Audit & Safe-to-Host Certificate (ABDM, OWASP ASVS, CERT-In)" },
+          { href: "/blog/wasa-vs-vapt-cert-in-audit-india-2026", kind: "Comparison", title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need?" },
+          { href: "/blog/wasa-audit-checklist-owasp-asvs-2026", kind: "Checklist", title: "WASA Audit Checklist (2026): OWASP ASVS & API Readiness" },
+        ]}
+        tone="raised"
+      />
 
       <References pageKey="service:vapt" />
       <GlossaryLinks href="/services/vapt" />

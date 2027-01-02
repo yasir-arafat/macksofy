@@ -521,6 +521,14 @@ export const SHORT_ANSWERS: Record<string, ShortAnswer> = {
     q: "What is an ABDM M1 WASA audit?",
     a: "An ABDM M1 WASA audit is a Web Application Security Assessment of a digital-health application, performed by a CERT-In empanelled auditor, that an integrator submits to India's National Health Authority before receiving ABDM production access. It covers the ABHA, consent-manager and record-exchange flows alongside standard OWASP web and API security testing. Macksofy is CERT-In empanelled.",
   },
+  "blog:wasa-audit-checklist-owasp-asvs-2026": {
+    q: "What should be on a WASA audit checklist?",
+    a: "A WASA audit checklist covers authentication and rate limiting, CSPRNG session and JWT handling, server-side API authorization (BOLA/IDOR), TLS and security headers, cloud metadata/storage isolation, AI/LLM prompt-injection controls, and environment parity documentation for the signed safe-to-host certificate.",
+  },
+  "blog:wasa-vs-vapt-cert-in-audit-india-2026": {
+    q: "What is the difference between a WASA audit and VAPT?",
+    a: "A WASA (Web Application Security Assessment) evaluates web app and API design integrity against OWASP ASVS and produces a framework-mapped or safe-to-host certificate, whereas general VAPT covers broader network, cloud, and endpoint infrastructure. In India, regulated WASA and safe-to-host certificates must be issued by a CERT-In empanelled auditor such as Macksofy.",
+  },
   // Standalone landing pages. `page:` joins the existing hub:/product: kinds.
   "page:ceh-v13-training": {
     q: "What is CEH v13 training?",

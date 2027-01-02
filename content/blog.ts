@@ -1791,7 +1791,7 @@ export const POSTS: BlogPost[] = [
           "No remediation follow-through — a report that gathers dust changes nothing.",
         ],
       },
-      { type: "para", text: "For city-specific web application scope, see [web application security in Bengaluru](/locations/bengaluru/web-application-security), [Pune](/locations/pune/web-application-security) and [Noida](/locations/noida/web-application-security). Practitioners building manual testing workflows can pair this with our [Burp Suite guide for beginners](/blog/burp-suite-for-beginners-2026), and buyers can inspect a [sample penetration testing report](/sample-reports/pentest) before scoping." },
+      { type: "para", text: "For city-specific web application scope, see [web application security in Bengaluru](/locations/bengaluru/web-application-security), [Pune](/locations/pune/web-application-security) and [Noida](/locations/noida/web-application-security). If you need a CERT-In empanelled safe-to-host or OWASP ASVS attestation (for ABDM M1/M2/M3 or enterprise RFPs), review our [WASA audit service](/audit/wasa-audit) and [WASA vs VAPT comparison](/blog/wasa-vs-vapt-cert-in-audit-india-2026). Practitioners building manual testing workflows can pair this with our [Burp Suite guide for beginners](/blog/burp-suite-for-beginners-2026), and buyers can inspect a [sample penetration testing report](/sample-reports/pentest) before scoping." },
       { type: "cta", title: "Not sure whether you need VAPT or a full penetration test?", text: "If you need broad coverage for a compliance deadline, start with VAPT. If you need to prove how far a determined attacker could get, scope a targeted penetration test. Macksofy will help you pick the right depth for your risk and your regulator.", href: "/services/penetration-testing", cta: "Explore penetration testing" },
     ],
     faqs: [
@@ -13147,6 +13147,207 @@ tshark -r plant.pcapng -Y "modbus.func_code in {5, 6, 15, 16} && tcp.dstport == 
       {
         q: "How soon after completing AI-300 should I take the exam?",
         a: "Within 2–4 weeks of completing the course material and at least one mock engagement. Longer gaps lead to skill decay — the AI-300 labs are time-limited (90 days on the standard bundle), so plan your study schedule to finish the material and take the exam within the same access window.",
+      },
+    ],
+  },
+  {
+    slug: "wasa-audit-checklist-owasp-asvs-2026",
+    seoTitle: "WASA Audit Checklist 2026: OWASP ASVS & Safe-to-Host",
+    seoDescription:
+      "Pre-audit WASA checklist covering OWASP ASVS 4.0, API authorization, session security, ABDM M1/M2/M3 readiness and safe-to-host certificate evidence.",
+    updated: "2027-01-02",
+    title: "WASA Audit Checklist (2026): OWASP ASVS, API & Safe-to-Host Readiness",
+    description:
+      "A practical pre-audit checklist for engineering and compliance teams preparing for a Web Application Security Assessment (WASA) — covering authentication, session security, API authorization, cloud perimeter, ABDM M1/M2/M3 flows, and safe-to-host certificate evidence.",
+    date: "2027-01-02",
+    author: "Macksofy Audit Team",
+    authorRole: "Compliance & regulatory audit practice",
+    readingTime: "10 min read",
+    category: "Compliance",
+    tags: ["WASA", "OWASP ASVS", "ABDM", "CERT-In", "AppSec", "Checklist", "India"],
+    heroKind: "web",
+    heroEyebrow: "India · 2026 · WASA Readiness",
+    keywords: [
+      "WASA audit checklist",
+      "WASA audit India",
+      "WASA certification India",
+      "WASA certification checklist",
+      "OWASP ASVS WASA",
+      "ABDM WASA readiness",
+      "safe to host certificate checklist",
+      "web application security assessment India",
+    ],
+    blocks: [
+      {
+        type: "para",
+        text: "If your engineering team has a [WASA audit (Web Application Security Assessment)](/audit/wasa-audit) coming up, you probably don't need another dense compliance PDF. You just want to know what the auditor will actually test so you don't lose two weeks in re-testing. In practice, teams across Mumbai, Bengaluru, Delhi NCR, Hyderabad, Pune, and Chennai rarely fail a WASA audit over obscure zero-days — they fail over everyday gaps in session handling, API authorization (BOLA/IDOR), or staging-versus-production parity.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "what-wasa-evaluates",
+        text: "What does a WASA audit evaluate?",
+      },
+      {
+        type: "para",
+        text: "A WASA engagement evaluates design integrity and control coverage across your web application, supporting APIs, and adjacent cloud perimeter against OWASP Top 10, OWASP ASVS 4.0, SANS CWE Top 25, and (for AI features) OWASP Top 10 for LLM Applications. For Indian digital-health integrators, [Macksofy's WASA audit practice](/audit/wasa-audit) also covers ABHA, HIP/HIU, and consent-manager flows required for National Health Authority (NHA) milestone sign-off.",
+      },
+      {
+        type: "table",
+        headers: ["Domain", "Pre-audit engineering check", "Why auditors flag it"],
+        rows: [
+          ["Authentication & MFA", "Enforce brute-force/rate limits, strong password hashing, and secure OTP/reset token expiry", "Account takeover via reset-token reuse or missing login rate limits"],
+          ["Session & JWT handling", "Use CSPRNG session IDs, HttpOnly/Secure/SameSite cookies, and strict JWT algorithm pinning", "Session hijacking, alg=none or weak HMAC secret forgery"],
+          ["API & tenant authorization", "Verify server-side object ownership checks (BOLA/IDOR) on every REST/GraphQL endpoint", "Cross-tenant data leakage or unauthorized record/fund access"],
+          ["Transport & headers", "Enforce TLS 1.2/1.3, HSTS, CSP, X-Frame-Options, and disable directory listing", "Downgrade exposure, clickjacking, or unauthenticated metadata leakage"],
+          ["Cloud & staging parity", "Restrict internal metadata (IMDSv2), lock down S3/storage ACLs, match production config", "SSRF to cloud IAM credentials or invalid safe-to-host scope"],
+          ["AI / LLM features", "Isolate RAG vector retrieval per tenant and validate model outputs before downstream tool calls", "Prompt injection leading to cross-tenant PII or unauthorized API actions"],
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "pre-audit-evidence-pack",
+        text: "Pre-audit documentation & safe-to-host readiness",
+      },
+      {
+        type: "list",
+        items: [
+          "Freeze the exact target URLs, API collections (OpenAPI/Postman), and user roles (admin, standard, unauthenticated) before Day 1.",
+          "Confirm whether staging or production is being tested — the signed safe-to-host / WASA certificate must state the exact environment assessed.",
+          "Ensure test credentials for every role (and ABDM sandbox/milestone test accounts if applicable) are active and rate-limit-whitelisted for the auditor's IP.",
+          "Pair your [web application security testing](/services/web-application-security) with [API security testing](/services/api-security) and [AI penetration testing](/services/ai-pentesting) if your app exposes REST/GraphQL endpoints or LLM workflows.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "how-macksofy-delivers-wasa",
+        text: "How Macksofy delivers WASA certification across India",
+      },
+      {
+        type: "para",
+        text: "As a [CERT-In empanelled auditor](/audit/cert-in-empanelled-audit), Macksofy delivers WASA audits for SaaS, HealthTech, FinTech, and enterprise teams across Mumbai, Bengaluru, Noida, Gurugram, Delhi NCR, Hyderabad, Pune, and Chennai — remotely or with on-site kickoff and exit briefings. You get manual-led exploitation, framework-mapped findings (OWASP ASVS, ISO 27001 Annex A, RBI/SEBI/NHA), a free 30-day retest window, and a signed WASA / safe-to-host certificate. Explore the full [WASA audit service in India](/audit/wasa-audit) or read our [ABDM M1 WASA guide](/blog/abdm-m1-wasa-audit-guide-2026).",
+      },
+      {
+        type: "cta",
+        title: "Book a pre-WASA readiness review",
+        text: "Share your application URLs, API count, and compliance deadline (ABDM, RBI, SEBI, or enterprise RFP) for a fixed-fee WASA proposal.",
+        href: "/audit/wasa-audit",
+        cta: "View WASA audit scope",
+      },
+    ],
+    faqs: [
+      {
+        q: "How long before an ABDM or enterprise deadline should we start a WASA audit?",
+        a: "Start 4 to 6 weeks ahead of your target submission date. Initial testing typically takes 1 to 2 weeks, and the remaining window gives your engineering team time to patch Critical/High findings and complete the mandatory verification re-test.",
+      },
+      {
+        q: "Does a WASA audit include APIs and mobile backends?",
+        a: "Yes. Modern web applications rely on REST and GraphQL APIs, and WASA scope covers both the browser frontend and the supporting API and authentication layer.",
+      },
+      {
+        q: "Who can issue a valid WASA / safe-to-host certificate in India?",
+        a: "For NHA ABDM milestones, RBI/SEBI filings, and government or BFSI tenders, the WASA report and safe-to-host certificate must be issued by a CERT-In empanelled security auditing organisation such as Macksofy.",
+      },
+    ],
+  },
+  {
+    slug: "wasa-vs-vapt-cert-in-audit-india-2026",
+    seoTitle: "WASA vs VAPT vs CERT-In Audit: Which Do You Need? (2026)",
+    seoDescription:
+      "Compare WASA audit, VAPT, and CERT-In empanelled security audits in India — scope, deliverables, safe-to-host certificates, and when each is required.",
+    updated: "2027-01-02",
+    title: "WASA vs VAPT vs CERT-In Audit: Which Assessment Do You Need in 2026?",
+    description:
+      "Confused between a WASA audit, regular VAPT, and a CERT-In empanelled audit? Here is how scope, deliverables, safe-to-host certificates, and regulator acceptance compare across ABDM, RBI, SEBI, and enterprise SaaS.",
+    date: "2027-01-02",
+    author: "Macksofy Audit Team",
+    authorRole: "Compliance & regulatory audit practice",
+    readingTime: "9 min read",
+    category: "Compliance",
+    tags: ["WASA", "VAPT", "CERT-In", "ABDM", "Penetration Testing", "India"],
+    heroKind: "web",
+    heroEyebrow: "India · 2026 · Buyer Guide",
+    keywords: [
+      "WASA vs VAPT",
+      "WASA vs pentest",
+      "WASA audit India",
+      "WASA certification India",
+      "CERT-In WASA audit",
+      "web application security assessment India",
+      "safe to host certificate India",
+    ],
+    blocks: [
+      {
+        type: "para",
+        text: "If you are buying security testing in India, you will hear three terms tossed around as if they mean the same thing: **VAPT**, **WASA (Web Application Security Assessment)**, and **CERT-In Audit**. Picking the wrong one can stall an ABDM production launch, trigger follow-up questions during an RBI or SEBI inspection, or force your team to pay for a second round of testing.",
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "wasa-vs-vapt-comparison",
+        text: "How do WASA, VAPT, and CERT-In audits differ?",
+      },
+      {
+        type: "para",
+        text: "A [WASA audit](/audit/wasa-audit) is a framework-mapped evaluation of a web application's design integrity, OWASP ASVS controls, and business logic, often paired with a signed safe-to-host certificate. [VAPT](/services/vapt) covers broader infrastructure (network, cloud, endpoints, and apps), while a [CERT-In empanelled audit](/audit/cert-in-empanelled-audit) denotes *who* is legally authorised to sign off on statutory Indian compliance reports.",
+      },
+      {
+        type: "table",
+        headers: ["Dimension", "WASA Audit", "General VAPT", "CERT-In Empanelled Audit"],
+        rows: [
+          ["Primary focus", "Web app, APIs, auth, business logic & ASVS control integrity", "Broad vulnerability discovery + manual exploit across apps, cloud & network", "Statutory compliance sign-off by a CERT-In empanelled auditor"],
+          ["Key frameworks", "OWASP Top 10, OWASP ASVS 4.0, CWE Top 25, OWASP LLM Top 10", "OWASP, PTES, NIST SP 800-115, CIS Benchmarks", "CERT-In directions, RBI CSF, SEBI CSCRF, NHA ABDM"],
+          ["Signature artefact", "WASA report + Safe-to-Host / WASA certificate + vendor annex", "VAPT findings report + PoCs + 30-day retest sign-off", "Empanelled Safe-to-Host / compliance audit certificate"],
+          ["Best suited for", "ABDM M1/M2/M3 integrators, enterprise SaaS RFPs, BFSI apps", "Annual security hygiene, network/cloud + app estates", "Regulated Indian BFSI, HealthTech, telecom & PSU tenders"],
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "when-to-choose-wasa",
+        text: "When should you book a WASA audit instead of standard VAPT?",
+      },
+      {
+        type: "list",
+        items: [
+          "You are an ABDM / ABHA / HIP / HIU integrator preparing for NHA milestone certification and need a CERT-In empanelled WASA / safe-to-host certificate.",
+          "Your enterprise SaaS buyers ask for OWASP ASVS-mapped application assurance alongside SOC 2 Type II or ISO 27001 Annex A evidence.",
+          "Your application handles financial transactions, healthcare records, or AI/LLM workflows where chained business-logic flaws matter more than raw scanner output.",
+          "You need one combined engagement that satisfies both [web application security](/services/web-application-security) depth and [penetration testing](/services/penetration-testing) rigour.",
+        ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "macksofy-wasa-advantage",
+        text: "Pan-India WASA audit delivery with Macksofy",
+      },
+      {
+        type: "para",
+        text: "Because Macksofy is a CERT-In empanelled auditor, a single [WASA audit engagement](/audit/wasa-audit) gives your team both hands-on manual penetration testing and the statutory Safe-to-Host / CERT-In format sign-off accepted by NHA, RBI, SEBI, and enterprise CISOs. Whether your engineering team sits in Mumbai, Bengaluru, Delhi NCR (Noida / Gurugram), Hyderabad, Pune, or Chennai, we deliver end-to-end with a 30-day free retest. Pair this with our [WASA audit checklist](/blog/wasa-audit-checklist-owasp-asvs-2026) and [ABDM M1 WASA guide](/blog/abdm-m1-wasa-audit-guide-2026) to get ready faster.",
+      },
+      {
+        type: "cta",
+        title: "Need a CERT-In empanelled WASA certificate?",
+        text: "Get a fixed-fee scope for your web application, APIs, and ABDM or enterprise compliance requirements.",
+        href: "/audit/wasa-audit",
+        cta: "Explore WASA audit",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is a WASA certificate the same as a Safe-to-Host certificate?",
+        a: "In Indian compliance and ABDM practice, yes — both refer to the signed attestation issued by a CERT-In empanelled auditor after a web application passes assessment and remediation re-testing.",
+      },
+      {
+        q: "Can Macksofy combine WASA and VAPT in one engagement?",
+        a: "Yes. If you also need cloud, internal network, or mobile testing alongside your web application WASA, Macksofy scopes them as a single combined programme with unified re-testing.",
+      },
+      {
+        q: "Do I need a CERT-In empanelled auditor for WASA?",
+        a: "If the report is being submitted to NHA (ABDM), RBI, SEBI, or Indian government/PSU procurement, CERT-In empanelment is mandatory. For private SaaS RFPs, an empanelled report still carries higher audit credibility.",
       },
     ],
   },

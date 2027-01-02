@@ -6099,7 +6099,7 @@ export const AUDITS: Audit[] = [
   // ====================================================================
   {
     slug: "wasa-audit",
-    updated: "2026-08-09",
+    updated: "2027-01-02",
     title: "WASA — Web Application Security Assessment",
     shortTitle: "WASA Audit",
     icon: Lock,
@@ -6328,13 +6328,19 @@ export const AUDITS: Audit[] = [
         q: "How is WASA priced?",
         a: "Fixed-fee SoW sized by application count, tenant model and framework-overlay scope. Pricing transparency is standard — methodology document, lead consultant credentials, comparable-engagement references and a sample anonymised report are shared at the proposal stage.",
       },
+      {
+        q: "Does Macksofy deliver WASA audits across all major Indian cities?",
+        a: "Yes. Macksofy delivers CERT-In empanelled WASA audits and Safe-to-Host certificates pan-India — including Mumbai, Bengaluru, Delhi NCR (Noida and Gurugram), Hyderabad, Pune, and Chennai. Testing is conducted securely from our Mumbai BKC operations centre with on-site kickoff and exit briefings where required.",
+      },
     ],
     seoTitle: "WASA Audit India | ABDM M1 Safe-to-Host | Macksofy",
     seoDescription:
-      "WASA — Web Application Security Assessment by a CERT-In empanelled auditor. ABDM M1/M2/M3 safe-to-host certificate, OWASP ASVS 4.0, ISO 27001 Annex A.",
+      "WASA — Web Application Security Assessment by a CERT-In empanelled auditor across India. ABDM M1/M2/M3 safe-to-host certificate, OWASP ASVS 4.0, ISO 27001 Annex A.",
     keywords: [
       "WASA audit",
       "WASA audit India",
+      "WASA audit services India",
+      "WASA certification India",
       "Web Application Security Assessment",
       "WASA full form in cyber security",
       "WASA certificate",
@@ -6356,6 +6362,9 @@ export const AUDITS: Audit[] = [
       "WASA compliance audit",
       "WASA Mumbai",
       "WASA Bengaluru",
+      "WASA Delhi NCR",
+      "WASA Hyderabad",
+      "WASA Pune",
     ],
   },
 
